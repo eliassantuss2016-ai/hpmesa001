@@ -255,7 +255,7 @@
       color: var(--muted);
     }
 
-    /* CARTILHA ILUSTRADA (TAMANHOS PADRONIZADOS PARA LEITURA FÁCIL) */
+    /* CARTILHA ILUSTRADA */
     .cartilha-box {
       background: linear-gradient(180deg, #161d2c 0%, #1d1613 100%);
       border: 2px solid var(--gold);
@@ -903,7 +903,6 @@
     .member-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .role-select-inline { width: auto; padding: 6px 8px; font-size: 11.5px; border-radius: 8px; }
 
-    /* PAINEL DE EDIÇÃO ABERTO APÓS INSERIR O ID DO COMANDO */
     .member-edit-box {
       display: none;
       margin-top: 10px;
@@ -1100,6 +1099,7 @@
       .tipos-stack, .scope-cols, .form-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -1189,9 +1189,7 @@
 
   <main class="wrap">
 
-    <!-- =================================================================== -->
-    <!-- 1. PÁGINA PRINCIPAL: CONSULTA ORGANIZADA POR SEÇÕES                -->
-    <!-- =================================================================== -->
+    <!-- 1. PÁGINA PRINCIPAL -->
     <section id="sec-inicio" class="section-view active">
       <div class="hero-panel">
         <span class="hero-badge">Painel de Consulta • Hospital de Mesa</span>
@@ -1207,7 +1205,6 @@
         </div>
       </div>
 
-      <!-- CARTILHA ANTI-ASSÉDIO ILUSTRADA EM DESTAQUE -->
       <article id="cartilha-ilustrada" class="cartilha-box">
         <svg class="cartilha-art" viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração Cartilha Assédio Não é Roleplay">
           <defs>
@@ -1456,12 +1453,8 @@
         </div>
       </article>
 
-      <!-- SEÇÃO DE CONSULTA: SIGLAS -->
       <div id="secao-siglas" class="card">
-        <h3>
-          <span>Siglas</span>
-          <span class="tag gold">CONSULTA</span>
-        </h3>
+        <h3><span>Siglas</span><span class="tag gold">CONSULTA</span></h3>
         <ul class="list-box">
           <li><span class="tag">1</span> Enfermeiro <strong>[ENF]</strong></li>
           <li><span class="tag">2</span> Enfermeiro Clínico <strong>[ENF-CLI]</strong></li>
@@ -1476,12 +1469,8 @@
         </ul>
       </div>
 
-      <!-- SEÇÃO DE CONSULTA: TURNOS, VTRS & OPERAÇÃO -->
       <div id="secao-turnos" class="card">
-        <h3>
-          <span>Turnos, VTRs & Operação</span>
-          <span class="tag blue">CONSULTA</span>
-        </h3>
+        <h3><span>Turnos, VTRs & Operação</span><span class="tag blue">CONSULTA</span></h3>
         <ul class="list-box">
           <li><strong>Turnos:</strong> Manhã (08h–12h) | Tarde (14h–18h) | Noite (18h30–22h30) | Madrugada (23h–02h). Mínimo 1h por plantão (seg a sex).</li>
           <li><strong>Formação Geral:</strong> Seg a sex às 21h (obrigatória para quem estiver online; ausência gera reprimida).</li>
@@ -1494,12 +1483,8 @@
         </ul>
       </div>
 
-      <!-- SEÇÃO DE CONSULTA: PILARES -->
       <div id="secao-pilares" class="card">
-        <h3>
-          <span>Pilares da Aliança Médica</span>
-          <span class="tag green">CONSULTA</span>
-        </h3>
+        <h3><span>Pilares da Aliança Médica</span><span class="tag green">CONSULTA</span></h3>
         <ul class="list-box">
           <li><strong>Comunicação e Pontualidade:</strong> "A comunicação clara e a pontualidade nos plantões são os pilares da nossa eficiência." — <em>Dr. Theus Lancaster</em></li>
           <li><strong>Agilidade e Segurança:</strong> "Agilidade no atendimento e responsabilidade no trânsito salvam vidas." — <em>Dra. Kamilly Chang e Dra. Jozy Roxita</em></li>
@@ -1508,12 +1493,8 @@
         </ul>
       </div>
 
-      <!-- SEÇÃO DE CONSULTA: CÓDIGO DISCIPLINAR (MD) -->
       <div id="secao-md" class="card">
-        <h3>
-          <span>Código Disciplinar (MD)</span>
-          <span class="tag">CONSULTA</span>
-        </h3>
+        <h3><span>Código Disciplinar (MD)</span><span class="tag">CONSULTA</span></h3>
         <ul class="list-box">
           <li><span class="tag gold">Reprimida</span> <strong>MD1:</strong> Recusa em prestar assistência sem justificativa • <strong>MD8:</strong> Desrespeito a colegas ou civis • <strong>MD9:</strong> Desobediência à hierarquia.</li>
           <li><span class="tag gold">Advertência</span> <strong>MD3:</strong> Descumprimento de regras do projeto • <strong>MD5:</strong> Atestado fora do hospital • <strong>MD6:</strong> Reanimação em área de risco • <strong>MD4/MD10:</strong> Uso indevido de VTR ou carro pessoal • <strong>MD11:</strong> Conduta inadequada de RP.</li>
@@ -1525,9 +1506,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 2. INGRESSO                                                         -->
-    <!-- =================================================================== -->
+    <!-- 2. INGRESSO -->
     <section id="sec-ingresso" class="section-view">
       <div class="section-heading">
         <h2>Solicitação de Ingresso</h2>
@@ -1577,9 +1556,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 3. PROVA                                                            -->
-    <!-- =================================================================== -->
+    <!-- 3. PROVA -->
     <section id="sec-prova" class="section-view">
       <div class="section-heading">
         <h2>Prova</h2>
@@ -1595,16 +1572,13 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 4. EFETIVO                                                          -->
-    <!-- =================================================================== -->
+    <!-- 4. EFETIVO -->
     <section id="sec-efetivo" class="section-view">
       <div class="section-heading">
         <h2>Efetivo & Escala</h2>
         <p>ID de 4 algarismos, ▶ no card para editar com aval do comando, 15 por página e exportação PNG/DOC.</p>
       </div>
 
-      <!-- ESPAÇO DE LOGS E HISTÓRICO NA ÁREA DE GESTÃO -->
       <div class="card comando-card admin-only" id="logsGestaoCard">
         <h3>
           <span>Logs & Histórico (<span id="logsCount">0</span>)</span>
@@ -1674,9 +1648,7 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- 5. DESLIGAMENTO                                                     -->
-    <!-- =================================================================== -->
+    <!-- 5. DESLIGAMENTO -->
     <section id="sec-desligamento" class="section-view">
       <div class="section-heading">
         <h2>Desligamento</h2>
@@ -1717,7 +1689,7 @@
 
   </main>
 
-  <!-- RODAPÉ: INÍCIO | INGRESSO | PROVA (MEIO) | EFETIVO | DESLIGAMENTO (DIREITA) -->
+  <!-- RODAPÉ -->
   <nav class="bottom-nav" aria-label="Barra Inferior">
     <button class="b-nav-btn active" onclick="goSection('inicio', 0)">
       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -1742,6 +1714,12 @@
   </nav>
 
   <script>
+    const SUPABASE_URL = "https://wzpjhbltjlhqmhpekmum.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jrVZ2y_Y3REattfOEKNyhA_xBNIdkep";
+    const sbClient = (window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
     const SENHA_GESTAO = "HPgest012";
     const POR_PAGINA = 15;
 
@@ -1806,6 +1784,12 @@
       return 1000;
     }
 
+    function normalizarAt(dc) {
+      const limpo = (dc || "").trim();
+      if (!limpo) return "@sem_dc";
+      return limpo.startsWith("@") ? limpo : "@" + limpo;
+    }
+
     function normalizarListaMembros(raw) {
       const lista = Array.isArray(raw) && raw.length ? raw : INICIAIS;
       const usados = new Set();
@@ -1851,13 +1835,110 @@
         }
       });
 
-      const semSubAntigos = atualizada.filter(m => {
+      return atualizada.filter(m => {
         if (m.id === 1002 || m.id === 1003 || m.id === 1004) return true;
         const p = normalizarPatente(m.sigla);
         return p !== "MÉDICO-CHEFE" && p !== "SUB CHEFE";
       });
+    }
 
-      return semSubAntigos;
+    /* MAPPERS SUPABASE <-> APP */
+    function toDbMembro(m) {
+      return {
+        id: Number(m.id),
+        sigla: normalizarPatente(m.sigla),
+        nome: m.nome,
+        discord: normalizarAt(m.discord),
+        turno: m.turno || "",
+        funcao: m.funcao || "Médico",
+        aval_atualizacao: Boolean(m.avalAtualizacao)
+      };
+    }
+
+    function fromDbMembro(r) {
+      return {
+        id: Number(r.id),
+        sigla: normalizarPatente(r.sigla),
+        nome: r.nome,
+        discord: normalizarAt(r.discord),
+        turno: r.turno || "",
+        funcao: r.funcao || "Médico",
+        avalAtualizacao: Boolean(r.aval_atualizacao)
+      };
+    }
+
+    function toDbSolicitacao(s) {
+      return {
+        id: Number(s.id),
+        sigla: normalizarPatente(s.sigla),
+        nome: s.nome,
+        discord: normalizarAt(s.discord),
+        turno: s.turno || "Noite",
+        funcao: s.funcao || "Médico",
+        instrucao_teorica: s.instrucaoTeorica || "Sim",
+        instrucao_pratica: s.instrucaoPratica || "Sim",
+        aval_atualizacao: Boolean(s.avalAtualizacao)
+      };
+    }
+
+    function fromDbSolicitacao(r) {
+      return {
+        id: Number(r.id),
+        sigla: normalizarPatente(r.sigla),
+        nome: r.nome,
+        discord: normalizarAt(r.discord),
+        turno: r.turno || "Noite",
+        funcao: r.funcao || "Médico",
+        instrucaoTeorica: r.instrucao_teorica || "Sim",
+        instrucaoPratica: r.instrucao_pratica || "Sim",
+        avalAtualizacao: Boolean(r.aval_atualizacao)
+      };
+    }
+
+    function toDbDesligamento(d) {
+      return {
+        id: Number(d.id),
+        membro_id: Number(d.membroId),
+        sigla: normalizarPatente(d.sigla),
+        nome: d.nome,
+        discord: normalizarAt(d.discord),
+        turno: d.turno || "",
+        funcao: d.funcao || "Médico",
+        motivo: d.motivo
+      };
+    }
+
+    function fromDbDesligamento(r) {
+      return {
+        id: Number(r.id),
+        membroId: Number(r.membro_id),
+        sigla: normalizarPatente(r.sigla),
+        nome: r.nome,
+        discord: normalizarAt(r.discord),
+        turno: r.turno || "",
+        funcao: r.funcao || "Médico",
+        motivo: r.motivo
+      };
+    }
+
+    function toDbLog(l) {
+      return {
+        id: Number(l.id),
+        texto: l.texto,
+        membro_id: l.membroId ? Number(l.membroId) : null,
+        tipo: l.tipo || "padrao",
+        data_hora: l.dataHora
+      };
+    }
+
+    function fromDbLog(r) {
+      return {
+        id: Number(r.id),
+        texto: r.texto,
+        membroId: r.membro_id ? Number(r.membro_id) : null,
+        tipo: r.tipo || "padrao",
+        dataHora: r.data_hora
+      };
     }
 
     function proximoIdUnico() {
@@ -1882,6 +1963,115 @@
     let adminLiberado = false;
     let paginaAtual = 1;
 
+    async function syncMembrosDb(membroObj, removerId) {
+      if (!sbClient) return;
+      try {
+        if (removerId) {
+          await sbClient.from("hp_membros").delete().eq("id", Number(removerId));
+        }
+        if (membroObj) {
+          await sbClient.from("hp_membros").upsert(toDbMembro(membroObj), { onConflict: "id" });
+        }
+      } catch (err) {
+        console.error("Erro Supabase hp_membros:", err);
+      }
+    }
+
+    async function syncSolicitacaoDb(solObj, removerId) {
+      if (!sbClient) return;
+      try {
+        if (removerId) {
+          await sbClient.from("hp_solicitacoes").delete().eq("id", Number(removerId));
+        }
+        if (solObj) {
+          await sbClient.from("hp_solicitacoes").upsert(toDbSolicitacao(solObj), { onConflict: "id" });
+        }
+      } catch (err) {
+        console.error("Erro Supabase hp_solicitacoes:", err);
+      }
+    }
+
+    async function syncDesligamentoDb(deslObj, removerId) {
+      if (!sbClient) return;
+      try {
+        if (removerId) {
+          await sbClient.from("hp_desligamentos").delete().eq("id", Number(removerId));
+        }
+        if (deslObj) {
+          await sbClient.from("hp_desligamentos").upsert(toDbDesligamento(deslObj), { onConflict: "id" });
+        }
+      } catch (err) {
+        console.error("Erro Supabase hp_desligamentos:", err);
+      }
+    }
+
+    async function syncLogDb(logObj, limparTudo) {
+      if (!sbClient) return;
+      try {
+        if (limparTudo) {
+          await sbClient.from("hp_logs").delete().gte("id", 0);
+          return;
+        }
+        if (logObj) {
+          await sbClient.from("hp_logs").upsert(toDbLog(logObj), { onConflict: "id" });
+        }
+      } catch (err) {
+        console.error("Erro Supabase hp_logs:", err);
+      }
+    }
+
+    async function carregarTudoDoSupabase() {
+      if (!sbClient) return;
+      try {
+        const [resM, resS, resD, resL] = await Promise.all([
+          sbClient.from("hp_membros").select("*").order("id", { ascending: true }),
+          sbClient.from("hp_solicitacoes").select("*").order("id", { ascending: false }),
+          sbClient.from("hp_desligamentos").select("*").order("id", { ascending: false }),
+          sbClient.from("hp_logs").select("*").order("id", { ascending: false }).limit(200)
+        ]);
+
+        if (!resM.error && Array.isArray(resM.data) && resM.data.length > 0) {
+          membros = aplicarComandoAtualizado(normalizarListaMembros(resM.data.map(fromDbMembro)));
+          localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
+        } else if (!resM.error && Array.isArray(resM.data) && resM.data.length === 0) {
+          await sbClient.from("hp_membros").upsert(membros.map(toDbMembro), { onConflict: "id" });
+        }
+
+        if (!resS.error && Array.isArray(resS.data)) {
+          solicitacoes = resS.data.map(fromDbSolicitacao);
+          localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
+        }
+
+        if (!resD.error && Array.isArray(resD.data)) {
+          desligamentos = resD.data.map(fromDbDesligamento);
+          localStorage.setItem("hp_desligamentos_v1", JSON.stringify(desligamentos));
+        }
+
+        if (!resL.error && Array.isArray(resL.data)) {
+          logsGestao = resL.data.map(fromDbLog);
+          localStorage.setItem("hp_logs_gestao_v1", JSON.stringify(logsGestao));
+        }
+
+        renderMembros();
+        renderSolicitacoes();
+        renderDesligamentos();
+        renderLogs();
+      } catch (err) {
+        console.error("Erro ao carregar do Supabase:", err);
+      }
+    }
+
+    function iniciarRealtimeSupabase() {
+      if (!sbClient) return;
+      sbClient
+        .channel("hp_gestao_realtime")
+        .on("postgres_changes", { event: "*", schema: "public", table: "hp_membros" }, () => carregarTudoDoSupabase())
+        .on("postgres_changes", { event: "*", schema: "public", table: "hp_solicitacoes" }, () => carregarTudoDoSupabase())
+        .on("postgres_changes", { event: "*", schema: "public", table: "hp_desligamentos" }, () => carregarTudoDoSupabase())
+        .on("postgres_changes", { event: "*", schema: "public", table: "hp_logs" }, () => carregarTudoDoSupabase())
+        .subscribe();
+    }
+
     /* LOGS E HISTÓRICO */
     function salvarLogs() {
       localStorage.setItem("hp_logs_gestao_v1", JSON.stringify(logsGestao));
@@ -1895,23 +2085,26 @@
         hour: "2-digit",
         minute: "2-digit"
       });
-      logsGestao.unshift({
-        id: Date.now() + Math.random(),
+      const novoLog = {
+        id: Date.now() + Math.floor(Math.random() * 1000),
         texto: mensagem,
         membroId: membroId || null,
         tipo: tipo || "padrao",
         dataHora: agora
-      });
+      };
+      logsGestao.unshift(novoLog);
       if (logsGestao.length > 200) {
         logsGestao = logsGestao.slice(0, 200);
       }
       salvarLogs();
+      syncLogDb(novoLog, false);
     }
 
     function limparLogs() {
       if (!adminLiberado) return;
       logsGestao = [];
       salvarLogs();
+      syncLogDb(null, true);
       showToast("Histórico de logs limpo!");
     }
 
@@ -1993,7 +2186,6 @@
       }
     }
 
-    /* ABRIR EDIÇÃO INSERINDO O ID (4 ALGARISMOS) DADO PELO COMANDO */
     function openIdEdicaoModal(idPredefinido) {
       document.getElementById("idEdicaoErr").textContent = "";
       document.getElementById("inputIdEdicao").value = isIdQuatroDigitos(Number(idPredefinido)) ? String(idPredefinido) : "";
@@ -2032,12 +2224,6 @@
       closeIdEdicaoModal();
       renderMembros();
       showToast(`Edição aberta para ${membro.nome} (ID #${membro.id}).`);
-    }
-
-    function normalizarAt(dc) {
-      const limpo = (dc || "").trim();
-      if (!limpo) return "@sem_dc";
-      return limpo.startsWith("@") ? limpo : "@" + limpo;
     }
 
     function formatarLinha(m) {
@@ -2086,7 +2272,7 @@
         m.id,
         "info-edit"
       );
-      salvarMembros();
+      salvarMembros(m);
       showToast(
         m.avalAtualizacao
           ? `Aval dado para ${m.nome} • ID #${m.id}`
@@ -2169,7 +2355,7 @@
         registrarLog(`${m.nome} editou info`, m.id, "info-edit");
       }
 
-      salvarMembros();
+      salvarMembros(m);
       showToast("Informações salvas e campo recolhido!");
     }
 
@@ -2197,19 +2383,28 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function salvarMembros() {
+    function salvarMembros(membroAlterado, removidoId) {
       localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
       renderMembros();
+      if (membroAlterado || removidoId) {
+        syncMembrosDb(membroAlterado || null, removidoId || null);
+      }
     }
 
-    function salvarSolicitacoes() {
+    function salvarSolicitacoes(solAlterada, removidoId) {
       localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
       renderSolicitacoes();
+      if (solAlterada || removidoId) {
+        syncSolicitacaoDb(solAlterada || null, removidoId || null);
+      }
     }
 
-    function salvarDesligamentos() {
+    function salvarDesligamentos(deslAlterado, removidoId) {
       localStorage.setItem("hp_desligamentos_v1", JSON.stringify(desligamentos));
       renderDesligamentos();
+      if (deslAlterado || removidoId) {
+        syncDesligamentoDb(deslAlterado || null, removidoId || null);
+      }
     }
 
     function buscarDuplicidade(nome, discord) {
@@ -2257,15 +2452,16 @@
 
     function confirmarEnvioSolicitacao() {
       if (!rascunhoSolic) return;
-      solicitacoes.unshift({
+      const novaSol = {
         ...rascunhoSolic,
         instrucaoTeorica: document.getElementById("balaoTeorica").value,
         instrucaoPratica: document.getElementById("balaoPratica").value
-      });
+      };
+      solicitacoes.unshift(novaSol);
       rascunhoSolic = null;
       document.getElementById("formSolicitacao").reset();
       closeSolicBalao();
-      salvarSolicitacoes();
+      salvarSolicitacoes(novaSol, null);
       showToast("Solicitação de ingresso enviada!");
     }
 
@@ -2275,6 +2471,7 @@
       if (!s) return;
       s[campo] = campo === "sigla" ? normalizarPatente(valor) : valor;
       localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
+      syncSolicitacaoDb(s, null);
     }
 
     function aceitarSolicitacao(id) {
@@ -2288,7 +2485,7 @@
         : gerarIdQuatroDigitosUnico(usados);
 
       const patFinal = normalizarPatente(s.sigla);
-      membros.unshift({
+      const novoMembro = {
         id: novoId,
         sigla: patFinal,
         nome: s.nome,
@@ -2296,12 +2493,14 @@
         turno: isComandoAltoEscalao(patFinal) ? "" : s.turno,
         funcao: s.funcao || "Médico",
         avalAtualizacao: false
-      });
+      };
+      membros.unshift(novoMembro);
       solicitacoes = solicitacoes.filter(item => item.id !== id);
 
       registrarLog(`${s.nome} ingressou no efetivo (${patFinal}${isComandoAltoEscalao(patFinal) ? "" : ` • ${s.turno}`})`, novoId, "jaleco-up");
       localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
-      salvarSolicitacoes();
+      syncMembrosDb(novoMembro, null);
+      salvarSolicitacoes(null, id);
       renderMembros();
       showToast(`${s.nome} aceito no efetivo! ID #${novoId}`);
     }
@@ -2313,7 +2512,7 @@
       if (s) {
         registrarLog(`Solicitação de ingresso de ${s.nome} recusada`, s.id, "jaleco-down");
       }
-      salvarSolicitacoes();
+      salvarSolicitacoes(null, id);
       showToast("Solicitação recusada.");
     }
 
@@ -2359,7 +2558,7 @@
       `).join("");
     }
 
-    /* DESLIGAMENTO (SOLICITANTE INFORMA SÓ ID E MOTIVO; GESTÃO VÊ QUEM SOLICITOU) */
+    /* DESLIGAMENTO */
     function handleSaidaSubmit(e) {
       e.preventDefault();
       const idNum = Number(document.getElementById("outId").value);
@@ -2395,7 +2594,7 @@
 
       desligamentos.unshift(novoPedido);
       document.getElementById("formDesligamento").reset();
-      salvarDesligamentos();
+      salvarDesligamentos(novoPedido, null);
       showToast("Solicitação de desligamento enviada!");
     }
 
@@ -2422,12 +2621,14 @@
       if (!pedido) return;
 
       const info = obterSolicitanteDesligamento(pedido);
-      membros = membros.filter(m => Number(m.id) !== Number(pedido.membroId));
+      const alvoId = Number(pedido.membroId);
+      membros = membros.filter(m => Number(m.id) !== alvoId);
       desligamentos = desligamentos.filter(d => d.id !== id);
 
       registrarLog(`${info.nome} (${info.sigla}${info.turno ? ` • ${info.turno}` : ""}) foi desligado do efetivo`, info.membroId, "jaleco-down");
       localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
-      salvarDesligamentos();
+      syncMembrosDb(null, alvoId);
+      salvarDesligamentos(null, id);
       renderMembros();
       showToast(`Desligamento de ${info.nome} aprovado!`);
     }
@@ -2440,7 +2641,7 @@
         const info = obterSolicitanteDesligamento(pedido);
         registrarLog(`Pedido de desligamento de ${info.nome} recusado`, info.membroId, "padrao");
       }
-      salvarDesligamentos();
+      salvarDesligamentos(null, id);
       showToast("Pedido de desligamento recusado.");
     }
 
@@ -2485,7 +2686,7 @@
       const funcaoAntiga = m.funcao;
       m.funcao = novaFuncao;
       registrarLog(`${m.nome} é ${novaFuncao} (antes: ${funcaoAntiga})`, m.id, "padrao");
-      salvarMembros();
+      salvarMembros(m);
       showToast(`Função: ${novaFuncao}`);
     }
 
@@ -2512,7 +2713,7 @@
           m.id,
           delta > 0 ? "jaleco-up" : "jaleco-down"
         );
-        salvarMembros();
+        salvarMembros(m);
         showToast(`Patente: ${m.sigla}`);
       }
     }
@@ -2526,7 +2727,7 @@
       if (m) {
         registrarLog(`${m.nome} foi removido do efetivo`, m.id, "jaleco-down");
       }
-      salvarMembros();
+      salvarMembros(null, id);
       showToast("Membro removido do efetivo.");
     }
 
@@ -2592,7 +2793,6 @@
       return desc || "efetivo";
     }
 
-    /* EXPORTAR PNG DO FILTRO ATUAL */
     function exportarFiltroPNG() {
       const lista = getFiltrados();
       if (!lista.length) {
@@ -2672,7 +2872,6 @@
       showToast("PNG do filtro gerado!");
     }
 
-    /* EXPORTAR DOC (.DOC) DO FILTRO ATUAL */
     function exportarFiltroDOC() {
       const lista = getFiltrados();
       if (!lista.length) {
@@ -3021,6 +3220,7 @@
 
     initSelects();
     syncAdminState();
+    carregarTudoDoSupabase().then(() => iniciarRealtimeSupabase());
   </script>
 </body>
 </html>

@@ -255,7 +255,7 @@
       color: var(--muted);
     }
 
-    /* CARTILHA ILUSTRADA (TAMANHOS PADRONIZADOS PARA LEITURA FÁCIL) */
+    /* CARTILHA ILUSTRADA */
     .cartilha-box {
       background: linear-gradient(180deg, #161d2c 0%, #1d1613 100%);
       border: 2px solid var(--gold);
@@ -903,7 +903,6 @@
     .member-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .role-select-inline { width: auto; padding: 6px 8px; font-size: 11.5px; border-radius: 8px; }
 
-    /* PAINEL DE EDIÇÃO ABERTO APÓS INSERIR O ID DO COMANDO */
     .member-edit-box {
       display: none;
       margin-top: 10px;
@@ -1094,12 +1093,15 @@
       z-index: 300;
       display: none;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      max-width: 92vw;
+      text-align: center;
     }
 
     @media (min-width: 768px) {
       .tipos-stack, .scope-cols, .form-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -1742,6 +1744,13 @@
   </nav>
 
   <script>
+    const SUPABASE_URL = "https://wzpjhbltjlhqmhpekmum.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jrVZ2y_Y3REattfOEKNyhA_xBNIdkep";
+
+    const sbClient = (window.supabase && typeof window.supabase.createClient === "function")
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+      : null;
+
     const SENHA_GESTAO = "HPgest012";
     const POR_PAGINA = 15;
 
@@ -1787,6 +1796,12 @@
       { id: 1004, sigla: "SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Sub-Líder", avalAtualizacao: false }
     ];
 
+    function normalizarAt(dc) {
+      const limpo = (dc || "").trim();
+      if (!limpo) return "@sem_dc";
+      return limpo.startsWith("@") ? limpo : "@" + limpo;
+    }
+
     function isIdQuatroDigitos(n) {
       return Number.isInteger(n) && n >= 1000 && n <= 9999;
     }
@@ -1822,42 +1837,11 @@
           sigla: normalizarPatente(m.sigla),
           nome: (m.nome || `Membro ${idx + 1}`).trim(),
           discord: normalizarAt(m.discord),
-          turno: m.turno || "Noite",
+          turno: m.turno || "",
           funcao: m.funcao || "Médico",
-          avalAtualizacao: Boolean(m.avalAtualizacao)
+          avalAtualizacao: Boolean(m.avalAtualizacao ?? m.aval_atualizacao)
         };
       });
-    }
-
-    function aplicarComandoAtualizado(lista) {
-      const mapaComando = {
-        1002: { sigla: "MÉDICO-CHEFE", nome: "Dr. Shaun Murphy", discord: "@dr.shaun_murphy_os", turno: "", funcao: "Líder de Turno" },
-        1003: { sigla: "SUB CHEFE", nome: "Dra. Nandinha", discord: "@nanda_th9", turno: "", funcao: "Líder de Turno" },
-        1004: { sigla: "SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Sub-Líder" }
-      };
-
-      const atualizada = lista.map(m => {
-        if (mapaComando[m.id]) {
-          return { ...m, ...mapaComando[m.id] };
-        }
-        return m;
-      });
-
-      const idsPresentes = new Set(atualizada.map(m => Number(m.id)));
-      [1002, 1003, 1004].forEach(idCmd => {
-        if (!idsPresentes.has(idCmd)) {
-          const base = INICIAIS.find(x => x.id === idCmd);
-          if (base) atualizada.push({ ...base });
-        }
-      });
-
-      const semSubAntigos = atualizada.filter(m => {
-        if (m.id === 1002 || m.id === 1003 || m.id === 1004) return true;
-        const p = normalizarPatente(m.sigla);
-        return p !== "MÉDICO-CHEFE" && p !== "SUB CHEFE";
-      });
-
-      return semSubAntigos;
     }
 
     function proximoIdUnico() {
@@ -1868,11 +1852,7 @@
       return gerarIdQuatroDigitosUnico(usados);
     }
 
-    let membros = aplicarComandoAtualizado(
-      normalizarListaMembros(JSON.parse(localStorage.getItem("hp_membros_unificado_v1")))
-    );
-    localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
-
+    let membros = normalizarListaMembros(JSON.parse(localStorage.getItem("hp_membros_unificado_v1")));
     let solicitacoes = JSON.parse(localStorage.getItem("hp_solicitacoes_v1")) || [];
     let desligamentos = JSON.parse(localStorage.getItem("hp_desligamentos_v1")) || [];
     let logsGestao = JSON.parse(localStorage.getItem("hp_logs_gestao_v1")) || [];
@@ -1881,6 +1861,224 @@
     let editoresAbertos = new Set();
     let adminLiberado = false;
     let paginaAtual = 1;
+    let suprimirSyncRealtime = false;
+
+    /* MAPEAMENTO PARA COLUNAS DO SUPABASE */
+    function toDbMembro(m) {
+      return {
+        id: Number(m.id),
+        sigla: normalizarPatente(m.sigla),
+        nome: (m.nome || "").trim(),
+        discord: normalizarAt(m.discord),
+        turno: m.turno || "",
+        funcao: m.funcao || "Médico",
+        aval_atualizacao: Boolean(m.avalAtualizacao)
+      };
+    }
+
+    function fromDbMembro(row) {
+      return {
+        id: Number(row.id),
+        sigla: normalizarPatente(row.sigla),
+        nome: (row.nome || "").trim(),
+        discord: normalizarAt(row.discord),
+        turno: row.turno || "",
+        funcao: row.funcao || "Médico",
+        avalAtualizacao: Boolean(row.aval_atualizacao)
+      };
+    }
+
+    function toDbSolicitacao(s) {
+      return {
+        id: Number(s.id),
+        sigla: normalizarPatente(s.sigla),
+        nome: (s.nome || "").trim(),
+        discord: normalizarAt(s.discord),
+        turno: s.turno || "Noite",
+        funcao: s.funcao || "Médico",
+        instrucao_teorica: s.instrucaoTeorica || "Sim",
+        instrucao_pratica: s.instrucaoPratica || "Sim",
+        aval_atualizacao: Boolean(s.avalAtualizacao)
+      };
+    }
+
+    function fromDbSolicitacao(row) {
+      return {
+        id: Number(row.id),
+        sigla: normalizarPatente(row.sigla),
+        nome: (row.nome || "").trim(),
+        discord: normalizarAt(row.discord),
+        turno: row.turno || "Noite",
+        funcao: row.funcao || "Médico",
+        instrucaoTeorica: row.instrucao_teorica || "Sim",
+        instrucaoPratica: row.instrucao_pratica || "Sim",
+        avalAtualizacao: Boolean(row.aval_atualizacao)
+      };
+    }
+
+    function toDbDesligamento(d) {
+      return {
+        id: Number(d.id),
+        membro_id: Number(d.membroId),
+        sigla: normalizarPatente(d.sigla),
+        nome: (d.nome || "").trim(),
+        discord: normalizarAt(d.discord),
+        turno: d.turno || "",
+        funcao: d.funcao || "Médico",
+        motivo: (d.motivo || "").trim()
+      };
+    }
+
+    function fromDbDesligamento(row) {
+      return {
+        id: Number(row.id),
+        membroId: Number(row.membro_id),
+        sigla: normalizarPatente(row.sigla),
+        nome: (row.nome || "").trim(),
+        discord: normalizarAt(row.discord),
+        turno: row.turno || "",
+        funcao: row.funcao || "Médico",
+        motivo: (row.motivo || "").trim()
+      };
+    }
+
+    function toDbLog(l) {
+      return {
+        id: Math.floor(Number(l.id)),
+        texto: l.texto,
+        membro_id: l.membroId ? Number(l.membroId) : null,
+        tipo: l.tipo || "padrao",
+        data_hora: l.dataHora
+      };
+    }
+
+    function fromDbLog(row) {
+      return {
+        id: Number(row.id),
+        texto: row.texto,
+        membroId: row.membro_id ? Number(row.membro_id) : null,
+        tipo: row.tipo || "padrao",
+        dataHora: row.data_hora
+      };
+    }
+
+    async function syncMembroDb(membroObj, removerId) {
+      if (!sbClient) return;
+      if (removerId) {
+        const { error } = await sbClient.from("hp_membros").delete().eq("id", Number(removerId));
+        if (error) showToast("Erro Supabase (membro delete): " + error.message);
+      }
+      if (membroObj) {
+        const { error } = await sbClient.from("hp_membros").upsert(toDbMembro(membroObj), { onConflict: "id" });
+        if (error) showToast("Erro Supabase (membro): " + error.message);
+      }
+    }
+
+    async function syncSolicitacaoDb(solObj, removerId) {
+      if (!sbClient) {
+        showToast("Aviso: cliente Supabase indisponível (salvo local).");
+        return;
+      }
+      if (removerId) {
+        const { error } = await sbClient.from("hp_solicitacoes").delete().eq("id", Number(removerId));
+        if (error) showToast("Erro Supabase (solicitação delete): " + error.message);
+      }
+      if (solObj) {
+        const { error } = await sbClient.from("hp_solicitacoes").upsert(toDbSolicitacao(solObj), { onConflict: "id" });
+        if (error) showToast("Erro Supabase (solicitação): " + error.message);
+      }
+    }
+
+    async function syncDesligamentoDb(deslObj, removerId) {
+      if (!sbClient) return;
+      if (removerId) {
+        const { error } = await sbClient.from("hp_desligamentos").delete().eq("id", Number(removerId));
+        if (error) showToast("Erro Supabase (desligamento delete): " + error.message);
+      }
+      if (deslObj) {
+        const { error } = await sbClient.from("hp_desligamentos").upsert(toDbDesligamento(deslObj), { onConflict: "id" });
+        if (error) showToast("Erro Supabase (desligamento): " + error.message);
+      }
+    }
+
+    async function syncLogDb(logObj, limparTudo) {
+      if (!sbClient) return;
+      if (limparTudo) {
+        const { error } = await sbClient.from("hp_logs").delete().gte("id", 0);
+        if (error) showToast("Erro Supabase (limpar logs): " + error.message);
+        return;
+      }
+      if (logObj) {
+        const { error } = await sbClient.from("hp_logs").upsert(toDbLog(logObj), { onConflict: "id" });
+        if (error) showToast("Erro Supabase (log): " + error.message);
+      }
+    }
+
+    async function carregarTudoDoSupabase() {
+      if (!sbClient) return;
+
+      const [resMembros, resSolic, resDesl, resLogs] = await Promise.all([
+        sbClient.from("hp_membros").select("*").order("id", { ascending: true }),
+        sbClient.from("hp_solicitacoes").select("*").order("id", { ascending: false }),
+        sbClient.from("hp_desligamentos").select("*").order("id", { ascending: false }),
+        sbClient.from("hp_logs").select("*").order("id", { ascending: false }).limit(200)
+      ]);
+
+      suprimirSyncRealtime = true;
+      try {
+        if (!resMembros.error) {
+          if (Array.isArray(resMembros.data) && resMembros.data.length > 0) {
+            membros = normalizarListaMembros(resMembros.data.map(fromDbMembro));
+            localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
+          } else {
+            membros = normalizarListaMembros(INICIAIS);
+            localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
+            await sbClient.from("hp_membros").upsert(membros.map(toDbMembro), { onConflict: "id" });
+          }
+        }
+
+        if (!resSolic.error && Array.isArray(resSolic.data)) {
+          solicitacoes = resSolic.data.map(fromDbSolicitacao);
+          localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
+        }
+
+        if (!resDesl.error && Array.isArray(resDesl.data)) {
+          desligamentos = resDesl.data.map(fromDbDesligamento);
+          localStorage.setItem("hp_desligamentos_v1", JSON.stringify(desligamentos));
+        }
+
+        if (!resLogs.error && Array.isArray(resLogs.data)) {
+          logsGestao = resLogs.data.map(fromDbLog);
+          localStorage.setItem("hp_logs_gestao_v1", JSON.stringify(logsGestao));
+        }
+      } finally {
+        suprimirSyncRealtime = false;
+      }
+
+      renderMembros();
+      renderSolicitacoes();
+      renderDesligamentos();
+      renderLogs();
+    }
+
+    function iniciarRealtimeSupabase() {
+      if (!sbClient) return;
+      sbClient
+        .channel("hospital-de-mesa-realtime")
+        .on("postgres_changes", { event: "*", schema: "public", table: "hp_membros" }, () => {
+          if (!suprimirSyncRealtime) carregarTudoDoSupabase();
+        })
+        .on("postgres_changes", { event: "*", schema: "public", table: "hp_solicitacoes" }, () => {
+          if (!suprimirSyncRealtime) carregarTudoDoSupabase();
+        })
+        .on("postgres_changes", { event: "*", schema: "public", table: "hp_desligamentos" }, () => {
+          if (!suprimirSyncRealtime) carregarTudoDoSupabase();
+        })
+        .on("postgres_changes", { event: "*", schema: "public", table: "hp_logs" }, () => {
+          if (!suprimirSyncRealtime) carregarTudoDoSupabase();
+        })
+        .subscribe();
+    }
 
     /* LOGS E HISTÓRICO */
     function salvarLogs() {
@@ -1895,23 +2093,26 @@
         hour: "2-digit",
         minute: "2-digit"
       });
-      logsGestao.unshift({
-        id: Date.now() + Math.random(),
+      const novoLog = {
+        id: Date.now() + Math.floor(Math.random() * 900),
         texto: mensagem,
         membroId: membroId || null,
         tipo: tipo || "padrao",
         dataHora: agora
-      });
+      };
+      logsGestao.unshift(novoLog);
       if (logsGestao.length > 200) {
         logsGestao = logsGestao.slice(0, 200);
       }
       salvarLogs();
+      if (!suprimirSyncRealtime) syncLogDb(novoLog, false);
     }
 
     function limparLogs() {
       if (!adminLiberado) return;
       logsGestao = [];
       salvarLogs();
+      if (!suprimirSyncRealtime) syncLogDb(null, true);
       showToast("Histórico de logs limpo!");
     }
 
@@ -2034,12 +2235,6 @@
       showToast(`Edição aberta para ${membro.nome} (ID #${membro.id}).`);
     }
 
-    function normalizarAt(dc) {
-      const limpo = (dc || "").trim();
-      if (!limpo) return "@sem_dc";
-      return limpo.startsWith("@") ? limpo : "@" + limpo;
-    }
-
     function formatarLinha(m) {
       const pat = normalizarPatente(m.sigla);
       if (isComandoAltoEscalao(pat)) {
@@ -2053,7 +2248,7 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2200);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
     }
 
     function copiarTexto(texto, aviso) {
@@ -2086,7 +2281,7 @@
         m.id,
         "info-edit"
       );
-      salvarMembros();
+      salvarMembros(m);
       showToast(
         m.avalAtualizacao
           ? `Aval dado para ${m.nome} • ID #${m.id}`
@@ -2169,7 +2364,7 @@
         registrarLog(`${m.nome} editou info`, m.id, "info-edit");
       }
 
-      salvarMembros();
+      salvarMembros(m);
       showToast("Informações salvas e campo recolhido!");
     }
 
@@ -2197,18 +2392,27 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function salvarMembros() {
+    function salvarMembros(membroAlterado, removidoId) {
       localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
+      if (!suprimirSyncRealtime && (membroAlterado || removidoId)) {
+        syncMembroDb(membroAlterado || null, removidoId || null);
+      }
       renderMembros();
     }
 
-    function salvarSolicitacoes() {
+    function salvarSolicitacoes(solAlterada, removidaId) {
       localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
+      if (!suprimirSyncRealtime && (solAlterada || removidaId)) {
+        syncSolicitacaoDb(solAlterada || null, removidaId || null);
+      }
       renderSolicitacoes();
     }
 
-    function salvarDesligamentos() {
+    function salvarDesligamentos(deslAlterado, removidoId) {
       localStorage.setItem("hp_desligamentos_v1", JSON.stringify(desligamentos));
+      if (!suprimirSyncRealtime && (deslAlterado || removidoId)) {
+        syncDesligamentoDb(deslAlterado || null, removidoId || null);
+      }
       renderDesligamentos();
     }
 
@@ -2257,15 +2461,16 @@
 
     function confirmarEnvioSolicitacao() {
       if (!rascunhoSolic) return;
-      solicitacoes.unshift({
+      const novaSolic = {
         ...rascunhoSolic,
         instrucaoTeorica: document.getElementById("balaoTeorica").value,
         instrucaoPratica: document.getElementById("balaoPratica").value
-      });
+      };
+      solicitacoes.unshift(novaSolic);
       rascunhoSolic = null;
       document.getElementById("formSolicitacao").reset();
       closeSolicBalao();
-      salvarSolicitacoes();
+      salvarSolicitacoes(novaSolic, null);
       showToast("Solicitação de ingresso enviada!");
     }
 
@@ -2275,6 +2480,7 @@
       if (!s) return;
       s[campo] = campo === "sigla" ? normalizarPatente(valor) : valor;
       localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
+      if (!suprimirSyncRealtime) syncSolicitacaoDb(s, null);
     }
 
     function aceitarSolicitacao(id) {
@@ -2288,7 +2494,7 @@
         : gerarIdQuatroDigitosUnico(usados);
 
       const patFinal = normalizarPatente(s.sigla);
-      membros.unshift({
+      const novoMembro = {
         id: novoId,
         sigla: patFinal,
         nome: s.nome,
@@ -2296,12 +2502,19 @@
         turno: isComandoAltoEscalao(patFinal) ? "" : s.turno,
         funcao: s.funcao || "Médico",
         avalAtualizacao: false
-      });
+      };
+
+      membros.unshift(novoMembro);
       solicitacoes = solicitacoes.filter(item => item.id !== id);
 
       registrarLog(`${s.nome} ingressou no efetivo (${patFinal}${isComandoAltoEscalao(patFinal) ? "" : ` • ${s.turno}`})`, novoId, "jaleco-up");
       localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
-      salvarSolicitacoes();
+      localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
+      if (!suprimirSyncRealtime) {
+        syncMembroDb(novoMembro, null);
+        syncSolicitacaoDb(null, id);
+      }
+      renderSolicitacoes();
       renderMembros();
       showToast(`${s.nome} aceito no efetivo! ID #${novoId}`);
     }
@@ -2313,7 +2526,7 @@
       if (s) {
         registrarLog(`Solicitação de ingresso de ${s.nome} recusada`, s.id, "jaleco-down");
       }
-      salvarSolicitacoes();
+      salvarSolicitacoes(null, id);
       showToast("Solicitação recusada.");
     }
 
@@ -2359,7 +2572,7 @@
       `).join("");
     }
 
-    /* DESLIGAMENTO (SOLICITANTE INFORMA SÓ ID E MOTIVO; GESTÃO VÊ QUEM SOLICITOU) */
+    /* DESLIGAMENTO */
     function handleSaidaSubmit(e) {
       e.preventDefault();
       const idNum = Number(document.getElementById("outId").value);
@@ -2395,7 +2608,7 @@
 
       desligamentos.unshift(novoPedido);
       document.getElementById("formDesligamento").reset();
-      salvarDesligamentos();
+      salvarDesligamentos(novoPedido, null);
       showToast("Solicitação de desligamento enviada!");
     }
 
@@ -2427,7 +2640,12 @@
 
       registrarLog(`${info.nome} (${info.sigla}${info.turno ? ` • ${info.turno}` : ""}) foi desligado do efetivo`, info.membroId, "jaleco-down");
       localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
-      salvarDesligamentos();
+      localStorage.setItem("hp_desligamentos_v1", JSON.stringify(desligamentos));
+      if (!suprimirSyncRealtime) {
+        syncMembroDb(null, pedido.membroId);
+        syncDesligamentoDb(null, id);
+      }
+      renderDesligamentos();
       renderMembros();
       showToast(`Desligamento de ${info.nome} aprovado!`);
     }
@@ -2440,7 +2658,7 @@
         const info = obterSolicitanteDesligamento(pedido);
         registrarLog(`Pedido de desligamento de ${info.nome} recusado`, info.membroId, "padrao");
       }
-      salvarDesligamentos();
+      salvarDesligamentos(null, id);
       showToast("Pedido de desligamento recusado.");
     }
 
@@ -2485,7 +2703,7 @@
       const funcaoAntiga = m.funcao;
       m.funcao = novaFuncao;
       registrarLog(`${m.nome} é ${novaFuncao} (antes: ${funcaoAntiga})`, m.id, "padrao");
-      salvarMembros();
+      salvarMembros(m);
       showToast(`Função: ${novaFuncao}`);
     }
 
@@ -2512,7 +2730,7 @@
           m.id,
           delta > 0 ? "jaleco-up" : "jaleco-down"
         );
-        salvarMembros();
+        salvarMembros(m);
         showToast(`Patente: ${m.sigla}`);
       }
     }
@@ -2526,7 +2744,7 @@
       if (m) {
         registrarLog(`${m.nome} foi removido do efetivo`, m.id, "jaleco-down");
       }
-      salvarMembros();
+      salvarMembros(null, id);
       showToast("Membro removido do efetivo.");
     }
 
@@ -3021,6 +3239,8 @@
 
     initSelects();
     syncAdminState();
+    carregarTudoDoSupabase();
+    iniciarRealtimeSupabase();
   </script>
 </body>
 </html>

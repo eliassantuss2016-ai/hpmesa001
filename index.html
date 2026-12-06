@@ -43,6 +43,7 @@
       line-height: 1.48;
     }
 
+    /* TOPBAR */
     .top-header {
       position: sticky;
       top: 0;
@@ -143,6 +144,7 @@
     .section-view { display: none; }
     .section-view.active { display: block; }
 
+    /* PÁGINA INICIAL */
     .hero-panel {
       background: linear-gradient(145deg, #131c2e 0%, #0f172a 60%, #1c1614 100%);
       border: 1.5px solid rgba(245, 158, 11, 0.45);
@@ -207,6 +209,7 @@
       color: var(--gold-light);
     }
 
+    /* CARDS PADRÃO */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -278,6 +281,7 @@
       color: var(--muted);
     }
 
+    /* CARTILHA ILUSTRADA */
     .cartilha-box {
       background: linear-gradient(180deg, #161d2c 0%, #1d1613 100%);
       border: 2px solid var(--gold);
@@ -468,6 +472,7 @@
       line-height: 1.4;
     }
 
+    /* FORMULÁRIOS E BOTÕES */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -589,6 +594,7 @@
       display: block;
     }
 
+    /* TAGS E LISTAS */
     .tag {
       display: inline-block;
       font-size: 10.5px;
@@ -646,6 +652,7 @@
       font-size: 12.5px;
     }
 
+    /* LOGS E HISTÓRICO */
     .logs-list {
       list-style: none;
       display: flex;
@@ -687,6 +694,7 @@
       flex-wrap: wrap;
     }
 
+    /* SOLICITAÇÕES PENDENTES E FÉRIAS */
     .solicitacao-item {
       background: var(--surface-2);
       border: 1px solid rgba(245, 158, 11, 0.45);
@@ -772,6 +780,7 @@
       letter-spacing: 0.5px;
     }
 
+    /* COMANDO EXCLUSIVO + EFETIVO */
     .comando-chefe-linha { margin-bottom: 10px; }
 
     .comando-sub-linha {
@@ -969,6 +978,7 @@
     .member-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .role-select-inline { width: auto; padding: 6px 8px; font-size: 11.5px; border-radius: 8px; }
 
+    /* PAINEL DE EDIÇÃO ABERTO APÓS INSERIR O ID DO COMANDO */
     .member-edit-box {
       display: none;
       margin-top: 10px;
@@ -980,6 +990,7 @@
 
     .member-edit-box.open { display: block; }
 
+    /* PAGINAÇÃO A CADA 15 EFETIVOS */
     .pagination-bar {
       margin-top: 12px;
       padding-top: 10px;
@@ -1023,6 +1034,7 @@
       color: #080c14;
     }
 
+    /* MODAIS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1085,6 +1097,7 @@
 
     .modal-btns { display: flex; gap: 8px; margin-top: 10px; }
 
+    /* RODAPÉ PADRÃO */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1166,6 +1179,7 @@
 
   <div id="toast" class="toast">Copiado!</div>
 
+  <!-- MODAL DE SENHA DA COROA -->
   <div id="crownModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="crownModalTitle">
     <div class="modal-card">
       <h4 id="crownModalTitle"><span>👑</span> Acesso de Gestão</h4>
@@ -1181,6 +1195,7 @@
     </div>
   </div>
 
+  <!-- MODAL PARA INSERIR O ID (4 ALGARISMOS) DADO PELO COMANDO E ABRIR EDIÇÃO -->
   <div id="idEdicaoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="idEdicaoTitle">
     <div class="modal-card">
       <h4 id="idEdicaoTitle"><span>▶️</span> Editar com ID do Comando</h4>
@@ -1197,6 +1212,7 @@
     </div>
   </div>
 
+  <!-- BALÃO DE 3 ITENS APÓS FINALIZAR CADASTRO DE INGRESSO -->
   <div id="solicBalaoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="balaoTitle">
     <div class="modal-card">
       <h4 id="balaoTitle"><span>📋</span> Finalizar Solicitação de Ingresso</h4>
@@ -1230,6 +1246,7 @@
     </div>
   </div>
 
+  <!-- CABEÇALHO FIXO -->
   <header class="top-header">
     <div class="brand-wrap">
       <div class="brand-icon">+</div>
@@ -1245,6 +1262,10 @@
   </header>
 
   <main class="wrap">
+
+    <!-- =================================================================== -->
+    <!-- 1. PÁGINA PRINCIPAL: CONSULTA ORGANIZADA POR SEÇÕES                -->
+    <!-- =================================================================== -->
     <section id="sec-inicio" class="section-view active">
       <div class="hero-panel">
         <span class="hero-badge">Painel de Consulta • Hospital de Mesa</span>
@@ -1259,6 +1280,7 @@
         </div>
       </div>
 
+      <!-- CARTILHA ANTI-ASSÉDIO ILUSTRADA EM DESTAQUE -->
       <article id="cartilha-ilustrada" class="cartilha-box">
         <svg class="cartilha-art" viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração Cartilha Assédio Não é Roleplay">
           <defs>
@@ -1507,6 +1529,7 @@
         </div>
       </article>
 
+      <!-- SEÇÃO DE CONSULTA: SIGLAS -->
       <div id="secao-siglas" class="card">
         <h3>
           <span>Siglas</span>
@@ -1526,6 +1549,7 @@
         </ul>
       </div>
 
+      <!-- SEÇÃO DE CONSULTA: TURNOS, VTRS & OPERAÇÃO -->
       <div id="secao-turnos" class="card">
         <h3>
           <span>Turnos, VTRs & Operação</span>
@@ -1543,6 +1567,7 @@
         </ul>
       </div>
 
+      <!-- SEÇÃO DE CONSULTA: CÓDIGO DISCIPLINAR (MD) -->
       <div id="secao-md" class="card">
         <h3>
           <span>Código Disciplinar (MD)</span>
@@ -1559,6 +1584,9 @@
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- 2. INGRESSO                                                         -->
+    <!-- =================================================================== -->
     <section id="sec-ingresso" class="section-view">
       <div class="section-heading">
         <h2>Solicitação de Ingresso</h2>
@@ -1623,12 +1651,16 @@
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- 3. EFETIVO                                                          -->
+    <!-- =================================================================== -->
     <section id="sec-efetivo" class="section-view">
       <div class="section-heading">
         <h2>Efetivo & Escala</h2>
         <p>ID de 4 algarismos, ▶ no card para editar com aval do comando, 15 por página e exportação PNG.</p>
       </div>
 
+      <!-- ESPAÇO DE LOGS E HISTÓRICO NA ÁREA DE GESTÃO -->
       <div class="card comando-card admin-only" id="logsGestaoCard">
         <h3>
           <span>Logs & Histórico (<span id="logsCount">0</span>)</span>
@@ -1648,6 +1680,7 @@
         <div id="comandoExclusivoBox"></div>
       </div>
 
+      <!-- PESQUISAR E FILTRAR RETRÁTIL -->
       <div id="pesquisarFiltrarCard" class="card collapsible">
         <button type="button" class="card-toggle-header" onclick="togglePesquisarFiltrar()" aria-expanded="false" aria-controls="pesquisarFiltrarBody">
           <span>Pesquisar & Filtrar (<span id="filteredCount">0</span>)</span>
@@ -1682,6 +1715,7 @@
             </div>
           </div>
 
+          <!-- CRIAR OU APAGAR TURNOS -->
           <div class="req-box admin-only" style="margin-top:12px;">
             <label for="novoTurnoInput">Criar ou Apagar Turno (Equipes / Serviços Específicos)</label>
             <div class="inline-row" style="margin-bottom:8px;">
@@ -1691,6 +1725,7 @@
             <div id="gerenciarTurnosLista" class="mini-pill-list"></div>
           </div>
 
+          <!-- RENOMEAR FUNÇÕES -->
           <div class="req-box admin-only" style="margin-top:10px;">
             <label for="funcaoBaseSelect">Renomear Funções no Turno</label>
             <div class="inline-row">
@@ -1717,6 +1752,9 @@
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- 4. FÉRIAS                                                           -->
+    <!-- =================================================================== -->
     <section id="sec-ferias" class="section-view">
       <div class="section-heading">
         <h2>Férias</h2>
@@ -1771,6 +1809,9 @@
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- 5. DESLIGAMENTO                                                     -->
+    <!-- =================================================================== -->
     <section id="sec-desligamento" class="section-view">
       <div class="section-heading">
         <h2>Desligamento</h2>
@@ -1808,8 +1849,10 @@
         </form>
       </div>
     </section>
+
   </main>
 
+  <!-- RODAPÉ: INÍCIO - INGRESSO - PROVA - MACROS - EFETIVO - FÉRIAS - DESLIGAMENTO -->
   <nav class="bottom-nav" aria-label="Barra Inferior">
     <button type="button" class="b-nav-btn active" onclick="goSection('inicio', 0)">
       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -1930,7 +1973,7 @@
     }
 
     function normalizarListaMembros(raw) {
-      const lista = Array.isArray(raw) && raw.length ? raw : INICIAIS;
+      const lista = Array.isArray(raw) ? raw : [];
       const usados = new Set();
 
       return lista.map((m, idx) => {
@@ -1945,50 +1988,21 @@
           sigla: normalizarPatente(m.sigla),
           nome: (m.nome || `Membro ${idx + 1}`).trim(),
           discord: normalizarAt(m.discord),
-          turno: m.turno || "Noite",
+          turno: isComandoAltoEscalao(m.sigla) ? "" : (m.turno || "Noite"),
           funcao: m.funcao || "Médico",
           avalAtualizacao: Boolean(m.aval_atualizacao ?? m.avalAtualizacao)
         };
       });
     }
 
-    function aplicarComandoAtualizado(lista) {
-      const mapaComando = {
-        1002: { sigla: "MÉDICO-CHEFE", nome: "Dr. Shaun Murphy", discord: "@dr.shaun_murphy_os", turno: "", funcao: "Líder de Turno" },
-        1003: { sigla: "MED SUB CHEFE", nome: "Dra. Nandinha", discord: "@nanda_th9", turno: "", funcao: "Líder de Turno" },
-        1004: { sigla: "MED SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Sub-Líder" }
-      };
-
-      const atualizada = lista.map(m => mapaComando[m.id] ? { ...m, ...mapaComando[m.id] } : m);
-      const idsPresentes = new Set(atualizada.map(m => Number(m.id)));
-      [1002, 1003, 1004].forEach(idCmd => {
-        if (!idsPresentes.has(idCmd)) {
-          const base = INICIAIS.find(x => x.id === idCmd);
-          if (base) atualizada.push({ ...base });
-        }
-      });
-
-      return atualizada.filter(m => {
-        if (m.id === 1002 || m.id === 1003 || m.id === 1004) return true;
-        const p = normalizarPatente(m.sigla);
-        return p !== "MÉDICO-CHEFE" && p !== "MED SUB CHEFE";
-      });
-    }
-
-    let membros = aplicarComandoAtualizado(
-      normalizarListaMembros(JSON.parse(localStorage.getItem("hp_membros_unificado_v1")))
-    );
-    localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
-
-    let solicitacoes = JSON.parse(localStorage.getItem("hp_solicitacoes_v1")) || [];
-    let desligamentos = JSON.parse(localStorage.getItem("hp_desligamentos_v1")) || [];
-    let solicitacoesFerias = JSON.parse(localStorage.getItem("hp_solicitacoes_ferias_v1")) || [];
-    let membrosEmFerias = JSON.parse(localStorage.getItem("hp_membros_em_ferias_v1")) || [];
-    let logsGestao = JSON.parse(localStorage.getItem("hp_logs_gestao_v1")) || [];
-    let turnos = JSON.parse(localStorage.getItem("hp_turnos_v1"));
-    if (!Array.isArray(turnos) || !turnos.length) turnos = [...TURNOS_PADRAO];
-    let funcoes = JSON.parse(localStorage.getItem("hp_funcoes_v1"));
-    if (!Array.isArray(funcoes) || !funcoes.length) funcoes = [...FUNCOES_PADRAO];
+    let membros = [];
+    let solicitacoes = [];
+    let desligamentos = [];
+    let solicitacoesFerias = [];
+    let membrosEmFerias = [];
+    let logsGestao = [];
+    let turnos = [...TURNOS_PADRAO];
+    let funcoes = [...FUNCOES_PADRAO];
 
     let rascunhoSolic = null;
     let expandidos = new Set();
@@ -1996,6 +2010,7 @@
     let adminLiberado = false;
     let paginaAtual = 1;
     let filtroAberto = false;
+    let avalGlobalAtivo = false;
 
     function showToast(msg, isErr = false) {
       const el = document.getElementById("toast");
@@ -2006,6 +2021,7 @@
       window._toastTimer = setTimeout(() => { el.style.display = "none"; }, isErr ? 4200 : 2200);
     }
 
+    /* CAMADA SUPABASE */
     async function sbUpsertMembro(m) {
       if (!sb) return;
       const { error } = await sb.from("hp_membros").upsert([{
@@ -2013,7 +2029,7 @@
         sigla: normalizarPatente(m.sigla),
         nome: m.nome,
         discord: normalizarAt(m.discord),
-        turno: m.turno || "",
+        turno: isComandoAltoEscalao(m.sigla) ? "" : (m.turno || ""),
         funcao: m.funcao || "Médico",
         aval_atualizacao: Boolean(m.avalAtualizacao),
         atualizado_em: new Date().toISOString()
@@ -2035,13 +2051,39 @@
         sigla: normalizarPatente(s.sigla),
         discord: normalizarAt(s.discord),
         turno: s.turno || "",
-        tem_hc: s.temHC || "Sim",
-        idade: Number(s.idade) || 16,
+        funcao: s.funcao || funcoes[0] || "Médico",
         instrucao_teorica: s.instrucaoTeorica || "Não",
         instrucao_pratica: s.instrucaoPratica || "Não",
-        observacao: `${normalizarAt(s.discord)} • ${s.turno} • HC:${s.temHC} • Idade:${s.idade} • Teórica:${s.instrucaoTeorica} • Prática:${s.instrucaoPratica}`
+        observacao: `HC:${s.temHC || "Sim"} • Idade:${s.idade || 16}+ • ${normalizarAt(s.discord)} • ${s.turno} • Teórica:${s.instrucaoTeorica} • Prática:${s.instrucaoPratica}`
       }]);
       if (error) showToast(`Erro Supabase (hp_solicitacoes): ${error.message}`, true);
+    }
+
+    async function sbUpdateSolicitacao(s) {
+      if (!sb || !s) return;
+      const patch = {
+        sigla: normalizarPatente(s.sigla),
+        turno: s.turno || "",
+        funcao: s.funcao || funcoes[0] || "Médico"
+      };
+      if (s.supabaseId) {
+        const { error } = await sb.from("hp_solicitacoes").update(patch).eq("id", s.supabaseId);
+        if (error) showToast(`Erro Supabase (hp_solicitacoes): ${error.message}`, true);
+      } else if (s.id) {
+        const { error } = await sb.from("hp_solicitacoes").update(patch).eq("membro_id", Number(s.id));
+        if (error) showToast(`Erro Supabase (hp_solicitacoes): ${error.message}`, true);
+      }
+    }
+
+    async function sbDeleteSolicitacao(s) {
+      if (!sb || !s) return;
+      if (s.supabaseId) {
+        const { error } = await sb.from("hp_solicitacoes").delete().eq("id", s.supabaseId);
+        if (error) showToast(`Erro Supabase (hp_solicitacoes): ${error.message}`, true);
+      } else if (s.id) {
+        const { error } = await sb.from("hp_solicitacoes").delete().eq("membro_id", Number(s.id));
+        if (error) showToast(`Erro Supabase (hp_solicitacoes): ${error.message}`, true);
+      }
     }
 
     async function sbInsertDesligamento(d) {
@@ -2056,17 +2098,69 @@
       if (error) showToast(`Erro Supabase (hp_desligamentos): ${error.message}`, true);
     }
 
+    async function sbDeleteDesligamento(d) {
+      if (!sb || !d) return;
+      if (d.supabaseId) {
+        const { error } = await sb.from("hp_desligamentos").delete().eq("id", d.supabaseId);
+        if (error) showToast(`Erro Supabase (hp_desligamentos): ${error.message}`, true);
+      } else if (d.membroId) {
+        const { error } = await sb.from("hp_desligamentos").delete().eq("membro_id", Number(d.membroId));
+        if (error) showToast(`Erro Supabase (hp_desligamentos): ${error.message}`, true);
+      }
+    }
+
+    async function sbInsertFerias(f, status = "pendente") {
+      if (!sb) return;
+      const { error } = await sb.from("hp_ferias").insert([{
+        membro_id: Number(f.membroId ?? f.id) || null,
+        nome: f.nome,
+        sigla: normalizarPatente(f.sigla),
+        discord: normalizarAt(f.discord),
+        turno: f.turno || "",
+        funcao: f.funcao || funcoes[0] || "Médico",
+        duracao: f.duracao || "1D",
+        motivo: f.motivo || "",
+        fim_em: f.fimEm ? new Date(Number(f.fimEm)).toISOString() : null,
+        status
+      }]);
+      if (error) showToast(`Erro Supabase (hp_ferias): ${error.message}`, true);
+    }
+
+    async function sbUpdateFerias(item, campos) {
+      if (!sb || !item) return;
+      if (item.supabaseId) {
+        const { error } = await sb.from("hp_ferias").update(campos).eq("id", item.supabaseId);
+        if (error) showToast(`Erro Supabase (hp_ferias): ${error.message}`, true);
+      } else if (item.membroId || item.id) {
+        const { error } = await sb.from("hp_ferias").update(campos).eq("membro_id", Number(item.membroId ?? item.id));
+        if (error) showToast(`Erro Supabase (hp_ferias): ${error.message}`, true);
+      }
+    }
+
+    async function sbDeleteFerias(item) {
+      if (!sb || !item) return;
+      if (item.supabaseId) {
+        const { error } = await sb.from("hp_ferias").delete().eq("id", item.supabaseId);
+        if (error) showToast(`Erro Supabase (hp_ferias): ${error.message}`, true);
+      } else if (item.membroId || item.id) {
+        const { error } = await sb.from("hp_ferias").delete().eq("membro_id", Number(item.membroId ?? item.id));
+        if (error) showToast(`Erro Supabase (hp_ferias): ${error.message}`, true);
+      }
+    }
+
     async function sbInsertLog(acao, detalhes) {
       if (!sb) return;
       const { error } = await sb.from("hp_logs").insert([{ acao, detalhes }]);
       if (error) showToast(`Erro Supabase (hp_logs): ${error.message}`, true);
     }
 
-    async function sbSetAvalState(ativo) {
+    async function sbSalvarHubConfig() {
       if (!sb) return;
       const { error } = await sb.from("hp_hub_state").upsert([{
         id: 1,
-        aval_ativo: Boolean(ativo),
+        aval_ativo: avalGlobalAtivo,
+        turnos_json: turnos,
+        funcoes_json: funcoes,
         atualizado_por: "gestao",
         atualizado_em: new Date().toISOString()
       }], { onConflict: "id" });
@@ -2074,16 +2168,141 @@
     }
 
     async function carregarDoSupabase() {
-      if (!sb) return;
-      const { data, error } = await sb.from("hp_membros").select("*").order("id", { ascending: true });
-      if (error) {
-        showToast(`Erro ao carregar hp_membros: ${error.message}`, true);
+      if (!sb) {
+        showToast("Cliente Supabase indisponível.", true);
         return;
       }
-      if (Array.isArray(data) && data.length) {
-        membros = aplicarComandoAtualizado(normalizarListaMembros(data));
-        localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
-        renderMembros();
+
+      const [membrosRes, stateRes, solicRes, deslRes, feriasRes, logsRes] = await Promise.allSettled([
+        sb.from("hp_membros").select("*").order("id", { ascending: true }),
+        sb.from("hp_hub_state").select("*").eq("id", 1).maybeSingle(),
+        sb.from("hp_solicitacoes").select("*").order("id", { ascending: false }),
+        sb.from("hp_desligamentos").select("*").order("id", { ascending: false }),
+        sb.from("hp_ferias").select("*").order("id", { ascending: false }),
+        sb.from("hp_logs").select("*").order("id", { ascending: false }).limit(200)
+      ]);
+
+      if (stateRes.status === "fulfilled" && !stateRes.value.error && stateRes.value.data) {
+        const st = stateRes.value.data;
+        avalGlobalAtivo = Boolean(st.aval_ativo);
+        if (Array.isArray(st.turnos_json) && st.turnos_json.length) {
+          turnos = st.turnos_json.map(String);
+        }
+        if (Array.isArray(st.funcoes_json) && st.funcoes_json.length) {
+          funcoes = st.funcoes_json.map(String);
+        }
+        initSelects();
+        renderGerenciarTurnos();
+      }
+
+      if (membrosRes.status === "fulfilled") {
+        if (membrosRes.value.error) {
+          showToast(`Erro ao carregar hp_membros: ${membrosRes.value.error.message}`, true);
+        } else {
+          membros = normalizarListaMembros(membrosRes.value.data || []);
+          renderMembros();
+        }
+      }
+
+      if (solicRes.status === "fulfilled" && !solicRes.value.error) {
+        solicitacoes = (solicRes.value.data || []).map((row, idx) => {
+          const obs = row.observacao || "";
+          const hcMatch = obs.match(/HC:(Sim|Não)/i);
+          const idadeMatch = obs.match(/Idade:(\d+)\+?/i);
+          return {
+            id: Number(row.membro_id) || (Date.now() + idx),
+            supabaseId: row.id,
+            sigla: normalizarPatente(row.sigla),
+            nome: (row.nome || "").trim(),
+            discord: normalizarAt(row.discord),
+            turno: row.turno || turnos[0] || "Noite",
+            funcao: row.funcao || funcoes[0] || "Médico",
+            temHC: hcMatch ? hcMatch[1] : "Sim",
+            idade: idadeMatch ? Number(idadeMatch[1]) : 16,
+            instrucaoTeorica: row.instrucao_teorica || "Não",
+            instrucaoPratica: row.instrucao_pratica || "Não"
+          };
+        });
+        renderSolicitacoes();
+      }
+
+      if (deslRes.status === "fulfilled" && !deslRes.value.error) {
+        desligamentos = (deslRes.value.data || []).map((row, idx) => ({
+          id: row.id || (Date.now() + idx),
+          supabaseId: row.id,
+          membroId: Number(row.membro_id) || 0,
+          sigla: normalizarPatente(row.sigla),
+          nome: (row.nome || "").trim(),
+          discord: normalizarAt(row.discord),
+          turno: row.turno || "",
+          funcao: row.funcao || "",
+          motivo: row.motivo || ""
+        }));
+        renderDesligamentos();
+      }
+
+      if (feriasRes.status === "fulfilled" && !feriasRes.value.error) {
+        const pendentes = [];
+        const ativas = [];
+        const agora = Date.now();
+
+        (feriasRes.value.data || []).forEach((row, idx) => {
+          const fimMs = row.fim_em ? new Date(row.fim_em).getTime() : 0;
+          const statusRow = (row.status || "").toLowerCase();
+
+          if (statusRow === "ativa" || statusRow === "aprovada" || (fimMs > agora)) {
+            ativas.push({
+              id: Number(row.membro_id) || (Date.now() + idx),
+              supabaseId: row.id,
+              sigla: normalizarPatente(row.sigla),
+              nome: (row.nome || "").trim(),
+              discord: normalizarAt(row.discord),
+              turno: row.turno || "",
+              funcao: row.funcao || funcoes[0] || "Médico",
+              avalAtualizacao: false,
+              duracao: row.duracao || "1D",
+              motivo: row.motivo || "",
+              fimEm: fimMs || (agora + duracaoParaMs(row.duracao || "1D"))
+            });
+          } else if (statusRow !== "encerrada" && statusRow !== "recusada") {
+            pendentes.push({
+              id: row.id || (Date.now() + idx),
+              supabaseId: row.id,
+              membroId: Number(row.membro_id) || 0,
+              sigla: normalizarPatente(row.sigla),
+              nome: (row.nome || "").trim(),
+              discord: normalizarAt(row.discord),
+              turno: row.turno || "",
+              funcao: row.funcao || funcoes[0] || "Médico",
+              duracao: row.duracao || "1D",
+              motivo: row.motivo || ""
+            });
+          }
+        });
+
+        solicitacoesFerias = pendentes;
+        membrosEmFerias = ativas;
+        renderSolicitacoesFerias();
+        renderEmFerias();
+        processarContadoresFerias();
+      }
+
+      if (logsRes.status === "fulfilled" && !logsRes.value.error) {
+        logsGestao = (logsRes.value.data || []).map((row, idx) => {
+          const matchId = (row.detalhes || "").match(/\[ID #(\d{4})\]/);
+          const textoLimpo = (row.detalhes || row.acao || "").replace(/^\[ID #\d{4}\]\s*/, "");
+          const dataFmt = row.criado_em
+            ? new Date(row.criado_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+            : new Date().toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+          return {
+            id: row.id || (Date.now() + idx),
+            texto: textoLimpo,
+            membroId: matchId ? Number(matchId[1]) : null,
+            tipo: row.acao || "padrao",
+            dataHora: dataFmt
+          };
+        });
+        renderLogs();
       }
     }
 
@@ -2097,23 +2316,29 @@
     }
 
     function salvarTurnos() {
-      localStorage.setItem("hp_turnos_v1", JSON.stringify(turnos));
       refreshTurnosSelects();
       renderGerenciarTurnos();
+      sbSalvarHubConfig();
     }
 
     function salvarFuncoes() {
-      localStorage.setItem("hp_funcoes_v1", JSON.stringify(funcoes));
       refreshFuncoesSelects();
       renderMembros();
+      sbSalvarHubConfig();
     }
 
     function criarTurno() {
       if (!adminLiberado) return;
       const input = document.getElementById("novoTurnoInput");
       const nomeTurno = (input?.value || "").trim();
-      if (!nomeTurno) return showToast("Digite o nome do turno.");
-      if (turnos.some(t => t.toLowerCase() === nomeTurno.toLowerCase())) return showToast("Esse turno já existe.");
+      if (!nomeTurno) {
+        showToast("Digite o nome do turno.");
+        return;
+      }
+      if (turnos.some(t => t.toLowerCase() === nomeTurno.toLowerCase())) {
+        showToast("Esse turno já existe.");
+        return;
+      }
       turnos.push(nomeTurno);
       input.value = "";
       registrarLog(`Turno "${nomeTurno}" criado`, null, "info-edit");
@@ -2123,7 +2348,10 @@
 
     function apagarTurno(nomeTurno) {
       if (!adminLiberado) return;
-      if (turnos.length <= 1) return showToast("Mantenha pelo menos 1 turno ativo.");
+      if (turnos.length <= 1) {
+        showToast("Mantenha pelo menos 1 turno ativo.");
+        return;
+      }
       const substituto = turnos.find(t => t !== nomeTurno) || "Noite";
       turnos = turnos.filter(t => t !== nomeTurno);
       membros.forEach(m => {
@@ -2132,7 +2360,6 @@
           sbUpsertMembro(m);
         }
       });
-      localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
       registrarLog(`Turno "${nomeTurno}" apagado`, null, "jaleco-down");
       salvarTurnos();
       renderMembros();
@@ -2184,11 +2411,20 @@
       const idx = Number(sel?.value);
       const novoNome = (input?.value || "").trim();
 
-      if (Number.isNaN(idx) || !funcoes[idx]) return showToast("Selecione uma função.");
-      if (!novoNome) return showToast("Digite o novo nome da função.");
+      if (Number.isNaN(idx) || !funcoes[idx]) {
+        showToast("Selecione uma função.");
+        return;
+      }
+      if (!novoNome) {
+        showToast("Digite o novo nome da função.");
+        return;
+      }
 
       const antigoNome = funcoes[idx];
-      if (antigoNome === novoNome) return showToast("Informe um nome diferente.");
+      if (antigoNome === novoNome) {
+        showToast("Informe um nome diferente.");
+        return;
+      }
 
       funcoes[idx] = novoNome;
       membros.forEach(m => {
@@ -2197,7 +2433,6 @@
           sbUpsertMembro(m);
         }
       });
-      localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
       input.value = "";
       registrarLog(`Função "${antigoNome}" renomeada para "${novoNome}"`, null, "info-edit");
       salvarFuncoes();
@@ -2214,11 +2449,7 @@
       if (caret) caret.textContent = filtroAberto ? "▲" : "▼";
     }
 
-    function salvarLogs() {
-      localStorage.setItem("hp_logs_gestao_v1", JSON.stringify(logsGestao));
-      renderLogs();
-    }
-
+    /* LOGS E HISTÓRICO */
     function registrarLog(mensagem, membroId, tipo) {
       const agora = new Date().toLocaleString("pt-BR", {
         day: "2-digit",
@@ -2233,20 +2464,32 @@
         tipo: tipo || "padrao",
         dataHora: agora
       });
-      if (logsGestao.length > 200) logsGestao = logsGestao.slice(0, 200);
-      salvarLogs();
+      if (logsGestao.length > 200) {
+        logsGestao = logsGestao.slice(0, 200);
+      }
+      renderLogs();
       sbInsertLog(tipo || "padrao", `${membroId ? `[ID #${membroId}] ` : ""}${mensagem}`);
     }
 
-    function limparLogs() {
+    async function limparLogs() {
       if (!adminLiberado) return;
       logsGestao = [];
-      salvarLogs();
+      renderLogs();
+      if (sb) {
+        const { error } = await sb.from("hp_logs").delete().not("id", "is", null);
+        if (error) {
+          showToast(`Erro Supabase (hp_logs): ${error.message}`, true);
+          return;
+        }
+      }
       showToast("Histórico de logs limpo!");
     }
 
     function copiarLogs() {
-      if (!logsGestao.length) return showToast("Nenhum log para copiar.");
+      if (!logsGestao.length) {
+        showToast("Nenhum log para copiar.");
+        return;
+      }
       const txt = logsGestao
         .map(l => `[${l.dataHora}]${l.membroId ? ` [ID #${l.membroId}]` : ""} ${l.texto}`)
         .join("\n");
@@ -2323,6 +2566,7 @@
       }
     }
 
+    /* ABRIR EDIÇÃO INSERINDO O ID (4 ALGARISMOS) DADO PELO COMANDO */
     function openIdEdicaoModal(idPredefinido) {
       document.getElementById("idEdicaoErr").textContent = "";
       document.getElementById("inputIdEdicao").value = isIdQuatroDigitos(Number(idPredefinido)) ? String(idPredefinido) : "";
@@ -2351,7 +2595,7 @@
         return;
       }
 
-      if (!adminLiberado && !membro.avalAtualizacao) {
+      if (!adminLiberado && !membro.avalAtualizacao && !avalGlobalAtivo) {
         errEl.textContent = `ID #${idNum} ainda não recebeu o aval do comando.`;
         return;
       }
@@ -2372,12 +2616,17 @@
     }
 
     function copiarTexto(texto, aviso) {
-      navigator.clipboard.writeText(texto).then(() => showToast(aviso || "Copiado!"));
+      navigator.clipboard.writeText(texto).then(() => {
+        showToast(aviso || "Copiado!");
+      });
     }
 
     function toggleExpand(id) {
-      if (expandidos.has(id)) expandidos.delete(id);
-      else expandidos.add(id);
+      if (expandidos.has(id)) {
+        expandidos.delete(id);
+      } else {
+        expandidos.add(id);
+      }
       renderMembros();
     }
 
@@ -2386,7 +2635,9 @@
       const m = membros.find(x => x.id === id);
       if (!m) return;
       m.avalAtualizacao = !m.avalAtualizacao;
-      if (!m.avalAtualizacao) editoresAbertos.delete(id);
+      if (!m.avalAtualizacao) {
+        editoresAbertos.delete(id);
+      }
       registrarLog(
         m.avalAtualizacao
           ? `${m.nome} recebeu aval para editar informações`
@@ -2394,8 +2645,10 @@
         m.id,
         "info-edit"
       );
-      sbSetAvalState(m.avalAtualizacao);
-      salvarMembros();
+      avalGlobalAtivo = membros.some(item => item.avalAtualizacao);
+      sbSalvarHubConfig();
+      sbUpsertMembro(m);
+      renderMembros();
       showToast(
         m.avalAtualizacao
           ? `Aval dado para ${m.nome} • ID #${m.id}`
@@ -2407,12 +2660,22 @@
       const m = membros.find(x => x.id === id);
       if (!m) return;
 
-      if (!adminLiberado && !m.avalAtualizacao) {
-        return showToast("Peça o aval e o ID ao comando.");
+      if (!adminLiberado && !m.avalAtualizacao && !avalGlobalAtivo) {
+        showToast("Peça o aval e o ID ao comando.");
+        return;
       }
 
-      const novoNome = (document.getElementById(`edit-nome-${id}`)?.value || "").trim();
-      if (!novoNome) return showToast("Informe o nome.");
+      const nomeInput = document.getElementById(`edit-nome-${id}`);
+      const dcInput = document.getElementById(`edit-dc-${id}`);
+      const patSelect = document.getElementById(`edit-pat-${id}`);
+      const turnoSelect = document.getElementById(`edit-turno-${id}`);
+      const funcSelect = document.getElementById(`edit-func-${id}`);
+
+      const novoNome = (nomeInput?.value || "").trim();
+      if (!novoNome) {
+        showToast("Informe o nome.");
+        return;
+      }
 
       const nomeAntigo = m.nome;
       const dcAntigo = normalizarAt(m.discord);
@@ -2420,10 +2683,10 @@
       const turnoAntigo = m.turno;
       const funcAntiga = m.funcao;
 
-      const novoDc = normalizarAt(document.getElementById(`edit-dc-${id}`)?.value || m.discord);
-      const novaPat = normalizarPatente(document.getElementById(`edit-pat-${id}`)?.value || m.sigla);
-      const novoTurno = isComandoAltoEscalao(novaPat) ? "" : (document.getElementById(`edit-turno-${id}`)?.value || m.turno || turnos[0] || "Noite");
-      const novaFunc = document.getElementById(`edit-func-${id}`)?.value || m.funcao;
+      const novoDc = normalizarAt(dcInput?.value || m.discord);
+      const novaPat = normalizarPatente(patSelect?.value || m.sigla);
+      const novoTurno = isComandoAltoEscalao(novaPat) ? "" : (turnoSelect?.value || m.turno || turnos[0] || "Noite");
+      const novaFunc = funcSelect?.value || m.funcao;
 
       const mudouNome = novoNome !== nomeAntigo;
       const mudouDc = novoDc !== dcAntigo;
@@ -2437,29 +2700,39 @@
       m.turno = novoTurno;
       m.funcao = novaFunc;
 
-      if (!adminLiberado) m.avalAtualizacao = false;
+      if (!adminLiberado) {
+        m.avalAtualizacao = false;
+      }
+
       editoresAbertos.delete(id);
 
-      if (mudouNome) registrarLog(`${nomeAntigo} mudou de nome para ${novoNome}`, m.id, "info-edit");
-      if (mudouDc) registrarLog(`${m.nome} mudou o discord (${dcAntigo} → ${novoDc})`, m.id, "info-edit");
+      if (mudouNome) {
+        registrarLog(`${nomeAntigo} mudou de nome para ${novoNome}`, m.id, "info-edit");
+      }
+      if (mudouDc) {
+        registrarLog(`${m.nome} mudou o discord (${dcAntigo} → ${novoDc})`, m.id, "info-edit");
+      }
       if (mudouPat) {
         const idxAnt = indicePatente(patAntiga);
         const idxNov = indicePatente(novaPat);
-        registrarLog(
-          idxNov > idxAnt
-            ? `${m.nome} subiu jaleco (${patAntiga} → ${novaPat})`
-            : `${m.nome} desceu jaleco (${patAntiga} → ${novaPat})`,
-          m.id,
-          idxNov > idxAnt ? "jaleco-up" : "jaleco-down"
-        );
+        if (idxNov > idxAnt) {
+          registrarLog(`${m.nome} subiu jaleco (${patAntiga} → ${novaPat})`, m.id, "jaleco-up");
+        } else {
+          registrarLog(`${m.nome} desceu jaleco (${patAntiga} → ${novaPat})`, m.id, "jaleco-down");
+        }
       }
-      if (mudouTurno) registrarLog(`${m.nome} mudou de plantão (${turnoAntigo} → ${novoTurno})`, m.id, "padrao");
-      if (mudouFunc) registrarLog(`${m.nome} é ${novaFunc} (antes: ${funcAntiga})`, m.id, "padrao");
+      if (mudouTurno) {
+        registrarLog(`${m.nome} mudou de plantão (${turnoAntigo} → ${novoTurno})`, m.id, "padrao");
+      }
+      if (mudouFunc) {
+        registrarLog(`${m.nome} é ${novaFunc} (antes: ${funcAntiga})`, m.id, "padrao");
+      }
       if (!mudouNome && !mudouDc && !mudouPat && !mudouTurno && !mudouFunc) {
         registrarLog(`${m.nome} editou info`, m.id, "info-edit");
       }
 
-      salvarMembros();
+      sbUpsertMembro(m);
+      renderMembros();
       showToast("Informações salvas e campo recolhido!");
     }
 
@@ -2467,7 +2740,12 @@
       const inPat = document.getElementById("inPatente");
       const fltPat = document.getElementById("fltPatente");
 
-      inPat.innerHTML = PATENTES.map(p => `<option value="${p.sigla}">${p.sigla} — ${p.nome}</option>`).join("");
+      const patOptions = PATENTES.map(p =>
+        `<option value="${p.sigla}">${p.sigla} — ${p.nome}</option>`
+      ).join("");
+
+      inPat.innerHTML = patOptions;
+
       fltPat.innerHTML = `<option value="">Todas as patentes</option>` +
         PATENTES.map(p => `<option value="${p.sigla}">${p.sigla} (${p.nome})</option>`).join("");
 
@@ -2480,44 +2758,23 @@
       document.querySelectorAll(".bottom-nav .b-nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("sec-" + secId).classList.add("active");
       const navBtns = document.querySelectorAll(".bottom-nav .b-nav-btn");
-      if (typeof navIndex === "number" && navBtns[navIndex]) navBtns[navIndex].classList.add("active");
+      if (typeof navIndex === "number" && navBtns[navIndex]) {
+        navBtns[navIndex].classList.add("active");
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function salvarMembros() {
-      localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
-      membros.forEach(m => sbUpsertMembro(m));
-      renderMembros();
-    }
-
-    function salvarSolicitacoes() {
-      localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
-      renderSolicitacoes();
-    }
-
-    function salvarDesligamentos() {
-      localStorage.setItem("hp_desligamentos_v1", JSON.stringify(desligamentos));
-      renderDesligamentos();
-    }
-
-    function salvarSolicitacoesFerias() {
-      localStorage.setItem("hp_solicitacoes_ferias_v1", JSON.stringify(solicitacoesFerias));
-      renderSolicitacoesFerias();
-    }
-
-    function salvarEmFerias() {
-      localStorage.setItem("hp_membros_em_ferias_v1", JSON.stringify(membrosEmFerias));
-      renderEmFerias();
     }
 
     function buscarDuplicidade(nome, discord) {
       const nLower = (nome || "").toLowerCase().trim();
       const dLower = normalizarAt(discord).toLowerCase();
-      return [...membros, ...solicitacoes, ...membrosEmFerias].find(item =>
-        item.nome.toLowerCase().trim() === nLower || normalizarAt(item.discord).toLowerCase() === dLower
+      const todos = [...membros, ...solicitacoes, ...membrosEmFerias];
+      return todos.find(item =>
+        item.nome.toLowerCase().trim() === nLower ||
+        normalizarAt(item.discord).toLowerCase() === dLower
       );
     }
 
+    /* INGRESSO: TEM HC? + IDADE >= 16 */
     function avaliarRequisitosIngresso() {
       const temHC = document.getElementById("reqTemHC").value;
       const idadeRaw = document.getElementById("reqIdade").value;
@@ -2559,7 +2816,8 @@
     function handleSolicSubmit(e) {
       e.preventDefault();
       if (!avaliarRequisitosIngresso()) {
-        return showToast("Responda 'Tem HC? = Sim' e idade a partir de 16 anos.");
+        showToast("Responda 'Tem HC? = Sim' e idade a partir de 16 anos.");
+        return;
       }
 
       const nome = document.getElementById("inNome").value.trim();
@@ -2580,7 +2838,8 @@
       };
 
       const dup = buscarDuplicidade(nome, discord);
-      document.getElementById("balaoDuplicidade").textContent = dup
+      const dupEl = document.getElementById("balaoDuplicidade");
+      dupEl.textContent = dup
         ? `Atenção: já existe registro com "${dup.nome}" ou "${normalizarAt(dup.discord)}".`
         : "";
 
@@ -2595,20 +2854,19 @@
       document.getElementById("solicBalaoModal").classList.remove("open");
     }
 
-    function confirmarEnvioSolicitacao() {
+    async function confirmarEnvioSolicitacao() {
       if (!rascunhoSolic) return;
       const novaSolic = {
         ...rascunhoSolic,
         instrucaoTeorica: document.getElementById("balaoTeorica").value,
         instrucaoPratica: document.getElementById("balaoPratica").value
       };
-      solicitacoes.unshift(novaSolic);
-      sbInsertSolicitacao(novaSolic);
       rascunhoSolic = null;
       document.getElementById("formSolicitacao").reset();
       avaliarRequisitosIngresso();
       closeSolicBalao();
-      salvarSolicitacoes();
+      await sbInsertSolicitacao(novaSolic);
+      await carregarDoSupabase();
       showToast("Solicitação de ingresso enviada!");
     }
 
@@ -2617,10 +2875,10 @@
       const s = solicitacoes.find(item => item.id === id);
       if (!s) return;
       s[campo] = campo === "sigla" ? normalizarPatente(valor) : valor;
-      localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
+      sbUpdateSolicitacao(s);
     }
 
-    function aceitarSolicitacao(id) {
+    async function aceitarSolicitacao(id) {
       if (!adminLiberado) return;
       const s = solicitacoes.find(item => item.id === id);
       if (!s) return;
@@ -2644,23 +2902,20 @@
         avalAtualizacao: false
       };
 
-      membros.unshift(novoMembro);
-      solicitacoes = solicitacoes.filter(item => item.id !== id);
-      sbUpsertMembro(novoMembro);
-
+      await sbUpsertMembro(novoMembro);
+      await sbDeleteSolicitacao(s);
       registrarLog(`${s.nome} ingressou no efetivo (${patFinal}${isComandoAltoEscalao(patFinal) ? "" : ` • ${s.turno}`})`, novoId, "jaleco-up");
-      localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
-      salvarSolicitacoes();
-      renderMembros();
+      await carregarDoSupabase();
       showToast(`${s.nome} aceito no efetivo! ID #${novoId}`);
     }
 
-    function recusarSolicitacao(id) {
+    async function recusarSolicitacao(id) {
       if (!adminLiberado) return;
       const s = solicitacoes.find(item => item.id === id);
-      solicitacoes = solicitacoes.filter(item => item.id !== id);
-      if (s) registrarLog(`Solicitação de ingresso de ${s.nome} recusada`, s.id, "jaleco-down");
-      salvarSolicitacoes();
+      if (!s) return;
+      await sbDeleteSolicitacao(s);
+      registrarLog(`Solicitação de ingresso de ${s.nome} recusada`, s.id, "jaleco-down");
+      await carregarDoSupabase();
       showToast("Solicitação recusada.");
     }
 
@@ -2705,6 +2960,7 @@
       `).join("");
     }
 
+    /* FÉRIAS */
     function duracaoParaMs(duracao) {
       const dias = duracao === "7D" ? 7 : duracao === "3D" ? 3 : 1;
       return dias * 24 * 60 * 60 * 1000;
@@ -2720,20 +2976,34 @@
       return `${pad2(dias)}D:${pad2(horas)}H:${pad2(minutos)}MIN:${pad2(segundos)}S`;
     }
 
-    function handleFeriasSubmit(e) {
+    async function handleFeriasSubmit(e) {
       e.preventDefault();
       const idNum = Number(document.getElementById("feriasId").value);
       const duracao = document.getElementById("feriasDuracao").value;
       const motivo = document.getElementById("feriasMotivo").value.trim();
 
-      if (!isIdQuatroDigitos(idNum)) return showToast("Digite um ID válido de 4 algarismos (1000 a 9999).");
-      if (membrosEmFerias.some(f => Number(f.id) === idNum)) return showToast(`ID #${idNum} já está em férias.`);
-      if (solicitacoesFerias.some(s => Number(s.membroId) === idNum)) return showToast(`Já existe solicitação de férias pendente para o ID #${idNum}.`);
+      if (!isIdQuatroDigitos(idNum)) {
+        showToast("Digite um ID válido de 4 algarismos (1000 a 9999).");
+        return;
+      }
+
+      if (membrosEmFerias.some(f => Number(f.id) === idNum)) {
+        showToast(`ID #${idNum} já está em férias.`);
+        return;
+      }
+
+      if (solicitacoesFerias.some(s => Number(s.membroId) === idNum)) {
+        showToast(`Já existe solicitação de férias pendente para o ID #${idNum}.`);
+        return;
+      }
 
       const membro = membros.find(m => Number(m.id) === idNum);
-      if (!membro) return showToast(`ID #${idNum} não encontrado no efetivo.`);
+      if (!membro) {
+        showToast(`ID #${idNum} não encontrado no efetivo.`);
+        return;
+      }
 
-      solicitacoesFerias.unshift({
+      const novoPedido = {
         id: Date.now(),
         membroId: membro.id,
         sigla: normalizarPatente(membro.sigla),
@@ -2743,20 +3013,21 @@
         funcao: membro.funcao || funcoes[0] || "Médico",
         duracao,
         motivo
-      });
+      };
 
+      await sbInsertFerias(novoPedido, "pendente");
       document.getElementById("formFerias").reset();
-      salvarSolicitacoesFerias();
+      await carregarDoSupabase();
       showToast("Solicitação de férias enviada!");
     }
 
-    function darFerias(solId) {
+    async function darFerias(solId) {
       if (!adminLiberado) return;
       const pedido = solicitacoesFerias.find(s => s.id === solId);
       if (!pedido) return;
 
-      const idxMembro = membros.findIndex(m => Number(m.id) === Number(pedido.membroId));
-      const baseMembro = idxMembro >= 0 ? { ...membros[idxMembro] } : {
+      const atualMembro = membros.find(m => Number(m.id) === Number(pedido.membroId));
+      const baseMembro = atualMembro ? { ...atualMembro } : {
         id: pedido.membroId,
         sigla: normalizarPatente(pedido.sigla),
         nome: pedido.nome,
@@ -2766,40 +3037,47 @@
         avalAtualizacao: false
       };
 
-      if (idxMembro >= 0) membros.splice(idxMembro, 1);
-
       const fimEm = Date.now() + duracaoParaMs(pedido.duracao);
-      membrosEmFerias.unshift({
+      const feriasAtiva = {
         ...baseMembro,
+        supabaseId: pedido.supabaseId || null,
         avalAtualizacao: false,
         duracao: pedido.duracao,
         motivo: pedido.motivo,
         fimEm
-      });
+      };
 
-      solicitacoesFerias = solicitacoesFerias.filter(s => s.id !== solId);
+      await sbDeleteMembro(baseMembro.id);
+      if (pedido.supabaseId) {
+        await sbUpdateFerias(pedido, {
+          status: "ativa",
+          fim_em: new Date(fimEm).toISOString(),
+          duracao: pedido.duracao,
+          motivo: pedido.motivo
+        });
+      } else {
+        await sbInsertFerias({ ...feriasAtiva, membroId: feriasAtiva.id }, "ativa");
+      }
+
       registrarLog(`${baseMembro.nome} entrou em férias (${pedido.duracao})`, baseMembro.id, "info-edit");
-      localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
-      salvarSolicitacoesFerias();
-      salvarEmFerias();
-      renderMembros();
+      await carregarDoSupabase();
       showToast(`Férias (${pedido.duracao}) concedidas a ${baseMembro.nome}!`);
     }
 
-    function recusarFerias(solId) {
+    async function recusarFerias(solId) {
       if (!adminLiberado) return;
       const pedido = solicitacoesFerias.find(s => s.id === solId);
-      solicitacoesFerias = solicitacoesFerias.filter(s => s.id !== solId);
-      if (pedido) registrarLog(`Solicitação de férias de ${pedido.nome} recusada`, pedido.membroId, "jaleco-down");
-      salvarSolicitacoesFerias();
+      if (!pedido) return;
+      await sbDeleteFerias(pedido);
+      registrarLog(`Solicitação de férias de ${pedido.nome} recusada`, pedido.membroId, "jaleco-down");
+      await carregarDoSupabase();
       showToast("Solicitação de férias recusada.");
     }
 
-    function devolverDoFerias(membroId) {
-      const idx = membrosEmFerias.findIndex(f => Number(f.id) === Number(membroId));
-      if (idx < 0) return;
+    async function devolverDoFerias(membroId) {
+      const f = membrosEmFerias.find(item => Number(item.id) === Number(membroId));
+      if (!f) return;
 
-      const f = membrosEmFerias[idx];
       const restaurado = {
         id: f.id,
         sigla: normalizarPatente(f.sigla),
@@ -2810,16 +3088,10 @@
         avalAtualizacao: false
       };
 
-      membrosEmFerias.splice(idx, 1);
-      if (!membros.some(m => Number(m.id) === Number(restaurado.id))) {
-        membros.unshift(restaurado);
-        sbUpsertMembro(restaurado);
-      }
-
+      await sbUpsertMembro(restaurado);
+      await sbDeleteFerias(f);
       registrarLog(`${restaurado.nome} retornou das férias ao efetivo`, restaurado.id, "jaleco-up");
-      localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
-      salvarEmFerias();
-      renderMembros();
+      await carregarDoSupabase();
     }
 
     function processarContadoresFerias() {
@@ -2834,7 +3106,9 @@
 
       membrosEmFerias.forEach(f => {
         const el = document.getElementById(`ferias-timer-${f.id}`);
-        if (el) el.textContent = formatarContador00(Number(f.fimEm) - agora);
+        if (el) {
+          el.textContent = formatarContador00(Number(f.fimEm) - agora);
+        }
       });
     }
 
@@ -2850,7 +3124,7 @@
       }
 
       listEl.innerHTML = solicitacoesFerias.map(s => `
-        <div class="solicitacao-item férias">
+        <div class="solicitacao-item ferias">
           <div class="solicitacao-topo">
             <span class="patente-badge">${normalizarPatente(s.sigla)}</span>
             <strong style="font-size:15px; color:#fff;">${s.nome}</strong>
@@ -2903,17 +3177,27 @@
       }).join("");
     }
 
-    function handleSaidaSubmit(e) {
+    /* DESLIGAMENTO */
+    async function handleSaidaSubmit(e) {
       e.preventDefault();
       const idNum = Number(document.getElementById("outId").value);
       const motivo = document.getElementById("outMotivo").value.trim();
 
-      if (!isIdQuatroDigitos(idNum)) return showToast("Digite um ID válido de 4 algarismos (1000 a 9999).");
+      if (!isIdQuatroDigitos(idNum)) {
+        showToast("Digite um ID válido de 4 algarismos (1000 a 9999).");
+        return;
+      }
 
       const membro = membros.find(m => Number(m.id) === idNum) || membrosEmFerias.find(f => Number(f.id) === idNum);
-      if (!membro) return showToast(`ID #${idNum} não encontrado.`);
-      if (desligamentos.some(d => Number(d.membroId) === idNum)) {
-        return showToast(`Já existe solicitação de desligamento pendente para o ID #${idNum}.`);
+      if (!membro) {
+        showToast(`ID #${idNum} não encontrado.`);
+        return;
+      }
+
+      const jaPendente = desligamentos.some(d => Number(d.membroId) === idNum);
+      if (jaPendente) {
+        showToast(`Já existe solicitação de desligamento pendente para o ID #${idNum}.`);
+        return;
       }
 
       const novoPedido = {
@@ -2927,10 +3211,9 @@
         motivo
       };
 
-      desligamentos.unshift(novoPedido);
-      sbInsertDesligamento(novoPedido);
+      await sbInsertDesligamento(novoPedido);
       document.getElementById("formDesligamento").reset();
-      salvarDesligamentos();
+      await carregarDoSupabase();
       showToast("Solicitação de desligamento enviada!");
     }
 
@@ -2951,34 +3234,31 @@
       };
     }
 
-    function aprovarDesligamento(id) {
+    async function aprovarDesligamento(id) {
       if (!adminLiberado) return;
       const pedido = desligamentos.find(d => d.id === id);
       if (!pedido) return;
 
       const info = obterSolicitanteDesligamento(pedido);
-      membros = membros.filter(m => Number(m.id) !== Number(pedido.membroId));
-      membrosEmFerias = membrosEmFerias.filter(f => Number(f.id) !== Number(pedido.membroId));
-      desligamentos = desligamentos.filter(d => d.id !== id);
-      sbDeleteMembro(pedido.membroId);
+      const feriasVinculada = membrosEmFerias.find(f => Number(f.id) === Number(pedido.membroId));
+
+      await sbDeleteMembro(pedido.membroId);
+      if (feriasVinculada) await sbDeleteFerias(feriasVinculada);
+      await sbDeleteDesligamento(pedido);
 
       registrarLog(`${info.nome} (${info.sigla}${info.turno ? ` • ${info.turno}` : ""}) foi desligado do efetivo`, info.membroId, "jaleco-down");
-      localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
-      salvarEmFerias();
-      salvarDesligamentos();
-      renderMembros();
+      await carregarDoSupabase();
       showToast(`Desligamento de ${info.nome} aprovado!`);
     }
 
-    function recusarDesligamento(id) {
+    async function recusarDesligamento(id) {
       if (!adminLiberado) return;
       const pedido = desligamentos.find(d => d.id === id);
-      desligamentos = desligamentos.filter(d => d.id !== id);
-      if (pedido) {
-        const info = obterSolicitanteDesligamento(pedido);
-        registrarLog(`Pedido de desligamento de ${info.nome} recusado`, info.membroId, "padrao");
-      }
-      salvarDesligamentos();
+      if (!pedido) return;
+      await sbDeleteDesligamento(pedido);
+      const info = obterSolicitanteDesligamento(pedido);
+      registrarLog(`Pedido de desligamento de ${info.nome} recusado`, info.membroId, "padrao");
+      await carregarDoSupabase();
       showToast("Pedido de desligamento recusado.");
     }
 
@@ -3015,6 +3295,7 @@
       }).join("");
     }
 
+    /* EFETIVO */
     function alterarFuncao(id, novaFuncao) {
       if (!adminLiberado) return;
       const m = membros.find(x => x.id === id);
@@ -3022,7 +3303,8 @@
       const funcaoAntiga = m.funcao;
       m.funcao = novaFuncao;
       registrarLog(`${m.nome} é ${novaFuncao} (antes: ${funcaoAntiga})`, m.id, "padrao");
-      salvarMembros();
+      sbUpsertMembro(m);
+      renderMembros();
       showToast(`Função: ${novaFuncao}`);
     }
 
@@ -3037,8 +3319,11 @@
         const patAntiga = m.sigla;
         const patNova = PATENTES[prox].sigla;
         m.sigla = patNova;
-        if (isComandoAltoEscalao(patNova)) m.turno = "";
-        else if (!m.turno) m.turno = turnos[0] || "Noite";
+        if (isComandoAltoEscalao(patNova)) {
+          m.turno = "";
+        } else if (!m.turno) {
+          m.turno = turnos[0] || "Noite";
+        }
         registrarLog(
           delta > 0
             ? `${m.nome} subiu jaleco (${patAntiga} → ${patNova})`
@@ -3046,20 +3331,21 @@
           m.id,
           delta > 0 ? "jaleco-up" : "jaleco-down"
         );
-        salvarMembros();
+        sbUpsertMembro(m);
+        renderMembros();
         showToast(`Patente: ${m.sigla}`);
       }
     }
 
-    function removerMembro(id) {
+    async function removerMembro(id) {
       if (!adminLiberado) return;
       const m = membros.find(x => x.id === id);
-      membros = membros.filter(x => x.id !== id);
+      if (!m) return;
       expandidos.delete(id);
       editoresAbertos.delete(id);
-      sbDeleteMembro(id);
-      if (m) registrarLog(`${m.nome} foi removido do efetivo`, m.id, "jaleco-down");
-      salvarMembros();
+      await sbDeleteMembro(id);
+      registrarLog(`${m.nome} foi removido do efetivo`, m.id, "jaleco-down");
+      await carregarDoSupabase();
       showToast("Membro removido do efetivo.");
     }
 
@@ -3125,12 +3411,17 @@
       return desc || "efetivo";
     }
 
+    /* EXPORTAR PNG DO FILTRO ATUAL */
     function exportarFiltroPNG() {
       const lista = getFiltrados();
-      if (!lista.length) return showToast("Nenhum membro no filtro para gerar PNG.");
+      if (!lista.length) {
+        showToast("Nenhum membro no filtro para gerar PNG.");
+        return;
+      }
 
       const filtroLabel = getDescricaoFiltroAtivo();
       const agora = new Date().toLocaleString("pt-BR");
+
       const largura = 900;
       const topoAltura = 128;
       const linhaAltura = 46;
@@ -3171,9 +3462,10 @@
         ctx.lineWidth = 1;
         ctx.strokeRect(20, y, largura - 40, linhaAltura - 6);
 
+        const rotuloPat = normalizarPatente(m.sigla);
         ctx.fillStyle = "#fca5a5";
         ctx.font = "800 13px sans-serif";
-        ctx.fillText(`[${normalizarPatente(m.sigla)}]`, 36, y + 24);
+        ctx.fillText(`[${rotuloPat}]`, 36, y + 24);
 
         ctx.fillStyle = "#f8fafc";
         ctx.font = "800 14px sans-serif";
@@ -3206,17 +3498,19 @@
 
     function copiarUm(id) {
       const m = membros.find(x => x.id === id);
-      if (m) copiarTexto(formatarLinha(m), "Copiado!");
+      if (!m) return;
+      copiarTexto(formatarLinha(m), "Copiado!");
     }
 
     function copiarTodosFiltrados() {
       const lista = getFiltrados();
       if (!lista.length) return;
-      copiarTexto(lista.map(formatarLinha).join("\n"), `${lista.length} linha(s) copiada(s)!`);
+      const texto = lista.map(formatarLinha).join("\n");
+      copiarTexto(texto, `${lista.length} linha(s) copiada(s)!`);
     }
 
     function renderEditBoxHTML(m) {
-      const isOpen = editoresAbertos.has(m.id) && (m.avalAtualizacao || adminLiberado);
+      const isOpen = editoresAbertos.has(m.id) && (m.avalAtualizacao || avalGlobalAtivo || adminLiberado);
       const patAtual = normalizarPatente(m.sigla);
       const ocultarTurno = isComandoAltoEscalao(patAtual);
       const listaTurnosEdit = turnos.includes(m.turno) || !m.turno ? turnos : [m.turno, ...turnos];
@@ -3269,6 +3563,7 @@
 
     function renderActionsHTML(m) {
       const avalOk = Boolean(m.avalAtualizacao);
+
       return `
         <div class="member-actions">
           <button type="button" class="btn play-btn" onclick="openIdEdicaoModal(${m.id})" title="Inserir ID de 4 algarismos para editar" aria-label="Inserir ID de 4 algarismos para editar">▶️</button>
@@ -3278,9 +3573,11 @@
           <button type="button" class="btn gold icon-btn admin-only" onclick="copiarUm(${m.id})" title="Copiar linha completa" aria-label="Copiar linha completa">📋</button>
           <button type="button" class="btn sec icon-btn admin-only" onclick="alterarPatente(${m.id}, 1)" title="Subir patente" aria-label="Subir patente">🔼</button>
           <button type="button" class="btn sec icon-btn admin-only" onclick="alterarPatente(${m.id}, -1)" title="Descer patente" aria-label="Descer patente">🔽</button>
+
           <select class="role-select-inline admin-only" aria-label="Função no Turno" onchange="alterarFuncao(${m.id}, this.value)">
             ${opcoesFuncaoHTML(m.funcao)}
           </select>
+
           <button type="button" class="btn sm admin-only" onclick="removerMembro(${m.id})">Excluir</button>
         </div>
         ${renderEditBoxHTML(m)}
@@ -3367,14 +3664,17 @@
         <div style="font-size:13px; font-weight:900; color:var(--gold-light); margin-bottom:8px;">
           Escala do Turno: ${fTurno}
         </div>
+
         <div class="role-group">
           <div class="role-title">${funcoes[1] || "Líder do Turno"}</div>
           ${renderPills(lideres, "Nenhum líder definido neste turno")}
         </div>
+
         <div class="role-group">
           <div class="role-title">${funcoes[2] || "Sub-Líder"} & ${funcoes[3] || "Auxiliares"}</div>
           ${renderPills([...subLideres, ...auxiliares], "Nenhum sub-líder ou auxiliar neste turno")}
         </div>
+
         <div class="role-group">
           <div class="role-title">Demais do Turno (${medicos.length})</div>
           ${renderPills(medicos, "Nenhum outro membro listado neste turno")}
@@ -3455,10 +3755,12 @@
                 <button type="button" class="discord-copy-btn" onclick="copiarDiscord('${at}')" title="Copiar @ do Discord" aria-label="Copiar @ do Discord">
                   ${DISCORD_ICON_SVG}
                 </button>
+
                 <span class="meta-banner meta-turno">${m.turno}</span>
                 <span class="meta-banner meta-funcao ${isLeader ? "lider" : ""}">${m.funcao}</span>
                 ${m.avalAtualizacao ? `<span class="aval-pill ok">Aval Liberado</span>` : ""}
               </div>
+
               ${renderActionsHTML(m)}
             </div>
           </div>

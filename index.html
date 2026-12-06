@@ -233,6 +233,31 @@
       flex-wrap: wrap;
     }
 
+    .card-toggle-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      padding: 2px 0;
+    }
+
+    .collapsible-body {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .card.collapsible.open .collapsible-body {
+      display: block;
+    }
+
     .header-actions-group {
       display: flex;
       align-items: center;
@@ -446,19 +471,18 @@
       line-height: 1.4;
     }
 
-    .frame {
-      width: 100%;
-      height: 66vh;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
-    }
-
     /* FORMULÁRIOS E BOTÕES */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 10px;
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     label {
@@ -531,12 +555,6 @@
       font-weight: 800;
     }
 
-    .btn.play-btn.active {
-      background: #22c55e;
-      border-color: #22c55e;
-      color: #08120b;
-    }
-
     .btn.icon-btn {
       padding: 7px 10px;
       font-size: 13px;
@@ -544,6 +562,36 @@
     }
 
     .btn.sm { padding: 7px 10px; font-size: 11.5px; }
+
+    .req-box {
+      background: var(--surface-2);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .req-alert {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .restante-campos {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .restante-campos.unlocked {
+      display: block;
+    }
 
     /* TAGS E LISTAS */
     .tag {
@@ -645,7 +693,7 @@
       flex-wrap: wrap;
     }
 
-    /* SOLICITAÇÕES PENDENTES */
+    /* SOLICITAÇÕES PENDENTES E FÉRIAS */
     .solicitacao-item {
       background: var(--surface-2);
       border: 1px solid rgba(245, 158, 11, 0.45);
@@ -656,6 +704,10 @@
 
     .solicitacao-item.saida {
       border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    .solicitacao-item.ferias {
+      border-color: rgba(56, 189, 248, 0.55);
     }
 
     .solicitacao-topo {
@@ -703,6 +755,29 @@
     }
 
     .solicitacao-btns { display: flex; gap: 8px; }
+
+    .ferias-card {
+      background: var(--surface-2);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      color: #e0f2fe;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
 
     /* COMANDO EXCLUSIVO + EFETIVO */
     .comando-chefe-linha { margin-bottom: 10px; }
@@ -870,21 +945,20 @@
       margin-bottom: 10px;
     }
 
-    .discord-copy-banner {
+    .discord-copy-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
       background: rgba(88, 101, 242, 0.22);
       border: 1px solid rgba(114, 137, 218, 0.65);
       color: #e0e7ff;
-      padding: 6px 10px;
       border-radius: 9px;
-      font-size: 12px;
-      font-weight: 800;
       cursor: pointer;
     }
 
-    .discord-copy-banner svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+    .discord-copy-btn svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
 
     .meta-banner {
       display: inline-flex;
@@ -1022,7 +1096,7 @@
 
     .modal-btns { display: flex; gap: 8px; margin-top: 10px; }
 
-    /* RODAPÉ */
+    /* RODAPÉ PADRÃO */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -1033,14 +1107,14 @@
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 2px;
-      padding: 6px 4px;
+      padding: 6px 3px;
     }
 
     .b-nav-btn {
-      background: none;
-      border: none;
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--muted);
       text-decoration: none;
       display: flex;
@@ -1051,7 +1125,7 @@
       padding: 6px 2px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
@@ -1059,8 +1133,8 @@
     }
 
     .b-nav-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -1070,26 +1144,6 @@
     .b-nav-btn.active {
       color: #fff;
       background: var(--red);
-    }
-
-    .b-nav-btn.prova-special {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.65);
-      color: var(--gold-light);
-      font-weight: 900;
-    }
-
-    .b-nav-btn.prova-special.active {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #080c14;
-    }
-
-    .b-nav-btn.macros-link {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #bae6fd;
-      font-weight: 800;
     }
 
     .toast {
@@ -1121,7 +1175,7 @@
   <div id="crownModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="crownModalTitle">
     <div class="modal-card">
       <h4 id="crownModalTitle"><span>👑</span> Acesso de Gestão</h4>
-      <p>Digite a senha para liberar aprovação de ingresso e desligamento, além de dar aval para edição via ID.</p>
+      <p>Digite a senha para liberar aprovação de ingresso, férias, desligamento e aval via ID.</p>
       <form onsubmit="handleCrownPasswordSubmit(event)">
         <input type="password" id="crownPasswordInput" placeholder="Senha de gestão" autocomplete="current-password" required />
         <div id="crownModalErr" class="modal-err"></div>
@@ -1208,13 +1262,12 @@
       <div class="hero-panel">
         <span class="hero-badge">Painel de Consulta • Hospital de Mesa</span>
         <h2>Informações & Diretrizes da Corporação</h2>
-        <p>Tudo que é de consulta fica aqui, organizado por seções. Solicitações de ingresso e desligamento ficam nas abas dedicadas.</p>
+        <p>Tudo que é de consulta fica aqui, organizado por seções. Solicitações de ingresso, férias e desligamento ficam nas abas dedicadas.</p>
 
         <div class="anchor-strip">
           <a href="#cartilha-ilustrada" class="anchor-link gold">Cartilha Anti-Assédio</a>
           <a href="#secao-siglas" class="anchor-link">Siglas</a>
           <a href="#secao-turnos" class="anchor-link">Turnos & VTRs</a>
-          <a href="#secao-pilares" class="anchor-link">Pilares</a>
           <a href="#secao-md" class="anchor-link">Código MD</a>
         </div>
       </div>
@@ -1483,7 +1536,7 @@
           <li><span class="tag">6</span> Clínico Geral <strong>[CLI-GER]</strong></li>
           <li><span class="tag">7</span> Médico Especializado <strong>[MED-ESP]</strong></li>
           <li><span class="tag">8</span> Plantonista <strong>[PLA]</strong></li>
-          <li><span class="tag">9</span> Sub-Chefe <strong>[SUB CHEFE]</strong></li>
+          <li><span class="tag">9</span> Médico Sub-Chefe <strong>[MED SUB CHEFE]</strong></li>
           <li><span class="tag">10</span> Médico-Chefe <strong>[MÉDICO-CHEFE]</strong></li>
         </ul>
       </div>
@@ -1503,20 +1556,6 @@
           <li><strong>Farm & Reanimação:</strong> Farm fora do estacionamento com pisca-alerta; reanimação no estacionamento exige supervisão ou jaleco [MED-INT]+.</li>
           <li><strong>Velocidade:</strong> Até 50 km/h nos arredores do HP e até 100 km/h no centro (sirene ligada em chamado de reanimação permite ultrapassar).</li>
           <li><strong>Drone & Emojis:</strong> Gravador de tela para suporte/provas; aperto de mão e abraço permitidos, dança e beijo proibidos no Piso 1.</li>
-        </ul>
-      </div>
-
-      <!-- SEÇÃO DE CONSULTA: PILARES -->
-      <div id="secao-pilares" class="card">
-        <h3>
-          <span>Pilares da Aliança Médica</span>
-          <span class="tag green">CONSULTA</span>
-        </h3>
-        <ul class="list-box">
-          <li><strong>Comunicação e Pontualidade:</strong> "A comunicação clara e a pontualidade nos plantões são os pilares da nossa eficiência." — <em>Dr. Theus Lancaster</em></li>
-          <li><strong>Agilidade e Segurança:</strong> "Agilidade no atendimento e responsabilidade no trânsito salvam vidas." — <em>Dra. Kamilly Chang e Dra. Jozy Roxita</em></li>
-          <li><strong>Ética e Propósito:</strong> "Honre seu jaleco, respeite seus colegas e mantenha sempre a ética como guia." — <em>Dr. V. Caelen</em></li>
-          <li><strong>Neutralidade:</strong> Postura profissional. Proibido dar caronas, participar de eventos ou cometer crimes em serviço.</li>
         </ul>
       </div>
 
@@ -1543,7 +1582,7 @@
     <section id="sec-ingresso" class="section-view">
       <div class="section-heading">
         <h2>Solicitação de Ingresso</h2>
-        <p>Preencha seus dados para solicitar entrada ou avalie pendências no modo gestão.</p>
+        <p>Responda às verificações iniciais para liberar o cadastro ou avalie pendências no modo gestão.</p>
       </div>
 
       <div class="card comando-card admin-only" id="solicitacoesCard">
@@ -1561,59 +1600,56 @@
         </h3>
 
         <form id="formSolicitacao" onsubmit="handleSolicSubmit(event)">
-          <div class="form-grid">
-            <div>
-              <label>Nome *</label>
-              <input type="text" id="inNome" placeholder="Ex: Srr King" required />
+          <div class="req-box">
+            <div class="form-grid">
+              <div>
+                <label for="reqTemHC">Tem HC? *</label>
+                <select id="reqTemHC" onchange="avaliarRequisitosIngresso()">
+                  <option value="">Selecione...</option>
+                  <option value="Sim">Sim</option>
+                  <option value="Não">Não</option>
+                </select>
+              </div>
+              <div>
+                <label for="reqIdade">Tem que idade? (mínimo 16 anos) *</label>
+                <input type="number" id="reqIdade" placeholder="Ex: 16" min="1" max="99" step="1" oninput="avaliarRequisitosIngresso()" />
+              </div>
             </div>
-            <div>
-              <label>@ do Discord *</label>
-              <input type="text" id="inDiscord" placeholder="Ex: @srrking_cg" required />
-            </div>
-            <div>
-              <label>Patente *</label>
-              <select id="inPatente"></select>
-            </div>
-            <div>
-              <label>Turno *</label>
-              <select id="inTurno">
-                <option value="Manhã">Manhã (08h às 12h)</option>
-                <option value="Tarde">Tarde (14h às 18h)</option>
-                <option value="Noite">Noite (18h30 às 22h30)</option>
-                <option value="Madrugada">Madrugada (23h às 02h)</option>
-              </select>
-            </div>
+            <div id="reqIngressoMsg" class="req-alert" style="display:none;"></div>
           </div>
-          <button type="submit" class="btn" style="width:100%; margin-top:10px;">Finalizar Cadastro</button>
+
+          <div id="camposRestantesIngresso" class="restante-campos">
+            <div class="form-grid">
+              <div>
+                <label for="inNome">Nome *</label>
+                <input type="text" id="inNome" placeholder="Ex: Srr King" required />
+              </div>
+              <div>
+                <label for="inDiscord">@ do Discord *</label>
+                <input type="text" id="inDiscord" placeholder="Ex: @srrking_cg" required />
+              </div>
+              <div>
+                <label for="inPatente">Patente *</label>
+                <select id="inPatente"></select>
+              </div>
+              <div>
+                <label for="inTurno">Turno *</label>
+                <select id="inTurno"></select>
+              </div>
+            </div>
+            <button type="submit" class="btn" style="width:100%; margin-top:10px;">Finalizar Cadastro</button>
+          </div>
         </form>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- 3. PROVA                                                            -->
-    <!-- =================================================================== -->
-    <section id="sec-prova" class="section-view">
-      <div class="section-heading">
-        <h2>Prova</h2>
-        <p>Acesso direto à avaliação da corporação.</p>
-      </div>
-
-      <div class="card">
-        <h3>
-          <span>Portal de Prova</span>
-          <a href="https://provahp01.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn gold sm">Abrir em Nova Guia ↗</a>
-        </h3>
-        <iframe class="frame" src="https://provahp01.vercel.app/" title="Prova"></iframe>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 4. EFETIVO                                                          -->
+    <!-- 3. EFETIVO                                                          -->
     <!-- =================================================================== -->
     <section id="sec-efetivo" class="section-view">
       <div class="section-heading">
         <h2>Efetivo & Escala</h2>
-        <p>ID de 4 algarismos, ▶ no card para editar com aval do comando, 15 por página e exportação PNG/DOC.</p>
+        <p>ID de 4 algarismos, ▶ no card para editar com aval do comando, 15 por página e exportação PNG.</p>
       </div>
 
       <!-- ESPAÇO DE LOGS E HISTÓRICO NA ÁREA DE GESTÃO -->
@@ -1631,45 +1667,68 @@
       <div class="card comando-card">
         <h3>
           <span>Comando Exclusivo</span>
-          <span class="tag gold">MÉDICO-CHEFE & SUB CHEFE</span>
+          <span class="tag gold">MÉDICO-CHEFE & MED SUB CHEFE</span>
         </h3>
         <div id="comandoExclusivoBox"></div>
       </div>
 
-      <div class="card">
-        <h3>
+      <!-- PESQUISAR E FILTRAR RETRÁTIL -->
+      <div id="pesquisarFiltrarCard" class="card collapsible">
+        <button type="button" class="card-toggle-header" onclick="togglePesquisarFiltrar()" aria-expanded="false" aria-controls="pesquisarFiltrarBody">
           <span>Pesquisar & Filtrar (<span id="filteredCount">0</span>)</span>
-          <button type="button" class="btn sec sm admin-only" onclick="limparFiltros()">Limpar Filtros</button>
-        </h3>
+          <span id="pesquisarToggleCaret" class="expand-caret">▼</span>
+        </button>
 
-        <div class="form-grid">
-          <div>
-            <label>Filtrar por Nome</label>
-            <input type="text" id="fltNome" placeholder="Ex: Srr King" oninput="onFiltroChange()" />
+        <div id="pesquisarFiltrarBody" class="collapsible-body">
+          <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+            <button type="button" class="btn sec sm admin-only" onclick="limparFiltros()">Limpar Filtros</button>
           </div>
-          <div>
-            <label>Filtrar por @ Discord</label>
-            <input type="text" id="fltDiscord" placeholder="Ex: @srrking_cg" oninput="onFiltroChange()" />
+
+          <div class="form-grid">
+            <div>
+              <label for="fltNome">Filtrar por Nome</label>
+              <input type="text" id="fltNome" placeholder="Ex: Srr King" oninput="onFiltroChange()" />
+            </div>
+            <div>
+              <label for="fltDiscord">Filtrar por @ Discord</label>
+              <input type="text" id="fltDiscord" placeholder="Ex: @srrking_cg" oninput="onFiltroChange()" />
+            </div>
+            <div>
+              <label for="fltPatente">Filtrar por Patente</label>
+              <select id="fltPatente" onchange="onFiltroChange()">
+                <option value="">Todas as patentes</option>
+              </select>
+            </div>
+            <div>
+              <label for="fltTurno">Filtrar por Turno</label>
+              <select id="fltTurno" onchange="onFiltroChange()">
+                <option value="">Todos os turnos</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label>Filtrar por Patente</label>
-            <select id="fltPatente" onchange="onFiltroChange()">
-              <option value="">Todas as patentes</option>
-            </select>
+
+          <!-- CRIAR OU APAGAR TURNOS -->
+          <div class="req-box admin-only" style="margin-top:12px;">
+            <label for="novoTurnoInput">Criar ou Apagar Turno (Equipes / Serviços Específicos)</label>
+            <div class="inline-row" style="margin-bottom:8px;">
+              <input type="text" id="novoTurnoInput" placeholder="Nome do turno / equipe (ex: Resgate Aéreo)" style="flex:1; min-width:180px;" />
+              <button type="button" class="btn green sm" onclick="criarTurno()">+ Criar Turno</button>
+            </div>
+            <div id="gerenciarTurnosLista" class="mini-pill-list"></div>
           </div>
-          <div>
-            <label>Filtrar por Turno</label>
-            <select id="fltTurno" onchange="onFiltroChange()">
-              <option value="">Todos os turnos</option>
-              <option value="Manhã">Manhã</option>
-              <option value="Tarde">Tarde</option>
-              <option value="Noite">Noite</option>
-              <option value="Madrugada">Madrugada</option>
-            </select>
+
+          <!-- RENOMEAR FUNÇÕES -->
+          <div class="req-box admin-only" style="margin-top:10px;">
+            <label for="funcaoBaseSelect">Renomear Funções no Turno</label>
+            <div class="inline-row">
+              <select id="funcaoBaseSelect" style="flex:1; min-width:150px;"></select>
+              <input type="text" id="novoNomeFuncaoInput" placeholder="Novo nome da função" style="flex:1; min-width:150px;" />
+              <button type="button" class="btn gold sm" onclick="renomearFuncao()">Renomear</button>
+            </div>
           </div>
+
+          <div id="turnoHierarquiaBox" class="turno-painel" style="display:none;"></div>
         </div>
-
-        <div id="turnoHierarquiaBox" class="turno-painel" style="display:none;"></div>
       </div>
 
       <div class="card">
@@ -1677,12 +1736,68 @@
           <span>Lista do Efetivo</span>
           <div class="header-actions-group">
             <button type="button" class="btn blue sm" onclick="exportarFiltroPNG()">🖼️ Gerar PNG</button>
-            <button type="button" class="btn sec sm" onclick="exportarFiltroDOC()">📄 Gerar DOC</button>
             <button type="button" class="btn gold sm admin-only" onclick="copiarTodosFiltrados()">📋 Copiar Filtrados</button>
           </div>
         </h3>
         <div id="listaMembros"></div>
         <div id="paginacaoEfetivo" class="pagination-bar" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. FÉRIAS                                                           -->
+    <!-- =================================================================== -->
+    <section id="sec-ferias" class="section-view">
+      <div class="section-heading">
+        <h2>Férias</h2>
+        <p>Solicite férias informando ID, período (1D, 3D ou 7D) e motivo. Membros aprovados ficam listados aqui com contagem regressiva.</p>
+      </div>
+
+      <div class="card comando-card admin-only" id="solicitacoesFeriasCard">
+        <h3>
+          <span>Solicitações de Férias (<span id="solicitacoesFeriasCount">0</span>)</span>
+          <span class="tag gold">APROVAÇÃO NA COROA</span>
+        </h3>
+        <div id="listaSolicitacoesFerias"></div>
+      </div>
+
+      <div class="card">
+        <h3>
+          <span>Solicitar Férias</span>
+          <span class="tag blue">ID • 1D / 3D / 7D</span>
+        </h3>
+
+        <form id="formFerias" onsubmit="handleFeriasSubmit(event)">
+          <div class="form-grid">
+            <div>
+              <label for="feriasId">Seu ID (4 algarismos) *</label>
+              <input type="number" id="feriasId" placeholder="Ex: 1001" min="1000" max="9999" step="1" required />
+            </div>
+            <div>
+              <label for="feriasDuracao">Duração das Férias *</label>
+              <select id="feriasDuracao" required>
+                <option value="1D">1D (1 Dia)</option>
+                <option value="3D">3D (3 Dias)</option>
+                <option value="7D">7D (7 Dias)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <label for="feriasMotivo">Motivo das Férias *</label>
+            <textarea id="feriasMotivo" placeholder="Descreva o motivo das férias..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn gold" style="width:100%; margin-top:10px;">Enviar Solicitação de Férias</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>
+          <span>Membros em Férias (<span id="emFeriasCount">0</span>)</span>
+          <span class="tag green">CONTADOR REGRESSIVO</span>
+        </h3>
+        <div id="listaEmFerias"></div>
       </div>
     </section>
 
@@ -1729,7 +1844,7 @@
 
   </main>
 
-  <!-- RODAPÉ -->
+  <!-- RODAPÉ: INÍCIO - INGRESSO - PROVA - MACROS - EFETIVO - FÉRIAS - DESLIGAMENTO -->
   <nav class="bottom-nav" aria-label="Barra Inferior">
     <button type="button" class="b-nav-btn active" onclick="goSection('inicio', 0)">
       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -1739,25 +1854,41 @@
       <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
       <span>Ingresso</span>
     </button>
-    <button type="button" class="b-nav-btn prova-special" onclick="goSection('prova', 2)">
+    <a href="https://provahp01.vercel.app/" target="_blank" rel="noopener noreferrer" class="b-nav-btn">
       <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       <span>Prova</span>
-    </button>
-    <button type="button" class="b-nav-btn" onclick="goSection('efetivo', 3)">
-      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-      <span>Efetivo</span>
-    </button>
-    <button type="button" class="b-nav-btn" onclick="goSection('desligamento', 4)">
-      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-      <span>Desligamento</span>
-    </button>
-    <a href="https://sisthp.vercel.app/" target="_blank" rel="noopener noreferrer" class="b-nav-btn macros-link">
+    </a>
+    <a href="https://sisthp.vercel.app/" target="_blank" rel="noopener noreferrer" class="b-nav-btn">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M6.5 14v7M3 17.5h7"/></svg>
       <span>Macros</span>
     </a>
+    <button type="button" class="b-nav-btn" onclick="goSection('efetivo', 4)">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Efetivo</span>
+    </button>
+    <button type="button" class="b-nav-btn" onclick="goSection('ferias', 5)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <span>Férias</span>
+    </button>
+    <button type="button" class="b-nav-btn" onclick="goSection('desligamento', 6)">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      <span>Saída</span>
+    </button>
   </nav>
 
   <script>
+    /* ===================================================================== */
+    /* CONFIGURAÇÃO SUPABASE                                                  */
+    /* ===================================================================== */
+    const SUPABASE_CONFIG = {
+      url: "https://jrVZ2y_Y3REattfOEKNyhA_xBNIdkep.supabase.co",
+      publishableKey: "sb_publishable_jrVZ2y_Y3REattfOEKNyhA_xBNIdkep",
+      // Referência de servidor/back-end (não expor em requisições públicas no browser):
+      // secretKey: "sb_secret_1PzaNFJ3g8YrlaurDxURMw_n4S1o3HK",
+      table: "hp_hub_state",
+      rowId: "hospital_de_mesa_main"
+    };
+
     const SENHA_GESTAO = "HPgest012";
     const POR_PAGINA = 15;
 
@@ -1770,14 +1901,24 @@
       { sigla: "CLI-GER", nome: "Clínico Geral" },
       { sigla: "MED-ESP", nome: "Médico Especializado" },
       { sigla: "PLA", nome: "Plantonista" },
-      { sigla: "SUB CHEFE", nome: "Sub-Chefe" },
+      { sigla: "MED-SUB-CHEFE", nome: "Médico Sub-Chefe" },
       { sigla: "MÉDICO-CHEFE", nome: "Médico-Chefe" }
     ];
 
+    const TURNOS_PADRAO = ["Manhã", "Tarde", "Noite", "Madrugada"];
+    const FUNCOES_PADRAO = ["Médico", "Líder de Turno", "Sub-Líder", "Auxiliar"];
+
     function normalizarPatente(sigla) {
       const s = (sigla || "").trim().toUpperCase();
-      if (s === "SUB CHEFE" || s === "SUB-CHEFE" || s === "MED-CHEF-SUB") {
-        return "SUB CHEFE";
+      if (
+        s === "MED SUB CHEFE" ||
+        s === "MÉDICO SUB CHEFE" ||
+        s === "MEDICO SUB CHEFE" ||
+        s === "SUB CHEFE" ||
+        s === "SUB-CHEFE" ||
+        s === "MED-CHEF-SUB"
+      ) {
+        return "MED SUB CHEFE";
       }
       if (s === "MÉDICO-CHEFE" || s === "MEDICO-CHEFE" || s === "MED-CHEFE") {
         return "MÉDICO-CHEFE";
@@ -1787,7 +1928,7 @@
 
     function isComandoAltoEscalao(m) {
       const p = normalizarPatente(typeof m === "string" ? m : m.sigla);
-      return p === "MÉDICO-CHEFE" || p === "SUB CHEFE";
+      return p === "MÉDICO-CHEFE" || p === "MED SUB CHEFE";
     }
 
     function indicePatente(sigla) {
@@ -1799,8 +1940,8 @@
     const INICIAIS = [
       { id: 1001, sigla: "ENF", nome: "Srr King", discord: "@srrking_cg", turno: "Noite", funcao: "Auxiliar", avalAtualizacao: false },
       { id: 1002, sigla: "MÉDICO-CHEFE", nome: "Dr. Shaun Murphy", discord: "@dr.shaun_murphy_os", turno: "", funcao: "Líder de Turno", avalAtualizacao: false },
-      { id: 1003, sigla: "SUB CHEFE", nome: "Dra. Nandinha", discord: "@nanda_th9", turno: "", funcao: "Líder de Turno", avalAtualizacao: false },
-      { id: 1004, sigla: "SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Sub-Líder", avalAtualizacao: false }
+      { id: 1003, sigla: "MED SUB CHEFE", nome: "Dra. Nandinha", discord: "@nanda_th9", turno: "", funcao: "Líder de Turno", avalAtualizacao: false },
+      { id: 1004, sigla: "MED SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Sub-Líder", avalAtualizacao: false }
     ];
 
     function isIdQuatroDigitos(n) {
@@ -1820,6 +1961,12 @@
         if (!usadosSet.has(rnd)) return rnd;
       }
       return 1000;
+    }
+
+    function normalizarAt(dc) {
+      const limpo = (dc || "").trim();
+      if (!limpo) return "@sem_dc";
+      return limpo.startsWith("@") ? limpo : "@" + limpo;
     }
 
     function normalizarListaMembros(raw) {
@@ -1848,8 +1995,8 @@
     function aplicarComandoAtualizado(lista) {
       const mapaComando = {
         1002: { sigla: "MÉDICO-CHEFE", nome: "Dr. Shaun Murphy", discord: "@dr.shaun_murphy_os", turno: "", funcao: "Líder de Turno" },
-        1003: { sigla: "SUB CHEFE", nome: "Dra. Nandinha", discord: "@nanda_th9", turno: "", funcao: "Líder de Turno" },
-        1004: { sigla: "SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Sub-Líder" }
+        1003: { sigla: "MED SUB CHEFE", nome: "Dra. Nandinha", discord: "@nanda_th9", turno: "", funcao: "Líder de Turno" },
+        1004: { sigla: "MED SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Sub-Líder" }
       };
 
       const atualizada = lista.map(m => {
@@ -1867,21 +2014,11 @@
         }
       });
 
-      const semSubAntigos = atualizada.filter(m => {
+      return atualizada.filter(m => {
         if (m.id === 1002 || m.id === 1003 || m.id === 1004) return true;
         const p = normalizarPatente(m.sigla);
-        return p !== "MÉDICO-CHEFE" && p !== "SUB CHEFE";
+        return p !== "MÉDICO-CHEFE" && p !== "MED SUB CHEFE";
       });
-
-      return semSubAntigos;
-    }
-
-    function proximoIdUnico() {
-      const usados = new Set([
-        ...membros.map(m => Number(m.id)),
-        ...solicitacoes.map(s => Number(s.id))
-      ]);
-      return gerarIdQuatroDigitosUnico(usados);
     }
 
     let membros = aplicarComandoAtualizado(
@@ -1891,17 +2028,273 @@
 
     let solicitacoes = JSON.parse(localStorage.getItem("hp_solicitacoes_v1")) || [];
     let desligamentos = JSON.parse(localStorage.getItem("hp_desligamentos_v1")) || [];
+    let solicitacoesFerias = JSON.parse(localStorage.getItem("hp_solicitacoes_ferias_v1")) || [];
+    let membrosEmFerias = JSON.parse(localStorage.getItem("hp_membros_em_ferias_v1")) || [];
     let logsGestao = JSON.parse(localStorage.getItem("hp_logs_gestao_v1")) || [];
+    let turnos = JSON.parse(localStorage.getItem("hp_turnos_v1"));
+    if (!Array.isArray(turnos) || !turnos.length) {
+      turnos = [...TURNOS_PADRAO];
+    }
+    let funcoes = JSON.parse(localStorage.getItem("hp_funcoes_v1"));
+    if (!Array.isArray(funcoes) || !funcoes.length) {
+      funcoes = [...FUNCOES_PADRAO];
+    }
+
     let rascunhoSolic = null;
     let expandidos = new Set();
     let editoresAbertos = new Set();
     let adminLiberado = false;
     let paginaAtual = 1;
+    let filtroAberto = false;
+    let _syncCloudTimer = null;
+
+    function getSnapshotEstado() {
+      return {
+        membros,
+        solicitacoes,
+        desligamentos,
+        solicitacoesFerias,
+        membrosEmFerias,
+        logsGestao,
+        turnos,
+        funcoes
+      };
+    }
+
+    async function salvarEstadoNuvemImediato() {
+      if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.publishableKey) return;
+      try {
+        const endpoint = `${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}?on_conflict=id`;
+        await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_CONFIG.publishableKey,
+            "Authorization": `Bearer ${SUPABASE_CONFIG.publishableKey}`,
+            "Prefer": "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify([{
+            id: SUPABASE_CONFIG.rowId,
+            payload: getSnapshotEstado(),
+            updated_at: new Date().toISOString()
+          }])
+        });
+      } catch (_) {
+        // Fallback silencioso para localStorage em caso de rede indisponível
+      }
+    }
+
+    function agendarSincronizacaoNuvem() {
+      clearTimeout(_syncCloudTimer);
+      _syncCloudTimer = setTimeout(salvarEstadoNuvemImediato, 350);
+    }
+
+    async function carregarEstadoNuvem() {
+      if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.publishableKey) return;
+      try {
+        const endpoint = `${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}?id=eq.${encodeURIComponent(SUPABASE_CONFIG.rowId)}&select=payload`;
+        const resp = await fetch(endpoint, {
+          headers: {
+            "apikey": SUPABASE_CONFIG.publishableKey,
+            "Authorization": `Bearer ${SUPABASE_CONFIG.publishableKey}`
+          }
+        });
+        if (!resp.ok) return;
+        const rows = await resp.json();
+        const remote = rows && rows[0] && rows[0].payload;
+        if (!remote || typeof remote !== "object") return;
+
+        if (Array.isArray(remote.membros) && remote.membros.length) {
+          membros = aplicarComandoAtualizado(normalizarListaMembros(remote.membros));
+          localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
+        }
+        if (Array.isArray(remote.solicitacoes)) {
+          solicitacoes = remote.solicitacoes;
+          localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
+        }
+        if (Array.isArray(remote.desligamentos)) {
+          desligamentos = remote.desligamentos;
+          localStorage.setItem("hp_desligamentos_v1", JSON.stringify(desligamentos));
+        }
+        if (Array.isArray(remote.solicitacoesFerias)) {
+          solicitacoesFerias = remote.solicitacoesFerias;
+          localStorage.setItem("hp_solicitacoes_ferias_v1", JSON.stringify(solicitacoesFerias));
+        }
+        if (Array.isArray(remote.membrosEmFerias)) {
+          membrosEmFerias = remote.membrosEmFerias;
+          localStorage.setItem("hp_membros_em_ferias_v1", JSON.stringify(membrosEmFerias));
+        }
+        if (Array.isArray(remote.logsGestao)) {
+          logsGestao = remote.logsGestao;
+          localStorage.setItem("hp_logs_gestao_v1", JSON.stringify(logsGestao));
+        }
+        if (Array.isArray(remote.turnos) && remote.turnos.length) {
+          turnos = remote.turnos;
+          localStorage.setItem("hp_turnos_v1", JSON.stringify(turnos));
+        }
+        if (Array.isArray(remote.funcoes) && remote.funcoes.length) {
+          funcoes = remote.funcoes;
+          localStorage.setItem("hp_funcoes_v1", JSON.stringify(funcoes));
+        }
+
+        refreshTurnosSelects();
+        refreshFuncoesSelects();
+        syncAdminState();
+      } catch (_) {
+        // Mantém dados locais sem interromper o uso
+      }
+    }
+
+    function proximoIdUnico() {
+      const usados = new Set([
+        ...membros.map(m => Number(m.id)),
+        ...solicitacoes.map(s => Number(s.id)),
+        ...membrosEmFerias.map(f => Number(f.id))
+      ]);
+      return gerarIdQuatroDigitosUnico(usados);
+    }
+
+    function salvarTurnos() {
+      localStorage.setItem("hp_turnos_v1", JSON.stringify(turnos));
+      refreshTurnosSelects();
+      renderGerenciarTurnos();
+      agendarSincronizacaoNuvem();
+    }
+
+    function salvarFuncoes() {
+      localStorage.setItem("hp_funcoes_v1", JSON.stringify(funcoes));
+      refreshFuncoesSelects();
+      renderMembros();
+      agendarSincronizacaoNuvem();
+    }
+
+    function criarTurno() {
+      if (!adminLiberado) return;
+      const input = document.getElementById("novoTurnoInput");
+      const nomeTurno = (input?.value || "").trim();
+      if (!nomeTurno) {
+        showToast("Digite o nome do turno.");
+        return;
+      }
+      if (turnos.some(t => t.toLowerCase() === nomeTurno.toLowerCase())) {
+        showToast("Esse turno já existe.");
+        return;
+      }
+      turnos.push(nomeTurno);
+      input.value = "";
+      registrarLog(`Turno "${nomeTurno}" criado`, null, "info-edit");
+      salvarTurnos();
+      showToast(`Turno "${nomeTurno}" criado!`);
+    }
+
+    function apagarTurno(nomeTurno) {
+      if (!adminLiberado) return;
+      if (turnos.length <= 1) {
+        showToast("Mantenha pelo menos 1 turno ativo.");
+        return;
+      }
+      const substituto = turnos.find(t => t !== nomeTurno) || "Noite";
+      turnos = turnos.filter(t => t !== nomeTurno);
+      membros.forEach(m => {
+        if (!isComandoAltoEscalao(m) && m.turno === nomeTurno) {
+          m.turno = substituto;
+        }
+      });
+      localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
+      registrarLog(`Turno "${nomeTurno}" apagado`, null, "jaleco-down");
+      salvarTurnos();
+      renderMembros();
+      showToast(`Turno "${nomeTurno}" apagado!`);
+    }
+
+    function renderGerenciarTurnos() {
+      const box = document.getElementById("gerenciarTurnosLista");
+      if (!box) return;
+      box.innerHTML = turnos.map(t => `
+        <span class="mini-pill">
+          <strong>${t}</strong>
+          ${turnos.length > 1 ? `<button type="button" class="btn sm" style="padding:2px 7px; font-size:10.5px;" onclick="apagarTurno('${t.replace(/'/g, "\\'")}')">Apagar</button>` : ""}
+        </span>
+      `).join("");
+    }
+
+    function refreshTurnosSelects() {
+      const inTurno = document.getElementById("inTurno");
+      const fltTurno = document.getElementById("fltTurno");
+      const atualIn = inTurno?.value || turnos[0] || "Noite";
+      const atualFlt = fltTurno?.value || "";
+
+      if (inTurno) {
+        inTurno.innerHTML = turnos.map(t => `<option value="${t}" ${t === atualIn ? "selected" : ""}>${t}</option>`).join("");
+      }
+      if (fltTurno) {
+        fltTurno.innerHTML = `<option value="">Todos os turnos</option>` +
+          turnos.map(t => `<option value="${t}" ${t === atualFlt ? "selected" : ""}>${t}</option>`).join("");
+      }
+    }
+
+    function opcoesFuncaoHTML(funcaoAtual) {
+      const lista = funcoes.includes(funcaoAtual) || !funcaoAtual ? funcoes : [funcaoAtual, ...funcoes];
+      return lista.map(f => `<option value="${f}" ${f === funcaoAtual ? "selected" : ""}>${f}</option>`).join("");
+    }
+
+    function refreshFuncoesSelects() {
+      const sel = document.getElementById("funcaoBaseSelect");
+      if (!sel) return;
+      const atual = sel.value || funcoes[0];
+      sel.innerHTML = funcoes.map((f, idx) => `<option value="${idx}" ${String(idx) === String(atual) ? "selected" : ""}>${f}</option>`).join("");
+    }
+
+    function renomearFuncao() {
+      if (!adminLiberado) return;
+      const sel = document.getElementById("funcaoBaseSelect");
+      const input = document.getElementById("novoNomeFuncaoInput");
+      const idx = Number(sel?.value);
+      const novoNome = (input?.value || "").trim();
+
+      if (Number.isNaN(idx) || !funcoes[idx]) {
+        showToast("Selecione uma função.");
+        return;
+      }
+      if (!novoNome) {
+        showToast("Digite o novo nome da função.");
+        return;
+      }
+
+      const antigoNome = funcoes[idx];
+      if (antigoNome === novoNome) {
+        showToast("Informe um nome diferente.");
+        return;
+      }
+
+      funcoes[idx] = novoNome;
+      membros.forEach(m => {
+        if (m.funcao === antigoNome) {
+          m.funcao = novoNome;
+        }
+      });
+      localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
+      input.value = "";
+      registrarLog(`Função "${antigoNome}" renomeada para "${novoNome}"`, null, "info-edit");
+      salvarFuncoes();
+      showToast(`Função renomeada para "${novoNome}"!`);
+    }
+
+    function togglePesquisarFiltrar() {
+      filtroAberto = !filtroAberto;
+      const card = document.getElementById("pesquisarFiltrarCard");
+      const btn = card?.querySelector(".card-toggle-header");
+      const caret = document.getElementById("pesquisarToggleCaret");
+      if (card) card.classList.toggle("open", filtroAberto);
+      if (btn) btn.setAttribute("aria-expanded", String(filtroAberto));
+      if (caret) caret.textContent = filtroAberto ? "▲" : "▼";
+    }
 
     /* LOGS E HISTÓRICO */
     function salvarLogs() {
       localStorage.setItem("hp_logs_gestao_v1", JSON.stringify(logsGestao));
       renderLogs();
+      agendarSincronizacaoNuvem();
     }
 
     function registrarLog(mensagem, membroId, tipo) {
@@ -1973,8 +2366,11 @@
         btn.title = adminLiberado ? "Bloquear modo de gestão" : "Abrir senha de gestão";
       }
       renderSolicitacoes();
+      renderSolicitacoesFerias();
+      renderEmFerias();
       renderDesligamentos();
       renderLogs();
+      renderGerenciarTurnos();
       renderMembros();
     }
 
@@ -2048,12 +2444,6 @@
       closeIdEdicaoModal();
       renderMembros();
       showToast(`Edição aberta para ${membro.nome} (ID #${membro.id}).`);
-    }
-
-    function normalizarAt(dc) {
-      const limpo = (dc || "").trim();
-      if (!limpo) return "@sem_dc";
-      return limpo.startsWith("@") ? limpo : "@" + limpo;
     }
 
     function formatarLinha(m) {
@@ -2139,7 +2529,7 @@
 
       const novoDc = normalizarAt(dcInput?.value || m.discord);
       const novaPat = normalizarPatente(patSelect?.value || m.sigla);
-      const novoTurno = isComandoAltoEscalao(novaPat) ? "" : (turnoSelect?.value || m.turno || "Noite");
+      const novoTurno = isComandoAltoEscalao(novaPat) ? "" : (turnoSelect?.value || m.turno || turnos[0] || "Noite");
       const novaFunc = funcSelect?.value || m.funcao;
 
       const mudouNome = novoNome !== nomeAntigo;
@@ -2201,6 +2591,9 @@
 
       fltPat.innerHTML = `<option value="">Todas as patentes</option>` +
         PATENTES.map(p => `<option value="${p.sigla}">${p.sigla} (${p.nome})</option>`).join("");
+
+      refreshTurnosSelects();
+      refreshFuncoesSelects();
     }
 
     function goSection(secId, navIndex) {
@@ -2217,33 +2610,93 @@
     function salvarMembros() {
       localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
       renderMembros();
+      agendarSincronizacaoNuvem();
     }
 
     function salvarSolicitacoes() {
       localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
       renderSolicitacoes();
+      agendarSincronizacaoNuvem();
     }
 
     function salvarDesligamentos() {
       localStorage.setItem("hp_desligamentos_v1", JSON.stringify(desligamentos));
       renderDesligamentos();
+      agendarSincronizacaoNuvem();
+    }
+
+    function salvarSolicitacoesFerias() {
+      localStorage.setItem("hp_solicitacoes_ferias_v1", JSON.stringify(solicitacoesFerias));
+      renderSolicitacoesFerias();
+      agendarSincronizacaoNuvem();
+    }
+
+    function salvarEmFerias() {
+      localStorage.setItem("hp_membros_em_ferias_v1", JSON.stringify(membrosEmFerias));
+      renderEmFerias();
+      agendarSincronizacaoNuvem();
     }
 
     function buscarDuplicidade(nome, discord) {
       const nLower = (nome || "").toLowerCase().trim();
       const dLower = normalizarAt(discord).toLowerCase();
-      const todos = [...membros, ...solicitacoes];
+      const todos = [...membros, ...solicitacoes, ...membrosEmFerias];
       return todos.find(item =>
         item.nome.toLowerCase().trim() === nLower ||
         normalizarAt(item.discord).toLowerCase() === dLower
       );
     }
 
-    /* INGRESSO */
+    /* INGRESSO: TEM HC? + IDADE >= 16 */
+    function avaliarRequisitosIngresso() {
+      const temHC = document.getElementById("reqTemHC").value;
+      const idadeRaw = document.getElementById("reqIdade").value;
+      const idade = idadeRaw === "" ? null : Number(idadeRaw);
+      const msgEl = document.getElementById("reqIngressoMsg");
+      const restEl = document.getElementById("camposRestantesIngresso");
+
+      if (!temHC && idade === null) {
+        msgEl.style.display = "none";
+        restEl.classList.remove("unlocked");
+        return false;
+      }
+
+      if (temHC === "Não") {
+        msgEl.style.display = "block";
+        msgEl.textContent = "Ingresso liberado apenas para quem possui HC (Tem HC? = Sim).";
+        restEl.classList.remove("unlocked");
+        return false;
+      }
+
+      if (temHC === "Sim" && idade !== null && idade < 16) {
+        msgEl.style.display = "block";
+        msgEl.textContent = "Idade mínima para liberar o cadastro é 16 anos.";
+        restEl.classList.remove("unlocked");
+        return false;
+      }
+
+      if (temHC === "Sim" && idade !== null && idade >= 16) {
+        msgEl.style.display = "none";
+        restEl.classList.add("unlocked");
+        return true;
+      }
+
+      msgEl.style.display = "none";
+      restEl.classList.remove("unlocked");
+      return false;
+    }
+
     function handleSolicSubmit(e) {
       e.preventDefault();
+      if (!avaliarRequisitosIngresso()) {
+        showToast("Responda 'Tem HC? = Sim' e idade a partir de 16 anos.");
+        return;
+      }
+
       const nome = document.getElementById("inNome").value.trim();
       const discord = normalizarAt(document.getElementById("inDiscord").value);
+      const temHC = document.getElementById("reqTemHC").value;
+      const idade = Number(document.getElementById("reqIdade").value);
 
       rascunhoSolic = {
         id: proximoIdUnico(),
@@ -2251,7 +2704,9 @@
         nome,
         discord,
         turno: document.getElementById("inTurno").value,
-        funcao: "Médico",
+        funcao: funcoes[0] || "Médico",
+        temHC,
+        idade,
         avalAtualizacao: false
       };
 
@@ -2262,7 +2717,7 @@
         : "";
 
       document.getElementById("balaoResumo").textContent =
-        `${rascunhoSolic.sigla} ${rascunhoSolic.nome} • ${rascunhoSolic.discord} • ${rascunhoSolic.turno}`;
+        `${rascunhoSolic.sigla} ${rascunhoSolic.nome} • ${rascunhoSolic.discord} • ${rascunhoSolic.turno} (${idade} anos)`;
       document.getElementById("balaoTeorica").value = "Sim";
       document.getElementById("balaoPratica").value = "Sim";
       document.getElementById("solicBalaoModal").classList.add("open");
@@ -2281,6 +2736,7 @@
       });
       rascunhoSolic = null;
       document.getElementById("formSolicitacao").reset();
+      avaliarRequisitosIngresso();
       closeSolicBalao();
       salvarSolicitacoes();
       showToast("Solicitação de ingresso enviada!");
@@ -2292,6 +2748,7 @@
       if (!s) return;
       s[campo] = campo === "sigla" ? normalizarPatente(valor) : valor;
       localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
+      agendarSincronizacaoNuvem();
     }
 
     function aceitarSolicitacao(id) {
@@ -2299,7 +2756,10 @@
       const s = solicitacoes.find(item => item.id === id);
       if (!s) return;
 
-      const usados = new Set(membros.map(m => Number(m.id)));
+      const usados = new Set([
+        ...membros.map(m => Number(m.id)),
+        ...membrosEmFerias.map(f => Number(f.id))
+      ]);
       const novoId = isIdQuatroDigitos(Number(s.id)) && !usados.has(Number(s.id))
         ? Number(s.id)
         : gerarIdQuatroDigitosUnico(usados);
@@ -2311,7 +2771,7 @@
         nome: s.nome,
         discord: s.discord,
         turno: isComandoAltoEscalao(patFinal) ? "" : s.turno,
-        funcao: s.funcao || "Médico",
+        funcao: s.funcao || funcoes[0] || "Médico",
         avalAtualizacao: false
       });
       solicitacoes = solicitacoes.filter(item => item.id !== id);
@@ -2320,6 +2780,7 @@
       localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
       salvarSolicitacoes();
       renderMembros();
+      agendarSincronizacaoNuvem();
       showToast(`${s.nome} aceito no efetivo! ID #${novoId}`);
     }
 
@@ -2354,6 +2815,8 @@
             <span class="meta-banner meta-turno">${s.turno}</span>
           </div>
           <div class="solicitacao-meta">
+            <span class="inst-pill ok">HC: ${s.temHC || "Sim"}</span>
+            <span class="inst-pill ok">Idade: ${s.idade || 16}+</span>
             <span class="inst-pill ${s.instrucaoTeorica === "Sim" ? "ok" : "no"}">Instrução Teórica: ${s.instrucaoTeorica}</span>
             <span class="inst-pill ${s.instrucaoPratica === "Sim" ? "ok" : "no"}">Instrução Prática: ${s.instrucaoPratica}</span>
           </div>
@@ -2362,10 +2825,7 @@
               ${PATENTES.map(p => `<option value="${p.sigla}" ${normalizarPatente(s.sigla) === p.sigla ? "selected" : ""}>${p.sigla}</option>`).join("")}
             </select>
             <select class="role-select-inline" aria-label="Turno na aprovação" onchange="atualizarCampoSolicitacao(${s.id}, 'turno', this.value)">
-              <option value="Manhã" ${s.turno === "Manhã" ? "selected" : ""}>Manhã</option>
-              <option value="Tarde" ${s.turno === "Tarde" ? "selected" : ""}>Tarde</option>
-              <option value="Noite" ${s.turno === "Noite" ? "selected" : ""}>Noite</option>
-              <option value="Madrugada" ${s.turno === "Madrugada" ? "selected" : ""}>Madrugada</option>
+              ${turnos.map(t => `<option value="${t}" ${s.turno === t ? "selected" : ""}>${t}</option>`).join("")}
             </select>
           </div>
           <div class="solicitacao-btns">
@@ -2374,6 +2834,226 @@
           </div>
         </div>
       `).join("");
+    }
+
+    /* FÉRIAS */
+    function duracaoParaMs(duracao) {
+      const dias = duracao === "7D" ? 7 : duracao === "3D" ? 3 : 1;
+      return dias * 24 * 60 * 60 * 1000;
+    }
+
+    function formatarContador00(msRestante) {
+      const totalSeg = Math.max(0, Math.floor(msRestante / 1000));
+      const dias = Math.floor(totalSeg / 86400);
+      const horas = Math.floor((totalSeg % 86400) / 3600);
+      const minutos = Math.floor((totalSeg % 3600) / 60);
+      const segundos = totalSeg % 60;
+      const pad2 = v => String(v).padStart(2, "0");
+      return `${pad2(dias)}D:${pad2(horas)}H:${pad2(minutos)}MIN:${pad2(segundos)}S`;
+    }
+
+    function handleFeriasSubmit(e) {
+      e.preventDefault();
+      const idNum = Number(document.getElementById("feriasId").value);
+      const duracao = document.getElementById("feriasDuracao").value;
+      const motivo = document.getElementById("feriasMotivo").value.trim();
+
+      if (!isIdQuatroDigitos(idNum)) {
+        showToast("Digite um ID válido de 4 algarismos (1000 a 9999).");
+        return;
+      }
+
+      if (membrosEmFerias.some(f => Number(f.id) === idNum)) {
+        showToast(`ID #${idNum} já está em férias.`);
+        return;
+      }
+
+      if (solicitacoesFerias.some(s => Number(s.membroId) === idNum)) {
+        showToast(`Já existe solicitação de férias pendente para o ID #${idNum}.`);
+        return;
+      }
+
+      const membro = membros.find(m => Number(m.id) === idNum);
+      if (!membro) {
+        showToast(`ID #${idNum} não encontrado no efetivo.`);
+        return;
+      }
+
+      solicitacoesFerias.unshift({
+        id: Date.now(),
+        membroId: membro.id,
+        sigla: normalizarPatente(membro.sigla),
+        nome: membro.nome,
+        discord: normalizarAt(membro.discord),
+        turno: membro.turno,
+        funcao: membro.funcao || funcoes[0] || "Médico",
+        duracao,
+        motivo
+      });
+
+      document.getElementById("formFerias").reset();
+      salvarSolicitacoesFerias();
+      showToast("Solicitação de férias enviada!");
+    }
+
+    function darFerias(solId) {
+      if (!adminLiberado) return;
+      const pedido = solicitacoesFerias.find(s => s.id === solId);
+      if (!pedido) return;
+
+      const idxMembro = membros.findIndex(m => Number(m.id) === Number(pedido.membroId));
+      const baseMembro = idxMembro >= 0 ? { ...membros[idxMembro] } : {
+        id: pedido.membroId,
+        sigla: normalizarPatente(pedido.sigla),
+        nome: pedido.nome,
+        discord: normalizarAt(pedido.discord),
+        turno: pedido.turno || "",
+        funcao: pedido.funcao || funcoes[0] || "Médico",
+        avalAtualizacao: false
+      };
+
+      if (idxMembro >= 0) {
+        membros.splice(idxMembro, 1);
+      }
+
+      const fimEm = Date.now() + duracaoParaMs(pedido.duracao);
+      membrosEmFerias.unshift({
+        ...baseMembro,
+        avalAtualizacao: false,
+        duracao: pedido.duracao,
+        motivo: pedido.motivo,
+        fimEm
+      });
+
+      solicitacoesFerias = solicitacoesFerias.filter(s => s.id !== solId);
+      registrarLog(`${baseMembro.nome} entrou em férias (${pedido.duracao})`, baseMembro.id, "info-edit");
+      localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
+      salvarSolicitacoesFerias();
+      salvarEmFerias();
+      renderMembros();
+      agendarSincronizacaoNuvem();
+      showToast(`Férias (${pedido.duracao}) concedidas a ${baseMembro.nome}!`);
+    }
+
+    function recusarFerias(solId) {
+      if (!adminLiberado) return;
+      const pedido = solicitacoesFerias.find(s => s.id === solId);
+      solicitacoesFerias = solicitacoesFerias.filter(s => s.id !== solId);
+      if (pedido) {
+        registrarLog(`Solicitação de férias de ${pedido.nome} recusada`, pedido.membroId, "jaleco-down");
+      }
+      salvarSolicitacoesFerias();
+      showToast("Solicitação de férias recusada.");
+    }
+
+    function devolverDoFerias(membroId) {
+      const idx = membrosEmFerias.findIndex(f => Number(f.id) === Number(membroId));
+      if (idx < 0) return;
+
+      const f = membrosEmFerias[idx];
+      const restaurado = {
+        id: f.id,
+        sigla: normalizarPatente(f.sigla),
+        nome: f.nome,
+        discord: normalizarAt(f.discord),
+        turno: isComandoAltoEscalao(f.sigla) ? "" : (f.turno || turnos[0] || "Noite"),
+        funcao: f.funcao || funcoes[0] || "Médico",
+        avalAtualizacao: false
+      };
+
+      membrosEmFerias.splice(idx, 1);
+      if (!membros.some(m => Number(m.id) === Number(restaurado.id))) {
+        membros.unshift(restaurado);
+      }
+
+      registrarLog(`${restaurado.nome} retornou das férias ao efetivo`, restaurado.id, "jaleco-up");
+      localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
+      salvarEmFerias();
+      renderMembros();
+      agendarSincronizacaoNuvem();
+    }
+
+    function processarContadoresFerias() {
+      if (!membrosEmFerias.length) return;
+      const agora = Date.now();
+      const expirados = membrosEmFerias.filter(f => Number(f.fimEm) <= agora);
+
+      if (expirados.length) {
+        expirados.forEach(f => devolverDoFerias(f.id));
+        return;
+      }
+
+      membrosEmFerias.forEach(f => {
+        const el = document.getElementById(`ferias-timer-${f.id}`);
+        if (el) {
+          el.textContent = formatarContador00(Number(f.fimEm) - agora);
+        }
+      });
+    }
+
+    function renderSolicitacoesFerias() {
+      const countEl = document.getElementById("solicitacoesFeriasCount");
+      const listEl = document.getElementById("listaSolicitacoesFerias");
+      if (!countEl || !listEl) return;
+
+      countEl.textContent = solicitacoesFerias.length;
+      if (!solicitacoesFerias.length) {
+        listEl.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Nenhuma solicitação de férias pendente.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = solicitacoesFerias.map(s => `
+        <div class="solicitacao-item férias">
+          <div class="solicitacao-topo">
+            <span class="patente-badge">${normalizarPatente(s.sigla)}</span>
+            <strong style="font-size:15px; color:#fff;">${s.nome}</strong>
+            <span class="id-chip">ID #${s.membroId}</span>
+            <span class="tag blue">${s.duracao}</span>
+          </div>
+          <div class="solicitacao-motivo"><strong>Motivo:</strong> ${s.motivo}</div>
+          <div class="solicitacao-btns">
+            <button type="button" class="btn green sm" style="flex:1;" onclick="darFerias(${s.id})">Dar Férias</button>
+            <button type="button" class="btn sm" style="flex:1;" onclick="recusarFerias(${s.id})">Não</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderEmFerias() {
+      const countEl = document.getElementById("emFeriasCount");
+      const listEl = document.getElementById("listaEmFerias");
+      if (!countEl || !listEl) return;
+
+      countEl.textContent = membrosEmFerias.length;
+      if (!membrosEmFerias.length) {
+        listEl.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Nenhum membro em férias no momento.</p>`;
+        return;
+      }
+
+      const agora = Date.now();
+      listEl.innerHTML = membrosEmFerias.map(f => {
+        const at = normalizarAt(f.discord);
+        return `
+          <div class="ferias-card">
+            <div class="solicitacao-topo">
+              <span class="patente-badge">${normalizarPatente(f.sigla)}</span>
+              <strong style="font-size:15.5px; color:#fff;">${f.nome}</strong>
+              <span class="id-chip admin-only">ID #${f.id}</span>
+              <button type="button" class="discord-copy-btn" onclick="copiarDiscord('${at}')" title="Copiar @ do Discord" aria-label="Copiar @ do Discord">
+                ${DISCORD_ICON_SVG}
+              </button>
+              <span class="tag blue">${f.duracao}</span>
+            </div>
+            <div class="solicitacao-meta">
+              ${f.turno ? `<span class="meta-banner meta-turno">${f.turno}</span>` : ""}
+              <span class="meta-banner meta-funcao">${f.funcao}</span>
+              <span id="ferias-timer-${f.id}" class="countdown-badge">${formatarContador00(Number(f.fimEm) - agora)}</span>
+            </div>
+            <div class="solicitacao-motivo"><strong>Motivo:</strong> ${f.motivo}</div>
+            ${adminLiberado ? `<button type="button" class="btn sec sm" onclick="devolverDoFerias(${f.id})">Encerrar Férias Agora</button>` : ""}
+          </div>
+        `;
+      }).join("");
     }
 
     /* DESLIGAMENTO */
@@ -2387,9 +3067,9 @@
         return;
       }
 
-      const membro = membros.find(m => Number(m.id) === idNum);
+      const membro = membros.find(m => Number(m.id) === idNum) || membrosEmFerias.find(f => Number(f.id) === idNum);
       if (!membro) {
-        showToast(`ID #${idNum} não encontrado no efetivo.`);
+        showToast(`ID #${idNum} não encontrado.`);
         return;
       }
 
@@ -2406,7 +3086,7 @@
         nome: membro.nome,
         discord: normalizarAt(membro.discord),
         turno: membro.turno,
-        funcao: membro.funcao || "Médico",
+        funcao: membro.funcao || funcoes[0] || "Médico",
         motivo
       };
 
@@ -2417,7 +3097,7 @@
     }
 
     function obterSolicitanteDesligamento(d) {
-      const atual = membros.find(m => Number(m.id) === Number(d.membroId));
+      const atual = membros.find(m => Number(m.id) === Number(d.membroId)) || membrosEmFerias.find(f => Number(f.id) === Number(d.membroId));
       const siglaResolvida = normalizarPatente((atual && atual.sigla) || d.sigla);
       const turnoResolvido = isComandoAltoEscalao(siglaResolvida)
         ? ""
@@ -2440,12 +3120,15 @@
 
       const info = obterSolicitanteDesligamento(pedido);
       membros = membros.filter(m => Number(m.id) !== Number(pedido.membroId));
+      membrosEmFerias = membrosEmFerias.filter(f => Number(f.id) !== Number(pedido.membroId));
       desligamentos = desligamentos.filter(d => d.id !== id);
 
       registrarLog(`${info.nome} (${info.sigla}${info.turno ? ` • ${info.turno}` : ""}) foi desligado do efetivo`, info.membroId, "jaleco-down");
       localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
+      salvarEmFerias();
       salvarDesligamentos();
       renderMembros();
+      agendarSincronizacaoNuvem();
       showToast(`Desligamento de ${info.nome} aprovado!`);
     }
 
@@ -2520,7 +3203,7 @@
         if (isComandoAltoEscalao(patNova)) {
           m.turno = "";
         } else if (!m.turno) {
-          m.turno = "Noite";
+          m.turno = turnos[0] || "Noite";
         }
         registrarLog(
           delta > 0
@@ -2689,71 +3372,9 @@
       showToast("PNG do filtro gerado!");
     }
 
-    /* EXPORTAR DOC (.DOC) DO FILTRO ATUAL */
-    function exportarFiltroDOC() {
-      const lista = getFiltrados();
-      if (!lista.length) {
-        showToast("Nenhum membro no filtro para gerar DOC.");
-        return;
-      }
-
-      const filtroLabel = getDescricaoFiltroAtivo();
-      const agora = new Date().toLocaleString("pt-BR");
-
-      const linhasHtml = lista.map(m => `
-        <tr>
-          <td style="padding:7px 10px; border:1px solid #cbd5e1; font-weight:bold;">${normalizarPatente(m.sigla)}</td>
-          <td style="padding:7px 10px; border:1px solid #cbd5e1;">${m.nome}</td>
-          <td style="padding:7px 10px; border:1px solid #cbd5e1;">${normalizarAt(m.discord)}</td>
-          <td style="padding:7px 10px; border:1px solid #cbd5e1;">${m.turno}</td>
-          <td style="padding:7px 10px; border:1px solid #cbd5e1;">${m.funcao}</td>
-        </tr>
-      `).join("");
-
-      const htmlDoc = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office"
-              xmlns:w="urn:schemas-microsoft-com:office:word"
-              xmlns="http://www.w3.org/TR/REC-html40">
-        <head>
-          <meta charset="utf-8" />
-          <title>Relatório de Efetivo - Hospital de Mesa</title>
-        </head>
-        <body style="font-family: Arial, sans-serif; color: #0f172a;">
-          <h2 style="margin-bottom:4px;">Hospital de Mesa • Relatório de Efetivo</h2>
-          <p style="margin:2px 0;"><strong>Filtro aplicado:</strong> ${filtroLabel}</p>
-          <p style="margin:2px 0;"><strong>Total listado:</strong> ${lista.length} | <strong>Gerado em:</strong> ${agora}</p>
-          <br />
-          <table style="border-collapse:collapse; width:100%; font-size:12px;">
-            <thead>
-              <tr style="background:#e2e8f0; text-align:left;">
-                <th style="padding:8px 10px; border:1px solid #cbd5e1;">Patente</th>
-                <th style="padding:8px 10px; border:1px solid #cbd5e1;">Nome</th>
-                <th style="padding:8px 10px; border:1px solid #cbd5e1;">Discord</th>
-                <th style="padding:8px 10px; border:1px solid #cbd5e1;">Turno</th>
-                <th style="padding:8px 10px; border:1px solid #cbd5e1;">Função</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${linhasHtml}
-            </tbody>
-          </table>
-        </body>
-        </html>
-      `;
-
-      const blob = new Blob(["\ufeff", htmlDoc], { type: "application/msword;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `efetivo-${gerarSlugFiltro()}.doc`;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("DOC do filtro gerado!");
-    }
-
     function copiarDiscord(dc) {
       const at = normalizarAt(dc);
-      copiarTexto(at, `Copiado: ${at}`);
+      copiarTexto(at, at);
     }
 
     function copiarUm(id) {
@@ -2773,6 +3394,7 @@
       const isOpen = editoresAbertos.has(m.id) && (m.avalAtualizacao || adminLiberado);
       const patAtual = normalizarPatente(m.sigla);
       const ocultarTurno = isComandoAltoEscalao(patAtual);
+      const listaTurnosEdit = turnos.includes(m.turno) || !m.turno ? turnos : [m.turno, ...turnos];
 
       return `
         <div class="member-edit-box ${isOpen ? "open" : ""}">
@@ -2800,10 +3422,7 @@
             <div>
               <label>Turno</label>
               <select id="edit-turno-${m.id}">
-                <option value="Manhã" ${m.turno === "Manhã" ? "selected" : ""}>Manhã</option>
-                <option value="Tarde" ${m.turno === "Tarde" ? "selected" : ""}>Tarde</option>
-                <option value="Noite" ${m.turno === "Noite" ? "selected" : ""}>Noite</option>
-                <option value="Madrugada" ${m.turno === "Madrugada" ? "selected" : ""}>Madrugada</option>
+                ${listaTurnosEdit.map(t => `<option value="${t}" ${m.turno === t ? "selected" : ""}>${t}</option>`).join("")}
               </select>
             </div>
             `}
@@ -2812,10 +3431,7 @@
           <div style="margin-top:8px;">
             <label>Função no Turno</label>
             <select id="edit-func-${m.id}">
-              <option value="Médico" ${m.funcao === "Médico" ? "selected" : ""}>Médico</option>
-              <option value="Líder de Turno" ${m.funcao === "Líder de Turno" ? "selected" : ""}>Líder de Turno</option>
-              <option value="Sub-Líder" ${m.funcao === "Sub-Líder" ? "selected" : ""}>Sub-Líder</option>
-              <option value="Auxiliar" ${m.funcao === "Auxiliar" ? "selected" : ""}>Auxiliar</option>
+              ${opcoesFuncaoHTML(m.funcao)}
             </select>
           </div>
 
@@ -2840,10 +3456,7 @@
           <button type="button" class="btn sec icon-btn admin-only" onclick="alterarPatente(${m.id}, -1)" title="Descer patente" aria-label="Descer patente">🔽</button>
 
           <select class="role-select-inline admin-only" aria-label="Função no Turno" onchange="alterarFuncao(${m.id}, this.value)">
-            <option value="Médico" ${m.funcao === "Médico" ? "selected" : ""}>Médico</option>
-            <option value="Líder de Turno" ${m.funcao === "Líder de Turno" ? "selected" : ""}>Líder de Turno</option>
-            <option value="Sub-Líder" ${m.funcao === "Sub-Líder" ? "selected" : ""}>Sub-Líder</option>
-            <option value="Auxiliar" ${m.funcao === "Auxiliar" ? "selected" : ""}>Auxiliar</option>
+            ${opcoesFuncaoHTML(m.funcao)}
           </select>
 
           <button type="button" class="btn sm admin-only" onclick="removerMembro(${m.id})">Excluir</button>
@@ -2854,17 +3467,17 @@
 
     function renderSlotComando(m, isChefe) {
       if (!m) {
-        return `<div class="comando-vazio">${isChefe ? "Sem Médico-Chefe cadastrado" : "SUB CHEFE disponível"}</div>`;
+        return `<div class="comando-vazio">${isChefe ? "Sem Médico-Chefe cadastrado" : "MED SUB CHEFE disponível"}</div>`;
       }
       const isExpanded = expandidos.has(m.id);
       const at = normalizarAt(m.discord);
-      const isLeader = m.funcao === "Líder de Turno";
+      const isLeader = m.funcao === funcoes[1] || m.funcao === "Líder de Turno";
 
       return `
         <div class="comando-slot ${isChefe ? "chefe" : ""} ${isExpanded ? "expanded" : ""}">
           <button type="button" class="comando-trigger" onclick="toggleExpand(${m.id})" aria-expanded="${isExpanded}">
             <div>
-              <span class="comando-tag">${isChefe ? "MED CHEFE" : "SUB CHEFE"}</span>
+              <span class="comando-tag">${isChefe ? "MED CHEFE" : "MED SUB CHEFE"}</span>
               <span class="comando-nome">${m.nome}</span>
             </div>
             <span class="expand-caret">${isExpanded ? "▲" : "▼"}</span>
@@ -2873,9 +3486,8 @@
           <div class="comando-detalhes">
             <div class="member-line-2">
               <span class="id-chip admin-only">ID #${m.id}</span>
-              <button type="button" class="discord-copy-banner" onclick="copiarDiscord('${at}')" title="Copiar @ do Discord">
+              <button type="button" class="discord-copy-btn" onclick="copiarDiscord('${at}')" title="Copiar @ do Discord" aria-label="Copiar @ do Discord">
                 ${DISCORD_ICON_SVG}
-                <span>${at}</span>
               </button>
               <span class="meta-banner meta-funcao ${isLeader ? "lider" : ""}">${m.funcao}</span>
               ${m.avalAtualizacao ? `<span class="aval-pill ok">Aval Liberado</span>` : ""}
@@ -2888,7 +3500,7 @@
 
     function renderComandoExclusivo() {
       const chefes = membros.filter(m => normalizarPatente(m.sigla) === "MÉDICO-CHEFE");
-      const subs = membros.filter(m => normalizarPatente(m.sigla) === "SUB CHEFE");
+      const subs = membros.filter(m => normalizarPatente(m.sigla) === "MED SUB CHEFE");
       const box = document.getElementById("comandoExclusivoBox");
 
       const linha1 = chefes.length
@@ -2915,13 +3527,17 @@
       }
 
       const doTurno = membros.filter(m => !isComandoAltoEscalao(m) && m.turno === fTurno);
-      const lideres = doTurno.filter(m => m.funcao === "Líder de Turno");
-      const subLideres = doTurno.filter(m => m.funcao === "Sub-Líder");
-      const auxiliares = doTurno.filter(m => m.funcao === "Auxiliar");
-      const medicos = doTurno.filter(m => m.funcao === "Médico");
+      const lideres = doTurno.filter(m => m.funcao === (funcoes[1] || "Líder de Turno"));
+      const subLideres = doTurno.filter(m => m.funcao === (funcoes[2] || "Sub-Líder"));
+      const auxiliares = doTurno.filter(m => m.funcao === (funcoes[3] || "Auxiliar"));
+      const medicos = doTurno.filter(m =>
+        m.funcao !== (funcoes[1] || "Líder de Turno") &&
+        m.funcao !== (funcoes[2] || "Sub-Líder") &&
+        m.funcao !== (funcoes[3] || "Auxiliar")
+      );
 
       const renderPills = (arr, vazio) => arr.length
-        ? `<div class="mini-pill-list">${arr.map(m => `<span class="mini-pill"><strong>${normalizarPatente(m.sigla)}</strong> ${m.nome} <span style="color:var(--muted);">${normalizarAt(m.discord)}</span></span>`).join("")}</div>`
+        ? `<div class="mini-pill-list">${arr.map(m => `<span class="mini-pill"><strong>${normalizarPatente(m.sigla)}</strong> ${m.nome}</span>`).join("")}</div>`
         : `<p style="font-size:12px; color:var(--muted);">${vazio}</p>`;
 
       box.style.display = "block";
@@ -2931,18 +3547,18 @@
         </div>
 
         <div class="role-group">
-          <div class="role-title">Líder do Turno</div>
+          <div class="role-title">${funcoes[1] || "Líder do Turno"}</div>
           ${renderPills(lideres, "Nenhum líder definido neste turno")}
         </div>
 
         <div class="role-group">
-          <div class="role-title">Sub-Líder & Auxiliares</div>
+          <div class="role-title">${funcoes[2] || "Sub-Líder"} & ${funcoes[3] || "Auxiliares"}</div>
           ${renderPills([...subLideres, ...auxiliares], "Nenhum sub-líder ou auxiliar neste turno")}
         </div>
 
         <div class="role-group">
-          <div class="role-title">Médicos do Turno (${medicos.length})</div>
-          ${renderPills(medicos, "Nenhum médico comum listado neste turno")}
+          <div class="role-title">Demais do Turno (${medicos.length})</div>
+          ${renderPills(medicos, "Nenhum outro membro listado neste turno")}
         </div>
       `;
     }
@@ -2999,7 +3615,7 @@
       const paginaItens = lista.slice(inicio, inicio + POR_PAGINA);
 
       container.innerHTML = paginaItens.map(m => {
-        const isLeader = m.funcao === "Líder de Turno";
+        const isLeader = m.funcao === (funcoes[1] || "Líder de Turno");
         const isExpanded = expandidos.has(m.id);
         const at = normalizarAt(m.discord);
         const patExibicao = normalizarPatente(m.sigla);
@@ -3017,9 +3633,8 @@
 
             <div class="member-details-panel">
               <div class="member-line-2">
-                <button type="button" class="discord-copy-banner" onclick="copiarDiscord('${at}')" title="Copiar @ do Discord">
+                <button type="button" class="discord-copy-btn" onclick="copiarDiscord('${at}')" title="Copiar @ do Discord" aria-label="Copiar @ do Discord">
                   ${DISCORD_ICON_SVG}
-                  <span>${at}</span>
                 </button>
 
                 <span class="meta-banner meta-turno">${m.turno}</span>
@@ -3038,6 +3653,9 @@
 
     initSelects();
     syncAdminState();
+    processarContadoresFerias();
+    setInterval(processarContadoresFerias, 1000);
+    carregarEstadoNuvem();
   </script>
 </body>
 </html>

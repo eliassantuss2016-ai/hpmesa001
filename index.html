@@ -593,6 +593,185 @@
       display: block;
     }
 
+    /* SEÇÃO SIST HP MACROS */
+    .checkbox-inline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .checkbox-inline-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--red);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-inline-row span {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .macro-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-copia-livre {
+      background: #8b5cf6;
+      color: #fff;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-copia-livre.copied {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .btn-copia-discord {
+      background: #5865f2;
+      color: #fff;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-copia-discord svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .btn-copia-discord.copied {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .hp-macro-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hp-macro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hp-macro-card.flobby-tipo {
+      border-left-color: #3b82f6;
+    }
+
+    .hp-macro-card.custom-tipo {
+      border-left-color: var(--gold);
+    }
+
+    .hp-macro-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hp-macro-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #fca5a5;
+    }
+
+    .hp-macro-card.flobby-tipo .hp-macro-title {
+      color: #93c5fd;
+    }
+
+    .hp-macro-card.custom-tipo .hp-macro-title {
+      color: var(--gold-light);
+    }
+
+    .hp-macro-code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #f8fafc;
+      word-break: break-word;
+    }
+
+    .btn-copy-macro {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--red);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .hp-macro-card.flobby-tipo .btn-copy-macro {
+      background: #2563eb;
+    }
+
+    .hp-macro-card.custom-tipo .btn-copy-macro {
+      background: var(--gold);
+      color: #080c14;
+    }
+
+    .btn-copy-macro.copied {
+      background: var(--green) !important;
+      color: #052e16 !important;
+    }
+
+    .macro-hint-box {
+      background: var(--surface-2);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .macro-hint-box code {
+      color: var(--gold-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
     /* TAGS E LISTAS */
     .tag {
       display: inline-block;
@@ -1264,10 +1443,10 @@
   <!-- MODAL DE SENHA DA COROA -->
   <div id="crownModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="crownModalTitle">
     <div class="modal-card">
-      <h4 id="crownModalTitle"><span>🔐</span> ACESSO ADMINSTRATIVO</h4>
-      <p></p>
+      <h4 id="crownModalTitle"><span>👑</span> Acesso de Gestão</h4>
+      <p>Digite a senha para liberar aprovação de ingresso, férias, desligamento, função, aval e criação de macros.</p>
       <form onsubmit="handleCrownPasswordSubmit(event)">
-        <input type="password" id="crownPasswordInput" placeholder="***************" autocomplete="current-password" required />
+        <input type="password" id="crownPasswordInput" placeholder="Senha de gestão" autocomplete="current-password" required />
         <div id="crownModalErr" class="modal-err"></div>
         <div class="modal-btns">
           <button type="button" class="btn sec" style="flex:1;" onclick="closeCrownModal()">Cancelar</button>
@@ -1606,7 +1785,7 @@
 
           <div class="assessoria-note">
             <span><strong>+ HOSPITAL DE MESA</strong> • Respeito, segurança e bem-estar</span>
-            <span>Assessora da Direção: <strong>+ + +</strong></span>
+            <span>Assessora da Direção: <strong>+ Larissa</strong></span>
           </div>
         </div>
       </article>
@@ -1618,16 +1797,16 @@
           <span class="tag gold">CONSULTA</span>
         </h3>
         <ul class="list-box">
-          <li><span class="tag">0</span> Enfermeiro <strong>[ENF]</strong></li>
-          <li><span class="tag">1</span> Enfermeiro Clínico <strong>[ENF-CLI]</strong></li>
-          <li><span class="tag">2</span> Assistente Médico <strong>[ASS-MED]</strong></li>
-          <li><span class="tag">3</span> Médico Interno <strong>[MED-INT]</strong></li>
-          <li><span class="tag">4</span> Médico Residente <strong>[MED-RES]</strong></li>
-          <li><span class="tag">5</span> Clínico Geral <strong>[CLI-GER]</strong></li>
-          <li><span class="tag">6</span> Médico Especializado <strong>[MED-ESP]</strong></li>
-          <li><span class="tag">7</span> Plantonista <strong>[PLA]</strong></li>
-          <li><span class="tag">8</span> Médico Sub-Chefe <strong>[MED SUB CHEFE]</strong></li>
-          <li><span class="tag">9</span> Médico-Chefe <strong>[MÉDICO-CHEFE]</strong></li>
+          <li><span class="tag">1</span> Enfermeiro <strong>[ENF]</strong></li>
+          <li><span class="tag">2</span> Enfermeiro Clínico <strong>[ENF-CLI]</strong></li>
+          <li><span class="tag">3</span> Assistente Médico <strong>[ASS-MED]</strong></li>
+          <li><span class="tag">4</span> Médico Interno <strong>[MED-INT]</strong></li>
+          <li><span class="tag">5</span> Médico Residente <strong>[MED-RES]</strong></li>
+          <li><span class="tag">6</span> Clínico Geral <strong>[CLI-GER]</strong></li>
+          <li><span class="tag">7</span> Médico Especializado <strong>[MED-ESP]</strong></li>
+          <li><span class="tag">8</span> Plantonista <strong>[PLA]</strong></li>
+          <li><span class="tag">9</span> Médico Sub-Chefe <strong>[MED SUB CHEFE]</strong></li>
+          <li><span class="tag">10</span> Médico-Chefe <strong>[MÉDICO-CHEFE]</strong></li>
         </ul>
       </div>
 
@@ -1734,7 +1913,130 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 3. EFETIVO                                                          -->
+    <!-- 3. MACROS (SIST HP INTEGRADO + CRIADOR ADMINISTRATIVO)            -->
+    <!-- =================================================================== -->
+    <section id="sec-macros" class="section-view">
+      <div class="section-heading">
+        <h2>SIST HP • Gerador de Macros</h2>
+        <p>Preencha sua ficha para gerar e copiar os comandos rapidamente. Novos campos adicionados pelo comando ficam disponíveis aqui para consulta.</p>
+      </div>
+
+      <!-- CRIADOR DE NOVAS MACROS (SOMENTE MODO ADMINISTRATIVO / COROA) -->
+      <div class="card comando-card admin-only" id="criarMacroCard">
+        <h3>
+          <span>➕ Adicionar Nova Macro</span>
+          <span class="tag gold">ADMINISTRAÇÃO</span>
+        </h3>
+
+        <div class="macro-hint-box">
+          Use <code>{CABECALHO}</code> para inserir automaticamente <code>[CARGO][TURNO] NOME</code> conforme a ficha preenchida abaixo.
+        </div>
+
+        <form id="formNovaMacro" onsubmit="handleCriarMacro(event)">
+          <div class="form-grid">
+            <div>
+              <label for="novaMacroTitulo">Título da Macro *</label>
+              <input type="text" id="novaMacroTitulo" placeholder="Ex: Aviso de Triagem" required />
+            </div>
+            <div>
+              <label for="novaMacroComando">Prefixo / Tipo *</label>
+              <select id="novaMacroComando">
+                <option value="/me">/me</option>
+                <option value="/flobby">/flobby</option>
+                <option value="/n">/n</option>
+                <option value="LIVRE">Texto Livre</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <label for="novaMacroTexto">Conteúdo da Macro *</label>
+            <textarea id="novaMacroTexto" placeholder="Ex: {CABECALHO} - SOLICITANDO PASSAGEM LIVRE PARA ATENDIMENTO MÉDICO." required></textarea>
+          </div>
+
+          <button type="submit" class="btn green" style="width:100%; margin-top:10px;">+ Adicionar Macro ao Painel</button>
+        </form>
+      </div>
+
+      <!-- FORMULÁRIO DE DADOS DO PROFISSIONAL -->
+      <div class="card">
+        <h3>
+          <span>📋 Dados do Profissional</span>
+          <span class="tag">FICHA</span>
+        </h3>
+
+        <form id="macroDadosForm" onsubmit="return false;">
+          <div class="form-grid">
+            <div>
+              <label for="macroPatenteSelect">Patente / Cargo</label>
+              <select id="macroPatenteSelect" onchange="atualizarTudoMacros()">
+                <option value="ENF">1. Enfermeiro [ENF]</option>
+                <option value="ENF-CLI">2. Enfermeiro Clínico [ENF-CLI]</option>
+                <option value="ASS-MED">3. Assistente Médico [ASS-MED]</option>
+                <option value="MED-INT">4. Médico Interno [MED-INT]</option>
+                <option value="MED-RES">5. Médico Residente [MED-RES]</option>
+                <option value="CLI-GER">6. Clínico Geral [CLI-GER]</option>
+                <option value="MED-ESP">7. Médico Especializado [MED-ESP]</option>
+                <option value="PLA">8. Plantonista [PLA]</option>
+                <option value="MED SUB CHEFE">9. Médico Sub-Chefe [MED SUB CHEFE]</option>
+                <option value="MÉDICO-CHEFE">10. Médico-Chefe [MÉDICO-CHEFE]</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="macroNomeInput">Nome no RP (Opcional)</label>
+              <input type="text" id="macroNomeInput" placeholder="Ex: Srr King" oninput="atualizarTudoMacros()" />
+            </div>
+
+            <div>
+              <label for="macroTurnoSelect">Turno / Grupo</label>
+              <select id="macroTurnoSelect" onchange="atualizarTudoMacros()">
+                <option value="">Sem turno</option>
+                <option value="MANHÃ">Manhã</option>
+                <option value="TARDE">Tarde</option>
+                <option value="NOITE">Noite</option>
+                <option value="MADRUGADA">Madrugada</option>
+                <option value="GRUPO">Grupo / Sem turno fixo</option>
+              </select>
+            </div>
+
+            <div id="macroGrupoField" class="field hidden">
+              <label for="macroGrupoInput">Nome do Grupo / Equipe</label>
+              <input type="text" id="macroGrupoInput" placeholder="Ex: RESGATE, PLANTÃO ESPECIAL..." oninput="atualizarTudoMacros()" />
+            </div>
+          </div>
+
+          <label class="checkbox-inline-row">
+            <input type="checkbox" id="macroIncluirNomeCheck" checked onchange="atualizarTudoMacros()" />
+            <span>Incluir nome nas macros</span>
+          </label>
+
+          <div class="macro-actions-grid">
+            <button type="button" class="btn-copia-livre" onclick="copiarTodasAsMacros(this)">CÓPIA LIVRE</button>
+            <button type="button" class="btn-copia-discord" onclick="copiarTodasComCrases(this)" title="Copiar todas com crases (`) para Discord">
+              <svg viewBox="0 0 127.14 96.36" aria-hidden="true">
+                <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+              </svg>
+              <span>CÓPIA P/ DISCORD</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn sec sm" style="width:100%; margin-top:8px;" onclick="limparNomeMacro()">Limpar Nome</button>
+        </form>
+      </div>
+
+      <!-- LISTA DE MACROS ORGANIZADA -->
+      <div class="card">
+        <h3>
+          <span>⚡ Painel de Macros (<span id="totalMacrosCount">0</span>)</span>
+          <span class="tag blue">CONSULTA & CÓPIA</span>
+        </h3>
+        <div id="macroContainer" class="hp-macro-list"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. EFETIVO                                                          -->
     <!-- =================================================================== -->
     <section id="sec-efetivo" class="section-view">
       <div class="section-heading">
@@ -1870,7 +2172,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 4. FÉRIAS                                                           -->
+    <!-- 5. FÉRIAS                                                           -->
     <!-- =================================================================== -->
     <section id="sec-ferias" class="section-view">
       <div class="section-heading">
@@ -1927,7 +2229,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 5. DESLIGAMENTO                                                     -->
+    <!-- 6. DESLIGAMENTO                                                     -->
     <!-- =================================================================== -->
     <section id="sec-desligamento" class="section-view">
       <div class="section-heading">
@@ -1983,10 +2285,10 @@
       <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       <span>Prova</span>
     </a>
-    <a href="https://sisthp.vercel.app/" target="_blank" rel="noopener noreferrer" class="b-nav-btn">
+    <button type="button" class="b-nav-btn" onclick="goSection('macros', 3)">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M6.5 14v7M3 17.5h7"/></svg>
       <span>Macros</span>
-    </a>
+    </button>
     <button type="button" class="b-nav-btn" onclick="goSection('efetivo', 4)">
       <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
       <span>Efetivo</span>
@@ -2044,6 +2346,65 @@
       "Instrutor Prático",
       "SAMU",
       "Alto Comando"
+    ];
+
+    const MACROS_PADRAO = [
+      {
+        id: "apresentacao",
+        titulo: "Apresentação e Respeito",
+        tipo: "/me",
+        classe: "me-card",
+        custom: false,
+        gerar: (cabecalho) => `/me ${cabecalho} - APRESENTANDO-ME AO SERVIÇO HOSPITALAR. MEU MÁXIMO RESPEITO SR(A)!! TKS!!`
+      },
+      {
+        id: "ini_plantao",
+        titulo: "Iniciar Plantão",
+        tipo: "/flobby",
+        classe: "flobby-tipo",
+        custom: false,
+        gerar: (cabecalho) => `/flobby ${cabecalho} INICIANDO PLANTÃO!`
+      },
+      {
+        id: "reanimacao",
+        titulo: "Iniciar Reanimação",
+        tipo: "/me",
+        classe: "me-card",
+        custom: false,
+        gerar: () => `/me INICIANDO REANIMAÇÃO.`
+      },
+      {
+        id: "estavel",
+        titulo: "Paciente Estabilizado",
+        tipo: "/me",
+        classe: "me-card",
+        custom: false,
+        gerar: () => `/me SUA CONDIÇÃO ESTÁ ESTÁVEL. TKS`
+      },
+      {
+        id: "retirada",
+        titulo: "Aviso de Retirada",
+        tipo: "/me",
+        classe: "me-card",
+        custom: false,
+        gerar: () => `/me SE O (A) SENHOR (A) NÃO PRECISAR DE ATENDIMENTO MÉDICO, IREI PEDIR GENTILMENTE PARA QUE SE RETIRE. CASO CONTRÁRIO, TOMAREI AS MEDIDAS NECESSÁRIAS!!`
+      },
+      {
+        id: "fim_plantao",
+        titulo: "Finalizar Plantão",
+        tipo: "/flobby",
+        classe: "flobby-tipo",
+        custom: false,
+        gerar: (cabecalho) => `/flobby ${cabecalho} FINALIZANDO PLANTÃO!`
+      },
+      {
+        id: "encerramento_ausencia",
+        titulo: "Encerramento e Ausência",
+        tipo: "/me",
+        classe: "me-card",
+        custom: false,
+        gerar: (cabecalho) => `/me ${cabecalho} - ENCERRANDO MEU EXPEDIENTE NO SERVIÇO HOSPITALAR E ME AUSENTANDO POR UM TEMPO INDETERMINADO, BOM TRABALHO PRA VOCÊS.`
+      }
     ];
 
     function normalizarPatente(sigla) {
@@ -2251,6 +2612,11 @@
     let solicitacoesFerias = JSON.parse(localStorage.getItem("hp_solicitacoes_ferias_v1")) || [];
     let membrosEmFerias = JSON.parse(localStorage.getItem("hp_membros_em_ferias_v1")) || [];
     let logsGestao = JSON.parse(localStorage.getItem("hp_logs_gestao_v1")) || [];
+    let macrosCustom = JSON.parse(localStorage.getItem("hp_macros_custom_v1"));
+    if (!Array.isArray(macrosCustom)) {
+      macrosCustom = [];
+    }
+
     let turnos = JSON.parse(localStorage.getItem("hp_turnos_v1"));
     if (!Array.isArray(turnos) || !turnos.length) {
       turnos = [...TURNOS_PADRAO];
@@ -2283,6 +2649,7 @@
         solicitacoesFerias,
         membrosEmFerias,
         logsGestao,
+        macrosCustom,
         turnos,
         funcoes
       };
@@ -2355,6 +2722,10 @@
           logsGestao = remote.logsGestao;
           localStorage.setItem("hp_logs_gestao_v1", JSON.stringify(logsGestao));
         }
+        if (Array.isArray(remote.macrosCustom)) {
+          macrosCustom = remote.macrosCustom;
+          localStorage.setItem("hp_macros_custom_v1", JSON.stringify(macrosCustom));
+        }
         if (Array.isArray(remote.turnos) && remote.turnos.length) {
           turnos = remote.turnos;
           localStorage.setItem("hp_turnos_v1", JSON.stringify(turnos));
@@ -2371,10 +2742,247 @@
 
         refreshTurnosSelects();
         refreshFuncoesSelects();
+        atualizarTudoMacros();
         syncAdminState();
       } catch (_) {
         // Mantém dados locais sem interromper o uso
       }
+    }
+
+    /* ===================================================================== */
+    /* SIST HP MACROS + ADIÇÃO ADMINISTRATIVA DE NOVOS CAMPOS               */
+    /* ===================================================================== */
+    function resolverMarcadorTurnoMacro(turno, grupo) {
+      const turnoLimpo = (turno || "").trim().toUpperCase();
+      if (!turnoLimpo) return "";
+      if (turnoLimpo === "GRUPO") {
+        const grupoLimpo = (grupo || "").trim().toUpperCase();
+        return grupoLimpo ? `[${grupoLimpo}]` : "";
+      }
+      return `[${turnoLimpo}]`;
+    }
+
+    function formatarCabecalhoMacro(sigla, nome, usarNome, turno, grupo) {
+      const marcadorTurno = resolverMarcadorTurnoMacro(turno, grupo);
+      const cargoTurno = `[${normalizarPatente(sigla)}]${marcadorTurno}`;
+      const partes = [cargoTurno];
+      const nomeLimpo = (nome || "").trim().toUpperCase();
+      if (usarNome && nomeLimpo) {
+        partes.push(nomeLimpo);
+      }
+      return partes.join(" ");
+    }
+
+    function getTodasMacrosDefinidas() {
+      const customFormatadas = (Array.isArray(macrosCustom) ? macrosCustom : []).map(m => ({
+        id: m.id,
+        titulo: m.titulo,
+        tipo: m.tipo || "/me",
+        classe: "custom-tipo",
+        custom: true,
+        gerar: (cabecalho) => {
+          let base = (m.template || "").trim();
+          base = base.replace(/\{CABECALHO\}/gi, cabecalho);
+          if (m.tipo && m.tipo !== "LIVRE") {
+            const prefixo = m.tipo.trim();
+            if (!base.toLowerCase().startsWith(prefixo.toLowerCase())) {
+              base = `${prefixo} ${base}`.trim();
+            }
+          }
+          return base;
+        }
+      }));
+
+      return [...MACROS_PADRAO, ...customFormatadas];
+    }
+
+    function obterListaMacrosGeradas() {
+      const pat = document.getElementById("macroPatenteSelect")?.value || "ENF";
+      const nome = document.getElementById("macroNomeInput")?.value || "";
+      const usarNome = Boolean(document.getElementById("macroIncluirNomeCheck")?.checked);
+      const turno = document.getElementById("macroTurnoSelect")?.value || "";
+      const grupo = document.getElementById("macroGrupoInput")?.value || "";
+
+      const cabecalho = formatarCabecalhoMacro(pat, nome, usarNome, turno, grupo);
+      return getTodasMacrosDefinidas().map(item => ({
+        meta: item,
+        texto: item.gerar(cabecalho)
+      }));
+    }
+
+    function sincronizarCampoGrupoMacro() {
+      const turnoEl = document.getElementById("macroTurnoSelect");
+      const grupoFieldEl = document.getElementById("macroGrupoField");
+      if (!turnoEl || !grupoFieldEl) return;
+      grupoFieldEl.classList.toggle("hidden", turnoEl.value !== "GRUPO");
+    }
+
+    function carregarDadosMacroSalvos() {
+      const raw = JSON.parse(localStorage.getItem("sist_hp_dados") || "{}");
+      const patEl = document.getElementById("macroPatenteSelect");
+      const nomeEl = document.getElementById("macroNomeInput");
+      const incEl = document.getElementById("macroIncluirNomeCheck");
+      const turnoEl = document.getElementById("macroTurnoSelect");
+      const grupoEl = document.getElementById("macroGrupoInput");
+
+      if (raw.patente && patEl) patEl.value = normalizarPatente(raw.patente);
+      if (typeof raw.nome === "string" && nomeEl) nomeEl.value = raw.nome;
+      if (incEl) {
+        if (typeof raw.incluirNome === "boolean") incEl.checked = raw.incluirNome;
+        else if (typeof raw.incluirDados === "boolean") incEl.checked = raw.incluirDados;
+      }
+      if (typeof raw.turno === "string" && turnoEl) turnoEl.value = raw.turno;
+      if (typeof raw.grupo === "string" && grupoEl) grupoEl.value = raw.grupo;
+      sincronizarCampoGrupoMacro();
+    }
+
+    function salvarDadosMacro() {
+      const patEl = document.getElementById("macroPatenteSelect");
+      const nomeEl = document.getElementById("macroNomeInput");
+      const incEl = document.getElementById("macroIncluirNomeCheck");
+      const turnoEl = document.getElementById("macroTurnoSelect");
+      const grupoEl = document.getElementById("macroGrupoInput");
+      if (!patEl || !nomeEl || !incEl || !turnoEl || !grupoEl) return;
+
+      localStorage.setItem("sist_hp_dados", JSON.stringify({
+        patente: patEl.value,
+        nome: nomeEl.value,
+        incluirNome: incEl.checked,
+        turno: turnoEl.value,
+        grupo: grupoEl.value
+      }));
+    }
+
+    function limparNomeMacro() {
+      const nomeEl = document.getElementById("macroNomeInput");
+      if (nomeEl) nomeEl.value = "";
+      atualizarTudoMacros();
+    }
+
+    function salvarMacrosCustom() {
+      localStorage.setItem("hp_macros_custom_v1", JSON.stringify(macrosCustom));
+      atualizarTudoMacros();
+      agendarSincronizacaoNuvem();
+    }
+
+    function handleCriarMacro(e) {
+      e.preventDefault();
+      if (!adminLiberado) {
+        showToast("Ative o acesso administrativo (👑) para adicionar macros.");
+        return;
+      }
+
+      const tituloInput = document.getElementById("novaMacroTitulo");
+      const tipoSelect = document.getElementById("novaMacroComando");
+      const textoTextarea = document.getElementById("novaMacroTexto");
+
+      const titulo = (tituloInput?.value || "").trim();
+      const tipo = tipoSelect?.value || "/me";
+      const template = (textoTextarea?.value || "").trim();
+
+      if (!titulo || !template) {
+        showToast("Preencha o título e o conteúdo da macro.");
+        return;
+      }
+
+      macrosCustom.push({
+        id: "custom_" + Date.now(),
+        titulo,
+        tipo,
+        template
+      });
+
+      tituloInput.value = "";
+      textoTextarea.value = "";
+      registrarLog(`Nova macro "${titulo}" adicionada ao painel`, null, "info-edit");
+      salvarMacrosCustom();
+      showToast(`Macro "${titulo}" adicionada para consulta!`);
+    }
+
+    function excluirMacroCustom(id) {
+      if (!adminLiberado) return;
+      const alvo = macrosCustom.find(m => m.id === id);
+      macrosCustom = macrosCustom.filter(m => m.id !== id);
+      if (alvo) {
+        registrarLog(`Macro "${alvo.titulo}" removida do painel`, null, "jaleco-down");
+      }
+      salvarMacrosCustom();
+      showToast("Macro removida!");
+    }
+
+    function atualizarTudoMacros() {
+      sincronizarCampoGrupoMacro();
+      salvarDadosMacro();
+
+      const container = document.getElementById("macroContainer");
+      const countEl = document.getElementById("totalMacrosCount");
+      if (!container) return;
+
+      const geradas = obterListaMacrosGeradas();
+      if (countEl) countEl.textContent = geradas.length;
+
+      container.innerHTML = geradas.map((entry, idx) => {
+        const { meta, texto } = entry;
+        const domId = `hp-macro-texto-${idx}`;
+        const delBtn = meta.custom && adminLiberado
+          ? `<button type="button" class="btn sm" style="padding:3px 8px; font-size:10.5px;" onclick="excluirMacroCustom('${meta.id}')">Excluir</button>`
+          : "";
+
+        return `
+          <div class="hp-macro-card ${meta.classe}">
+            <div class="hp-macro-top">
+              <span class="hp-macro-title">${idx + 1}. ${meta.titulo}</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="tag ${meta.custom ? "gold" : "blue"}">${meta.tipo}</span>
+                ${delBtn}
+              </div>
+            </div>
+            <div class="hp-macro-code" id="${domId}">${texto}</div>
+            <button type="button" class="btn-copy-macro" onclick="copiarMacroItem('${domId}', this)">COPIAR MACRO</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function dispararFeedbackBotaoMacro(btn, mensagemToast) {
+      if (!btn) {
+        showToast(mensagemToast || "Copiado!");
+        return;
+      }
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = "COPIADO ✓";
+      btn.classList.add("copied");
+      showToast(mensagemToast || "Copiado!");
+
+      setTimeout(() => {
+        btn.innerHTML = origHtml;
+        btn.classList.remove("copied");
+      }, 1500);
+    }
+
+    function copiarMacroItem(elementId, btn) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const texto = el.innerText;
+      navigator.clipboard.writeText(texto).then(() => {
+        dispararFeedbackBotaoMacro(btn, "Macro copiada!");
+      });
+    }
+
+    function copiarTodasAsMacros(btn) {
+      const textoUnido = obterListaMacrosGeradas().map(x => x.texto).join("\n");
+      navigator.clipboard.writeText(textoUnido).then(() => {
+        dispararFeedbackBotaoMacro(btn, "Todas as macros copiadas!");
+      });
+    }
+
+    function copiarTodasComCrases(btn) {
+      const comCrases = obterListaMacrosGeradas()
+        .map(x => "`" + x.texto + "`")
+        .join("\n");
+      navigator.clipboard.writeText(comCrases).then(() => {
+        dispararFeedbackBotaoMacro(btn, "Copiado com crases para Discord!");
+      });
     }
 
     function proximoIdUnico() {
@@ -2728,6 +3336,7 @@
       renderDesligamentos();
       renderLogs();
       renderGerenciarTurnos();
+      atualizarTudoMacros();
       renderMembros();
     }
 
@@ -4181,6 +4790,7 @@
     }
 
     initSelects();
+    carregarDadosMacroSalvos();
     syncAdminState();
     processarContadoresFerias();
     setInterval(processarContadoresFerias, 1000);

@@ -1734,8 +1734,11 @@
         </button>
 
         <div id="pesquisarFiltrarBody" class="collapsible-body">
-          <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
-            <button type="button" class="btn sec sm admin-only" onclick="limparFiltros()">Limpar Filtros</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            <button type="button" class="btn sm" style="background:rgba(239,68,68,0.22); border:1px solid rgba(239,68,68,0.65); color:#fecaca;" onclick="filtrarSemInstrucoes()">
+              🔴 Sem Teórica e Prática
+            </button>
+            <button type="button" class="btn sec sm" onclick="limparFiltros()">Limpar Filtros</button>
           </div>
 
           <div class="form-grid">
@@ -1757,6 +1760,22 @@
               <label for="fltTurno">Filtrar por Turno</label>
               <select id="fltTurno" onchange="onFiltroChange()">
                 <option value="">Todos os turnos</option>
+              </select>
+            </div>
+            <div>
+              <label for="fltTeorica">Filtrar por Instrução Teórica</label>
+              <select id="fltTeorica" onchange="onFiltroChange()">
+                <option value="">Todas (Teórica)</option>
+                <option value="nao">🔴 Não fez Teórica</option>
+                <option value="sim">🟢 Fez Teórica</option>
+              </select>
+            </div>
+            <div>
+              <label for="fltPratica">Filtrar por Instrução Prática</label>
+              <select id="fltPratica" onchange="onFiltroChange()">
+                <option value="">Todas (Prática)</option>
+                <option value="nao">🔴 Não fez Prática</option>
+                <option value="sim">🟢 Fez Prática</option>
               </select>
             </div>
           </div>
@@ -3434,11 +3453,21 @@
       renderMembros();
     }
 
+    function filtrarSemInstrucoes() {
+      document.getElementById("fltTeorica").value = "nao";
+      document.getElementById("fltPratica").value = "nao";
+      paginaAtual = 1;
+      renderMembros();
+      showToast("Exibindo quem não fez Teórica e Prática.");
+    }
+
     function limparFiltros() {
       document.getElementById("fltNome").value = "";
       document.getElementById("fltDiscord").value = "";
       document.getElementById("fltPatente").value = "";
       document.getElementById("fltTurno").value = "";
+      document.getElementById("fltTeorica").value = "";
+      document.getElementById("fltPratica").value = "";
       paginaAtual = 1;
       renderMembros();
     }
@@ -3456,6 +3485,8 @@
       const fPat = normalizarPatente(document.getElementById("fltPatente").value);
       const temFiltroPat = Boolean(document.getElementById("fltPatente").value);
       const fTurno = document.getElementById("fltTurno").value;
+      const fTeorica = document.getElementById("fltTeorica").value;
+      const fPratica = document.getElementById("fltPratica").value;
 
       return membros.filter(m => {
         if (isComandoAltoEscalao(m)) return false;
@@ -3463,7 +3494,9 @@
         const matchDc = !fDc || normalizarAt(m.discord).toLowerCase().includes(fDc);
         const matchPat = !temFiltroPat || normalizarPatente(m.sigla) === fPat;
         const matchTurno = !fTurno || m.turno === fTurno;
-        return matchNome && matchDc && matchPat && matchTurno;
+        const matchTeorica = !fTeorica || (fTeorica === "sim" ? Boolean(m.instrucaoTeorica) : !Boolean(m.instrucaoTeorica));
+        const matchPratica = !fPratica || (fPratica === "sim" ? Boolean(m.instrucaoPratica) : !Boolean(m.instrucaoPratica));
+        return matchNome && matchDc && matchPat && matchTurno && matchTeorica && matchPratica;
       });
     }
 
@@ -3472,12 +3505,16 @@
       const fDc = (document.getElementById("fltDiscord").value || "").trim();
       const fPat = document.getElementById("fltPatente").value;
       const fTurno = document.getElementById("fltTurno").value;
+      const fTeorica = document.getElementById("fltTeorica").value;
+      const fPratica = document.getElementById("fltPratica").value;
 
       const partes = [];
       if (fTurno) partes.push(`Turno: ${fTurno}`);
       if (fPat) partes.push(`Patente: ${normalizarPatente(fPat)}`);
       if (fNome) partes.push(`Nome: ${fNome}`);
       if (fDc) partes.push(`Discord: ${fDc}`);
+      if (fTeorica) partes.push(`Teórica: ${fTeorica === "sim" ? "Feita" : "Não feita"}`);
+      if (fPratica) partes.push(`Prática: ${fPratica === "sim" ? "Feita" : "Não feita"}`);
       return partes.length ? partes.join(" • ") : "Todos do Efetivo (exceto Comando)";
     }
 

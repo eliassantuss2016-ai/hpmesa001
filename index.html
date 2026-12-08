@@ -636,6 +636,59 @@
       color: #86efac;
     }
 
+    /* INDICADORES TEÓRICA E PRÁTICA NO PERFIL DO EFETIVO */
+    .instrucao-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .instrucao-status-pill.feita {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.6);
+      color: #86efac;
+    }
+
+    .instrucao-status-pill.nao-feita {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #fca5a5;
+    }
+
+    .instrucao-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .instrucao-status-pill.feita .instrucao-dot {
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+    }
+
+    .instrucao-status-pill.nao-feita .instrucao-dot {
+      background: var(--red);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
+    }
+
+    .btn.inst-toggle-ok {
+      background: rgba(34, 197, 94, 0.22);
+      border: 1px solid rgba(34, 197, 94, 0.65);
+      color: #86efac;
+    }
+
+    .btn.inst-toggle-no {
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(239, 68, 68, 0.65);
+      color: #fca5a5;
+    }
+
     .list-box {
       list-style: none;
       display: flex;
@@ -1649,7 +1702,7 @@
     <section id="sec-efetivo" class="section-view">
       <div class="section-heading">
         <h2>Efetivo & Escala</h2>
-        <p>ID de 4 algarismos, ▶ no card para editar com aval do comando, 15 por página e exportação PNG.</p>
+        <p>ID de 4 algarismos, ▶ no card para editar com aval do comando, status Teórica/Prática e exportação PNG.</p>
       </div>
 
       <!-- ESPAÇO DE LOGS E HISTÓRICO NA ÁREA DE GESTÃO -->
@@ -1657,6 +1710,7 @@
         <h3>
           <span>Logs & Histórico (<span id="logsCount">0</span>)</span>
           <div class="header-actions-group">
+            <button type="button" class="btn blue sm" onclick="exportarLogsPNG()">🖼️ Baixar PNG</button>
             <button type="button" class="btn sec sm" onclick="copiarLogs()">📋 Copiar Logs</button>
             <button type="button" class="btn sec sm" onclick="limparLogs()">Limpar Logs</button>
           </div>
@@ -1900,7 +1954,7 @@
       { sigla: "CLI-GER", nome: "Clínico Geral" },
       { sigla: "MED-ESP", nome: "Médico Especializado" },
       { sigla: "PLA", nome: "Plantonista" },
-      { sigla: "MED-SUB-CHEFE", nome: "Médico Sub-Chefe" },
+      { sigla: "MED SUB CHEFE", nome: "Médico Sub-Chefe" },
       { sigla: "MÉDICO-CHEFE", nome: "Médico-Chefe" }
     ];
 
@@ -1911,6 +1965,7 @@
       const s = (sigla || "").trim().toUpperCase();
       if (
         s === "MED SUB CHEFE" ||
+        s === "MED-SUB-CHEFE" ||
         s === "MÉDICO SUB CHEFE" ||
         s === "MEDICO SUB CHEFE" ||
         s === "SUB CHEFE" ||
@@ -1937,10 +1992,10 @@
     const DISCORD_ICON_SVG = `<svg viewBox="0 0 127.14 96.36" aria-hidden="true"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>`;
 
     const INICIAIS = [
-      { id: 1001, sigla: "ENF", nome: "Srr King", discord: "@srrking_cg", turno: "Noite", funcao: "Auxiliar", avalAtualizacao: false },
-      { id: 1002, sigla: "MÉDICO-CHEFE", nome: "Dr. Shaun Murphy", discord: "@dr.shaun_murphy_os", turno: "", funcao: "Líder de Turno", avalAtualizacao: false },
-      { id: 1003, sigla: "MED SUB CHEFE", nome: "Dra. Nandinha", discord: "@nanda_th9", turno: "", funcao: "Líder de Turno", avalAtualizacao: false },
-      { id: 1004, sigla: "MED SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Sub-Líder", avalAtualizacao: false }
+      { id: 1001, sigla: "ENF", nome: "Srr King", discord: "@srrking_cg", turno: "Noite", funcao: "Auxiliar", avalAtualizacao: false, instrucaoTeorica: true, instrucaoPratica: true },
+      { id: 1002, sigla: "MÉDICO-CHEFE", nome: "Dr. Shaun Murphy", discord: "@dr.shaun_murphy_os", turno: "", funcao: "Líder de Turno", avalAtualizacao: false, instrucaoTeorica: true, instrucaoPratica: true },
+      { id: 1003, sigla: "MED SUB CHEFE", nome: "Dra. Nandinha", discord: "@nanda_th9", turno: "", funcao: "Líder de Turno", avalAtualizacao: false, instrucaoTeorica: true, instrucaoPratica: true },
+      { id: 1004, sigla: "MED SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Sub-Líder", avalAtualizacao: false, instrucaoTeorica: true, instrucaoPratica: true }
     ];
 
     function isIdQuatroDigitos(n) {
@@ -1986,7 +2041,9 @@
           discord: normalizarAt(m.discord),
           turno: m.turno || "Noite",
           funcao: m.funcao || "Médico",
-          avalAtualizacao: Boolean(m.avalAtualizacao)
+          avalAtualizacao: Boolean(m.avalAtualizacao),
+          instrucaoTeorica: m.instrucaoTeorica === undefined ? false : Boolean(m.instrucaoTeorica),
+          instrucaoPratica: m.instrucaoPratica === undefined ? false : Boolean(m.instrucaoPratica)
         };
       });
     }
@@ -2334,6 +2391,109 @@
       copiarTexto(txt, "Logs copiados!");
     }
 
+    function quebrarLinhasCanvas(ctx, texto, maxLargura) {
+      const palavras = String(texto || "").split(" ");
+      const linhas = [];
+      let linhaAtual = "";
+
+      palavras.forEach(palavra => {
+        const teste = linhaAtual ? `${linhaAtual} ${palavra}` : palavra;
+        if (ctx.measureText(teste).width > maxLargura && linhaAtual) {
+          linhas.push(linhaAtual);
+          linhaAtual = palavra;
+        } else {
+          linhaAtual = teste;
+        }
+      });
+
+      if (linhaAtual) linhas.push(linhaAtual);
+      return linhas.length ? linhas : [""];
+    }
+
+    function exportarLogsPNG() {
+      if (!logsGestao.length) {
+        showToast("Nenhum log para baixar em PNG.");
+        return;
+      }
+
+      const agora = new Date().toLocaleString("pt-BR");
+      const largura = 940;
+      const topoAltura = 122;
+      const rodapeAltura = 44;
+
+      const tempCanvas = document.createElement("canvas");
+      const tempCtx = tempCanvas.getContext("2d");
+      tempCtx.font = "700 13.5px sans-serif";
+
+      const itensLayout = logsGestao.map(l => {
+        const prefixo = `[${l.dataHora}]${l.membroId ? ` [ID #${l.membroId}]` : ""} `;
+        const linhasTexto = quebrarLinhasCanvas(tempCtx, prefixo + l.texto, largura - 96);
+        const alturaBloco = Math.max(42, (linhasTexto.length * 20) + 18);
+        return { log: l, linhasTexto, alturaBloco };
+      });
+
+      const alturaTotal = topoAltura + itensLayout.reduce((acc, item) => acc + item.alturaBloco + 6, 0) + rodapeAltura;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = largura;
+      canvas.height = alturaTotal;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#080c14";
+      ctx.fillRect(0, 0, largura, alturaTotal);
+
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(20, 18, largura - 40, topoAltura - 28);
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(20, 18, largura - 40, topoAltura - 28);
+
+      ctx.fillStyle = "#fef3c7";
+      ctx.font = "900 21px sans-serif";
+      ctx.fillText("HOSPITAL DE MESA • LOGS & HISTÓRICO DE GESTÃO", 38, 50);
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "700 13.5px sans-serif";
+      ctx.fillText(`Total de registros: ${logsGestao.length}  |  Gerado em: ${agora}`, 38, 82);
+
+      let yAtual = topoAltura;
+      itensLayout.forEach((item, index) => {
+        const corBorda =
+          item.log.tipo === "jaleco-up" ? "#22c55e" :
+          item.log.tipo === "jaleco-down" ? "#ef4444" :
+          item.log.tipo === "info-edit" ? "#38bdf8" : "#f59e0b";
+
+        ctx.fillStyle = index % 2 === 0 ? "#131c2e" : "#0f172a";
+        ctx.fillRect(20, yAtual, largura - 40, item.alturaBloco);
+
+        ctx.strokeStyle = "#2a3a58";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(20, yAtual, largura - 40, item.alturaBloco);
+
+        ctx.fillStyle = corBorda;
+        ctx.fillRect(20, yAtual, 5, item.alturaBloco);
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "700 13.5px sans-serif";
+        item.linhasTexto.forEach((linha, idxLinha) => {
+          ctx.fillText(linha, 38, yAtual + 23 + (idxLinha * 20));
+        });
+
+        yAtual += item.alturaBloco + 6;
+      });
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "700 12px sans-serif";
+      ctx.fillText("Aliança Médica • One State RP", 38, alturaTotal - 16);
+
+      const link = document.createElement("a");
+      const dataSlug = new Date().toISOString().slice(0, 10);
+      link.download = `logs-hospital-de-mesa-${dataSlug}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("PNG dos logs baixado!");
+    }
+
     function renderLogs() {
       const countEl = document.getElementById("logsCount");
       const listEl = document.getElementById("listaLogsGestao");
@@ -2474,6 +2634,33 @@
         expandidos.add(id);
       }
       renderMembros();
+    }
+
+    /* ALTERNAR INSTRUÇÃO TEÓRICA / PRÁTICA (SOMENTE COROA) */
+    function alternarInstrucaoMembro(id, tipo) {
+      if (!adminLiberado) return;
+      const m = membros.find(x => x.id === id);
+      if (!m) return;
+
+      if (tipo === "teorica") {
+        m.instrucaoTeorica = !Boolean(m.instrucaoTeorica);
+        registrarLog(
+          `${m.nome}: Instrução Teórica marcada como ${m.instrucaoTeorica ? "FEITA (Verde)" : "NÃO FEITA (Vermelho)"}`,
+          m.id,
+          m.instrucaoTeorica ? "jaleco-up" : "jaleco-down"
+        );
+        showToast(`Teórica de ${m.nome}: ${m.instrucaoTeorica ? "Feita" : "Não feita"}`);
+      } else if (tipo === "pratica") {
+        m.instrucaoPratica = !Boolean(m.instrucaoPratica);
+        registrarLog(
+          `${m.nome}: Instrução Prática marcada como ${m.instrucaoPratica ? "FEITA (Verde)" : "NÃO FEITA (Vermelho)"}`,
+          m.id,
+          m.instrucaoPratica ? "jaleco-up" : "jaleco-down"
+        );
+        showToast(`Prática de ${m.nome}: ${m.instrucaoPratica ? "Feita" : "Não feita"}`);
+      }
+
+      salvarMembros();
     }
 
     function alternarAvalAtualizacao(id) {
@@ -2771,7 +2958,9 @@
         discord: s.discord,
         turno: isComandoAltoEscalao(patFinal) ? "" : s.turno,
         funcao: s.funcao || funcoes[0] || "Médico",
-        avalAtualizacao: false
+        avalAtualizacao: false,
+        instrucaoTeorica: s.instrucaoTeorica === "Sim",
+        instrucaoPratica: s.instrucaoPratica === "Sim"
       });
       solicitacoes = solicitacoes.filter(item => item.id !== id);
 
@@ -2886,6 +3075,8 @@
         discord: normalizarAt(membro.discord),
         turno: membro.turno,
         funcao: membro.funcao || funcoes[0] || "Médico",
+        instrucaoTeorica: Boolean(membro.instrucaoTeorica),
+        instrucaoPratica: Boolean(membro.instrucaoPratica),
         duracao,
         motivo
       });
@@ -2908,7 +3099,9 @@
         discord: normalizarAt(pedido.discord),
         turno: pedido.turno || "",
         funcao: pedido.funcao || funcoes[0] || "Médico",
-        avalAtualizacao: false
+        avalAtualizacao: false,
+        instrucaoTeorica: Boolean(pedido.instrucaoTeorica),
+        instrucaoPratica: Boolean(pedido.instrucaoPratica)
       };
 
       if (idxMembro >= 0) {
@@ -2957,7 +3150,9 @@
         discord: normalizarAt(f.discord),
         turno: isComandoAltoEscalao(f.sigla) ? "" : (f.turno || turnos[0] || "Noite"),
         funcao: f.funcao || funcoes[0] || "Médico",
-        avalAtualizacao: false
+        avalAtualizacao: false,
+        instrucaoTeorica: Boolean(f.instrucaoTeorica),
+        instrucaoPratica: Boolean(f.instrucaoPratica)
       };
 
       membrosEmFerias.splice(idx, 1);
@@ -3002,7 +3197,7 @@
       }
 
       listEl.innerHTML = solicitacoesFerias.map(s => `
-        <div class="solicitacao-item férias">
+        <div class="solicitacao-item ferias">
           <div class="solicitacao-topo">
             <span class="patente-badge">${normalizarPatente(s.sigla)}</span>
             <strong style="font-size:15px; color:#fff;">${s.nome}</strong>
@@ -3118,11 +3313,16 @@
       if (!pedido) return;
 
       const info = obterSolicitanteDesligamento(pedido);
+      const motivoTexto = (pedido.motivo || "").trim();
       membros = membros.filter(m => Number(m.id) !== Number(pedido.membroId));
       membrosEmFerias = membrosEmFerias.filter(f => Number(f.id) !== Number(pedido.membroId));
       desligamentos = desligamentos.filter(d => d.id !== id);
 
-      registrarLog(`${info.nome} (${info.sigla}${info.turno ? ` • ${info.turno}` : ""}) foi desligado do efetivo`, info.membroId, "jaleco-down");
+      registrarLog(
+        `${info.nome} (${info.sigla}${info.turno ? ` • ${info.turno}` : ""}) foi desligado do efetivo${motivoTexto ? ` • Motivo: ${motivoTexto}` : ""}`,
+        info.membroId,
+        "jaleco-down"
+      );
       localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
       salvarEmFerias();
       salvarDesligamentos();
@@ -3389,6 +3589,20 @@
       copiarTexto(texto, `${lista.length} linha(s) copiada(s)!`);
     }
 
+    function renderInstrucoesBadgesHTML(m) {
+      const teoricaOk = Boolean(m.instrucaoTeorica);
+      const praticaOk = Boolean(m.instrucaoPratica);
+
+      return `
+        <span class="instrucao-status-pill ${teoricaOk ? "feita" : "nao-feita"}" title="${teoricaOk ? "Instrução Teórica realizada" : "Instrução Teórica pendente"}">
+          <span class="instrucao-dot"></span>Teórica
+        </span>
+        <span class="instrucao-status-pill ${praticaOk ? "feita" : "nao-feita"}" title="${praticaOk ? "Instrução Prática realizada" : "Instrução Prática pendente"}">
+          <span class="instrucao-dot"></span>Prática
+        </span>
+      `;
+    }
+
     function renderEditBoxHTML(m) {
       const isOpen = editoresAbertos.has(m.id) && (m.avalAtualizacao || adminLiberado);
       const patAtual = normalizarPatente(m.sigla);
@@ -3443,10 +3657,18 @@
 
     function renderActionsHTML(m) {
       const avalOk = Boolean(m.avalAtualizacao);
+      const teoricaOk = Boolean(m.instrucaoTeorica);
+      const praticaOk = Boolean(m.instrucaoPratica);
 
       return `
         <div class="member-actions">
           <button type="button" class="btn play-btn" onclick="openIdEdicaoModal(${m.id})" title="Inserir ID de 4 algarismos para editar" aria-label="Inserir ID de 4 algarismos para editar">▶️</button>
+          <button type="button" class="btn ${teoricaOk ? "inst-toggle-ok" : "inst-toggle-no"} sm admin-only" onclick="alternarInstrucaoMembro(${m.id}, 'teorica')" title="Alternar status da Instrução Teórica">
+            Teórica: ${teoricaOk ? "Feita" : "Pendente"}
+          </button>
+          <button type="button" class="btn ${praticaOk ? "inst-toggle-ok" : "inst-toggle-no"} sm admin-only" onclick="alternarInstrucaoMembro(${m.id}, 'pratica')" title="Alternar status da Instrução Prática">
+            Prática: ${praticaOk ? "Feita" : "Pendente"}
+          </button>
           <button type="button" class="btn ${avalOk ? "sec" : "green"} sm admin-only" onclick="alternarAvalAtualizacao(${m.id})">
             ${avalOk ? `Tirar Aval (ID #${m.id})` : `Dar Aval (ID #${m.id})`}
           </button>
@@ -3489,6 +3711,7 @@
                 ${DISCORD_ICON_SVG}
               </button>
               <span class="meta-banner meta-funcao ${isLeader ? "lider" : ""}">${m.funcao}</span>
+              ${renderInstrucoesBadgesHTML(m)}
               ${m.avalAtualizacao ? `<span class="aval-pill ok">Aval Liberado</span>` : ""}
             </div>
             ${renderActionsHTML(m)}
@@ -3638,6 +3861,7 @@
 
                 <span class="meta-banner meta-turno">${m.turno}</span>
                 <span class="meta-banner meta-funcao ${isLeader ? "lider" : ""}">${m.funcao}</span>
+                ${renderInstrucoesBadgesHTML(m)}
                 ${m.avalAtualizacao ? `<span class="aval-pill ok">Aval Liberado</span>` : ""}
               </div>
 

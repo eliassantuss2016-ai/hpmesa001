@@ -979,6 +979,24 @@
       letter-spacing: 0.3px;
     }
 
+    .funcao-inline-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
+    }
+
+    .funcao-inline-badge.lider {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(245, 158, 11, 0.65);
+      color: var(--gold-light);
+    }
+
     .member-name-highlight { font-size: 16px; font-weight: 800; color: #fff; }
     .expand-caret { font-size: 12px; color: var(--muted); font-weight: 800; flex-shrink: 0; }
 
@@ -1026,6 +1044,25 @@
     .meta-turno { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.42); color: #bae6fd; }
     .meta-funcao { background: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.42); color: #bbf7d0; }
     .meta-funcao.lider { background: rgba(245, 158, 11, 0.22); border-color: rgba(245, 158, 11, 0.65); color: var(--gold-light); }
+
+    .perfil-funcao-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(11, 15, 23, 0.72);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .perfil-funcao-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
 
     .member-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .role-select-inline { width: auto; padding: 6px 8px; font-size: 11.5px; border-radius: 8px; }
@@ -1228,7 +1265,7 @@
   <div id="crownModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="crownModalTitle">
     <div class="modal-card">
       <h4 id="crownModalTitle"><span>👑</span> Acesso de Gestão</h4>
-      <p>Digite a senha para liberar aprovação de ingresso, férias, desligamento e aval via ID.</p>
+      <p>Digite a senha para liberar aprovação de ingresso, férias, desligamento, função e aval via ID.</p>
       <form onsubmit="handleCrownPasswordSubmit(event)">
         <input type="password" id="crownPasswordInput" placeholder="Senha de gestão" autocomplete="current-password" required />
         <div id="crownModalErr" class="modal-err"></div>
@@ -1702,7 +1739,7 @@
     <section id="sec-efetivo" class="section-view">
       <div class="section-heading">
         <h2>Efetivo & Escala</h2>
-        <p>ID de 4 algarismos, ▶ no card para editar com aval do comando, status Teórica/Prática e exportação PNG.</p>
+        <p>ID aleatório de 4 algarismos, ▶ no card para editar com aval do comando, função na linha do nome e exportação PNG.</p>
       </div>
 
       <!-- ESPAÇO DE LOGS E HISTÓRICO NA ÁREA DE GESTÃO -->
@@ -1721,7 +1758,7 @@
       <div class="card comando-card">
         <h3>
           <span>Comando Exclusivo</span>
-          <span class="tag gold">MÉDICO-CHEFE & MED SUB CHEFE</span>
+          <span class="tag gold">MÉDICO-CHEFE (1) & MED SUB CHEFE (3)</span>
         </h3>
         <div id="comandoExclusivoBox"></div>
       </div>
@@ -1760,6 +1797,21 @@
               <label for="fltTurno">Filtrar por Turno</label>
               <select id="fltTurno" onchange="onFiltroChange()">
                 <option value="">Todos os turnos</option>
+              </select>
+            </div>
+            <div>
+              <label for="fltFuncao">Filtrar por Função</label>
+              <select id="fltFuncao" onchange="onFiltroChange()">
+                <option value="">Todas as funções</option>
+                <option value="Médico">Médico</option>
+                <option value="Auxiliar">Auxiliar</option>
+                <option value="Sub Líder">Sub Líder</option>
+                <option value="Lider de Turno">Lider de Turno</option>
+                <option value="Recrutador">Recrutador</option>
+                <option value="Instrutor Teórico">Instrutor Teórico</option>
+                <option value="Instrutor Prático">Instrutor Prático</option>
+                <option value="SAMU">SAMU</option>
+                <option value="Alto Comando">Alto Comando (Sub Chefe & Médico Chefe)</option>
               </select>
             </div>
             <div>
@@ -1963,6 +2015,10 @@
 
     const SENHA_GESTAO = "HPgest012";
     const POR_PAGINA = 15;
+    const FUNCAO_PADRAO = "Médico";
+    const FUNCAO_ALTO_COMANDO = "Alto Comando";
+    const MAX_MEDICO_CHEFE = 1;
+    const MAX_MED_SUB_CHEFE = 3;
 
     const PATENTES = [
       { sigla: "ENF", nome: "Enfermeiro" },
@@ -1978,7 +2034,17 @@
     ];
 
     const TURNOS_PADRAO = ["Manhã", "Tarde", "Noite", "Madrugada"];
-    const FUNCOES_PADRAO = ["Médico", "Líder de Turno", "Sub-Líder", "Auxiliar"];
+    const FUNCOES_PADRAO = [
+      "Médico",
+      "Auxiliar",
+      "Sub Líder",
+      "Lider de Turno",
+      "Recrutador",
+      "Instrutor Teórico",
+      "Instrutor Prático",
+      "SAMU",
+      "Alto Comando"
+    ];
 
     function normalizarPatente(sigla) {
       const s = (sigla || "").trim().toUpperCase();
@@ -2004,6 +2070,56 @@
       return p === "MÉDICO-CHEFE" || p === "MED SUB CHEFE";
     }
 
+    function normalizarFuncao(funcao, siglaOpcional) {
+      if (siglaOpcional && isComandoAltoEscalao(siglaOpcional)) {
+        return FUNCAO_ALTO_COMANDO;
+      }
+      const f = (funcao || "").trim();
+      if (!f || f.toLowerCase() === "efetivo") return FUNCAO_PADRAO;
+      const lower = f.toLowerCase();
+      if (lower === "alto comando") return FUNCAO_ALTO_COMANDO;
+      if (lower === "líder" || lower === "lider" || lower === "líder de turno" || lower === "lider de turno") {
+        return "Lider de Turno";
+      }
+      if (lower === "sub-líder" || lower === "sub lider" || lower === "sub-lider" || lower === "sub líder") {
+        return "Sub Líder";
+      }
+      if (lower === "auxiliar") return "Auxiliar";
+      if (lower === "médico" || lower === "medico") return "Médico";
+      if (lower === "recrutador") return "Recrutador";
+      if (lower === "instrutor teórico" || lower === "instrutor teorico") return "Instrutor Teórico";
+      if (lower === "instrutor prático" || lower === "instrutor pratico") return "Instrutor Prático";
+      if (lower === "samu") return "SAMU";
+      return f;
+    }
+
+    function contarCargoAltoComando(patenteSigla, ignorarMembroId) {
+      const patNorm = normalizarPatente(patenteSigla);
+      return membros.filter(m => {
+        if (ignorarMembroId !== undefined && ignorarMembroId !== null && Number(m.id) === Number(ignorarMembroId)) {
+          return false;
+        }
+        return normalizarPatente(m.sigla) === patNorm;
+      }).length;
+    }
+
+    function validarLimiteAltoComando(novaPatenteSigla, ignorarMembroId) {
+      const patNorm = normalizarPatente(novaPatenteSigla);
+      if (patNorm === "MÉDICO-CHEFE") {
+        const atual = contarCargoAltoComando("MÉDICO-CHEFE", ignorarMembroId);
+        if (atual >= MAX_MEDICO_CHEFE) {
+          return `Limite atingido: só é permitido ${MAX_MEDICO_CHEFE} MÉDICO-CHEFE no Alto Comando.`;
+        }
+      }
+      if (patNorm === "MED SUB CHEFE") {
+        const atual = contarCargoAltoComando("MED SUB CHEFE", ignorarMembroId);
+        if (atual >= MAX_MED_SUB_CHEFE) {
+          return `Limite atingido: só são permitidos ${MAX_MED_SUB_CHEFE} MED SUB CHEFE no Alto Comando.`;
+        }
+      }
+      return null;
+    }
+
     function indicePatente(sigla) {
       return PATENTES.findIndex(p => p.sigla === normalizarPatente(sigla));
     }
@@ -2011,10 +2127,10 @@
     const DISCORD_ICON_SVG = `<svg viewBox="0 0 127.14 96.36" aria-hidden="true"><path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/></svg>`;
 
     const INICIAIS = [
-      { id: 1001, sigla: "ENF", nome: "Srr King", discord: "@srrking_cg", turno: "Noite", funcao: "Auxiliar", avalAtualizacao: false, instrucaoTeorica: true, instrucaoPratica: true },
-      { id: 1002, sigla: "MÉDICO-CHEFE", nome: "Dr. Shaun Murphy", discord: "@dr.shaun_murphy_os", turno: "", funcao: "Líder de Turno", avalAtualizacao: false, instrucaoTeorica: true, instrucaoPratica: true },
-      { id: 1003, sigla: "MED SUB CHEFE", nome: "Dra. Nandinha", discord: "@nanda_th9", turno: "", funcao: "Líder de Turno", avalAtualizacao: false, instrucaoTeorica: true, instrucaoPratica: true },
-      { id: 1004, sigla: "MED SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Sub-Líder", avalAtualizacao: false, instrucaoTeorica: true, instrucaoPratica: true }
+      { id: 1001, sigla: "ENF", nome: "Srr King", discord: "@srrking_cg", turno: "Noite", funcao: "Médico", avalAtualizacao: false, instrucaoTeorica: true, instrucaoPratica: true },
+      { id: 1002, sigla: "MÉDICO-CHEFE", nome: "Dr. Shaun Murphy", discord: "@dr.shaun_murphy_os", turno: "", funcao: "Alto Comando", avalAtualizacao: false, instrucaoTeorica: true, instrucaoPratica: true },
+      { id: 1003, sigla: "MED SUB CHEFE", nome: "Dra. Nandinha", discord: "@nanda_th9", turno: "", funcao: "Alto Comando", avalAtualizacao: false, instrucaoTeorica: true, instrucaoPratica: true },
+      { id: 1004, sigla: "MED SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Alto Comando", avalAtualizacao: false, instrucaoTeorica: true, instrucaoPratica: true }
     ];
 
     function isIdQuatroDigitos(n) {
@@ -2022,18 +2138,17 @@
     }
 
     function gerarIdQuatroDigitosUnico(usadosSet) {
-      let candidato = 1000;
-      while (usadosSet.has(candidato) && candidato <= 9999) {
-        candidato++;
-      }
-      if (!usadosSet.has(candidato) && candidato <= 9999) {
-        return candidato;
-      }
-      for (let i = 0; i < 200; i++) {
+      const usados = usadosSet instanceof Set ? usadosSet : new Set();
+      for (let i = 0; i < 500; i++) {
         const rnd = Math.floor(1000 + Math.random() * 9000);
-        if (!usadosSet.has(rnd)) return rnd;
+        if (!usados.has(rnd)) return rnd;
       }
-      return 1000;
+      const disponiveis = [];
+      for (let n = 1000; n <= 9999; n++) {
+        if (!usados.has(n)) disponiveis.push(n);
+      }
+      if (!disponiveis.length) return 1000;
+      return disponiveis[Math.floor(Math.random() * disponiveis.length)];
     }
 
     function normalizarAt(dc) {
@@ -2045,6 +2160,8 @@
     function normalizarListaMembros(raw) {
       const lista = Array.isArray(raw) && raw.length ? raw : INICIAIS;
       const usados = new Set();
+      let chefesCount = 0;
+      let subsCount = 0;
 
       return lista.map((m, idx) => {
         let numId = Number(m.id);
@@ -2053,13 +2170,23 @@
         }
         usados.add(numId);
 
+        let pat = normalizarPatente(m.sigla);
+        if (pat === "MÉDICO-CHEFE") {
+          if (chefesCount >= MAX_MEDICO_CHEFE) pat = "PLA";
+          else chefesCount++;
+        } else if (pat === "MED SUB CHEFE") {
+          if (subsCount >= MAX_MED_SUB_CHEFE) pat = "PLA";
+          else subsCount++;
+        }
+
+        const ehAltoComando = isComandoAltoEscalao(pat);
         return {
           id: numId,
-          sigla: normalizarPatente(m.sigla),
+          sigla: pat,
           nome: (m.nome || `Membro ${idx + 1}`).trim(),
           discord: normalizarAt(m.discord),
-          turno: m.turno || "Noite",
-          funcao: m.funcao || "Médico",
+          turno: ehAltoComando ? "" : (m.turno || "Noite"),
+          funcao: ehAltoComando ? FUNCAO_ALTO_COMANDO : normalizarFuncao(m.funcao, pat),
           avalAtualizacao: Boolean(m.avalAtualizacao),
           instrucaoTeorica: m.instrucaoTeorica === undefined ? false : Boolean(m.instrucaoTeorica),
           instrucaoPratica: m.instrucaoPratica === undefined ? false : Boolean(m.instrucaoPratica)
@@ -2069,16 +2196,16 @@
 
     function aplicarComandoAtualizado(lista) {
       const mapaComando = {
-        1002: { sigla: "MÉDICO-CHEFE", nome: "Dr. Shaun Murphy", discord: "@dr.shaun_murphy_os", turno: "", funcao: "Líder de Turno" },
-        1003: { sigla: "MED SUB CHEFE", nome: "Dra. Nandinha", discord: "@nanda_th9", turno: "", funcao: "Líder de Turno" },
-        1004: { sigla: "MED SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Sub-Líder" }
+        1002: { sigla: "MÉDICO-CHEFE", nome: "Dr. Shaun Murphy", discord: "@dr.shaun_murphy_os", turno: "", funcao: "Alto Comando" },
+        1003: { sigla: "MED SUB CHEFE", nome: "Dra. Nandinha", discord: "@nanda_th9", turno: "", funcao: "Alto Comando" },
+        1004: { sigla: "MED SUB CHEFE", nome: "Ramiro Patel", discord: "@ramiropatel", turno: "", funcao: "Alto Comando" }
       };
 
       const atualizada = lista.map(m => {
         if (mapaComando[m.id]) {
           return { ...m, ...mapaComando[m.id] };
         }
-        return m;
+        return { ...m, funcao: normalizarFuncao(m.funcao, m.sigla) };
       });
 
       const idsPresentes = new Set(atualizada.map(m => Number(m.id)));
@@ -2089,10 +2216,28 @@
         }
       });
 
-      return atualizada.filter(m => {
-        if (m.id === 1002 || m.id === 1003 || m.id === 1004) return true;
+      let chefes = 0;
+      let subs = 0;
+
+      return atualizada.map(m => {
         const p = normalizarPatente(m.sigla);
-        return p !== "MÉDICO-CHEFE" && p !== "MED SUB CHEFE";
+        if (p === "MÉDICO-CHEFE") {
+          chefes++;
+          if (chefes > MAX_MEDICO_CHEFE) {
+            const funcCorrigida = normalizarFuncao(m.funcao) === FUNCAO_ALTO_COMANDO ? FUNCAO_PADRAO : normalizarFuncao(m.funcao);
+            return { ...m, sigla: "PLA", turno: m.turno || "Noite", funcao: funcCorrigida };
+          }
+          return { ...m, sigla: p, turno: "", funcao: FUNCAO_ALTO_COMANDO };
+        }
+        if (p === "MED SUB CHEFE") {
+          subs++;
+          if (subs > MAX_MED_SUB_CHEFE) {
+            const funcCorrigida = normalizarFuncao(m.funcao) === FUNCAO_ALTO_COMANDO ? FUNCAO_PADRAO : normalizarFuncao(m.funcao);
+            return { ...m, sigla: "PLA", turno: m.turno || "Noite", funcao: funcCorrigida };
+          }
+          return { ...m, sigla: p, turno: "", funcao: FUNCAO_ALTO_COMANDO };
+        }
+        return m;
       });
     }
 
@@ -2113,6 +2258,13 @@
     let funcoes = JSON.parse(localStorage.getItem("hp_funcoes_v1"));
     if (!Array.isArray(funcoes) || !funcoes.length) {
       funcoes = [...FUNCOES_PADRAO];
+    } else {
+      funcoes = funcoes.map(f => normalizarFuncao(f));
+      FUNCOES_PADRAO.forEach(fp => {
+        if (!funcoes.includes(fp)) {
+          funcoes.push(fp);
+        }
+      });
     }
 
     let rascunhoSolic = null;
@@ -2208,7 +2360,12 @@
           localStorage.setItem("hp_turnos_v1", JSON.stringify(turnos));
         }
         if (Array.isArray(remote.funcoes) && remote.funcoes.length) {
-          funcoes = remote.funcoes;
+          funcoes = remote.funcoes.map(f => normalizarFuncao(f));
+          FUNCOES_PADRAO.forEach(fp => {
+            if (!funcoes.includes(fp)) {
+              funcoes.push(fp);
+            }
+          });
           localStorage.setItem("hp_funcoes_v1", JSON.stringify(funcoes));
         }
 
@@ -2308,16 +2465,38 @@
       }
     }
 
-    function opcoesFuncaoHTML(funcaoAtual) {
-      const lista = funcoes.includes(funcaoAtual) || !funcaoAtual ? funcoes : [funcaoAtual, ...funcoes];
-      return lista.map(f => `<option value="${f}" ${f === funcaoAtual ? "selected" : ""}>${f}</option>`).join("");
+    function opcoesFuncaoHTML(funcaoAtual, siglaMembro) {
+      const atualNorm = normalizarFuncao(funcaoAtual, siglaMembro);
+      const lista = funcoes.includes(atualNorm) ? funcoes : [atualNorm, ...funcoes];
+      return lista.map(f => `<option value="${f}" ${f === atualNorm ? "selected" : ""}>${f}</option>`).join("");
     }
 
     function refreshFuncoesSelects() {
       const sel = document.getElementById("funcaoBaseSelect");
-      if (!sel) return;
-      const atual = sel.value || funcoes[0];
-      sel.innerHTML = funcoes.map((f, idx) => `<option value="${idx}" ${String(idx) === String(atual) ? "selected" : ""}>${f}</option>`).join("");
+      const fltFunc = document.getElementById("fltFuncao");
+
+      if (sel) {
+        const atual = sel.value || funcoes[0];
+        sel.innerHTML = funcoes.map((f, idx) => `<option value="${idx}" ${String(idx) === String(atual) ? "selected" : ""}>${f}</option>`).join("");
+      }
+
+      if (fltFunc) {
+        const atualFlt = fltFunc.value || "";
+        const extras = funcoes.filter(f => !FUNCOES_PADRAO.includes(f));
+        fltFunc.innerHTML = `
+          <option value="">Todas as funções</option>
+          <option value="Médico" ${atualFlt === "Médico" ? "selected" : ""}>Médico</option>
+          <option value="Auxiliar" ${atualFlt === "Auxiliar" ? "selected" : ""}>Auxiliar</option>
+          <option value="Sub Líder" ${atualFlt === "Sub Líder" ? "selected" : ""}>Sub Líder</option>
+          <option value="Lider de Turno" ${atualFlt === "Lider de Turno" ? "selected" : ""}>Lider de Turno</option>
+          <option value="Recrutador" ${atualFlt === "Recrutador" ? "selected" : ""}>Recrutador</option>
+          <option value="Instrutor Teórico" ${atualFlt === "Instrutor Teórico" ? "selected" : ""}>Instrutor Teórico</option>
+          <option value="Instrutor Prático" ${atualFlt === "Instrutor Prático" ? "selected" : ""}>Instrutor Prático</option>
+          <option value="SAMU" ${atualFlt === "SAMU" ? "selected" : ""}>SAMU</option>
+          <option value="Alto Comando" ${atualFlt === "Alto Comando" ? "selected" : ""}>Alto Comando (Sub Chefe & Médico Chefe)</option>
+          ${extras.map(f => `<option value="${f}" ${atualFlt === f ? "selected" : ""}>${f}</option>`).join("")}
+        `;
+      }
     }
 
     function renomearFuncao() {
@@ -2344,7 +2523,7 @@
 
       funcoes[idx] = novoNome;
       membros.forEach(m => {
-        if (m.funcao === antigoNome) {
+        if (normalizarFuncao(m.funcao, m.sigla) === antigoNome) {
           m.funcao = novoNome;
         }
       });
@@ -2637,7 +2816,7 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2200);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
     }
 
     function copiarTexto(texto, aviso) {
@@ -2730,18 +2909,29 @@
       const dcAntigo = normalizarAt(m.discord);
       const patAntiga = normalizarPatente(m.sigla);
       const turnoAntigo = m.turno;
-      const funcAntiga = m.funcao;
+      const funcAntiga = normalizarFuncao(m.funcao, patAntiga);
 
       const novoDc = normalizarAt(dcInput?.value || m.discord);
       const novaPat = normalizarPatente(patSelect?.value || m.sigla);
+
+      if (novaPat !== patAntiga) {
+        const erroLimite = validarLimiteAltoComando(novaPat, m.id);
+        if (erroLimite) {
+          showToast(erroLimite);
+          return;
+        }
+      }
+
       const novoTurno = isComandoAltoEscalao(novaPat) ? "" : (turnoSelect?.value || m.turno || turnos[0] || "Noite");
-      const novaFunc = funcSelect?.value || m.funcao;
+      const novaFunc = isComandoAltoEscalao(novaPat)
+        ? FUNCAO_ALTO_COMANDO
+        : (adminLiberado && funcSelect ? normalizarFuncao(funcSelect.value, novaPat) : funcAntiga);
 
       const mudouNome = novoNome !== nomeAntigo;
       const mudouDc = novoDc !== dcAntigo;
       const mudouPat = novaPat !== patAntiga;
       const mudouTurno = !isComandoAltoEscalao(novaPat) && novoTurno !== turnoAntigo;
-      const mudouFunc = novaFunc !== funcAntiga;
+      const mudouFunc = adminLiberado && novaFunc !== funcAntiga;
 
       m.nome = novoNome;
       m.discord = novoDc;
@@ -2774,7 +2964,7 @@
         registrarLog(`${m.nome} mudou de plantão (${turnoAntigo} → ${novoTurno})`, m.id, "padrao");
       }
       if (mudouFunc) {
-        registrarLog(`${m.nome} é ${novaFunc} (antes: ${funcAntiga})`, m.id, "padrao");
+        registrarLog(`${m.nome} recebeu função "${novaFunc}" pela gestão (antes: ${funcAntiga})`, m.id, "padrao");
       }
       if (!mudouNome && !mudouDc && !mudouPat && !mudouTurno && !mudouFunc) {
         registrarLog(`${m.nome} editou info`, m.id, "info-edit");
@@ -2902,14 +3092,15 @@
       const discord = normalizarAt(document.getElementById("inDiscord").value);
       const temHC = document.getElementById("reqTemHC").value;
       const idade = Number(document.getElementById("reqIdade").value);
+      const patEscolhida = normalizarPatente(document.getElementById("inPatente").value);
 
       rascunhoSolic = {
         id: proximoIdUnico(),
-        sigla: normalizarPatente(document.getElementById("inPatente").value),
+        sigla: patEscolhida,
         nome,
         discord,
         turno: document.getElementById("inTurno").value,
-        funcao: funcoes[0] || "Médico",
+        funcao: isComandoAltoEscalao(patEscolhida) ? FUNCAO_ALTO_COMANDO : FUNCAO_PADRAO,
         temHC,
         idade,
         avalAtualizacao: false
@@ -2936,6 +3127,7 @@
       if (!rascunhoSolic) return;
       solicitacoes.unshift({
         ...rascunhoSolic,
+        funcao: isComandoAltoEscalao(rascunhoSolic.sigla) ? FUNCAO_ALTO_COMANDO : FUNCAO_PADRAO,
         instrucaoTeorica: document.getElementById("balaoTeorica").value,
         instrucaoPratica: document.getElementById("balaoPratica").value
       });
@@ -2951,7 +3143,19 @@
       if (!adminLiberado) return;
       const s = solicitacoes.find(item => item.id === id);
       if (!s) return;
-      s[campo] = campo === "sigla" ? normalizarPatente(valor) : valor;
+      if (campo === "sigla") {
+        const patNova = normalizarPatente(valor);
+        const erroLimite = validarLimiteAltoComando(patNova);
+        if (erroLimite) {
+          showToast(erroLimite);
+          renderSolicitacoes();
+          return;
+        }
+        s.sigla = patNova;
+        s.funcao = isComandoAltoEscalao(patNova) ? FUNCAO_ALTO_COMANDO : FUNCAO_PADRAO;
+      } else {
+        s[campo] = valor;
+      }
       localStorage.setItem("hp_solicitacoes_v1", JSON.stringify(solicitacoes));
       agendarSincronizacaoNuvem();
     }
@@ -2961,6 +3165,13 @@
       const s = solicitacoes.find(item => item.id === id);
       if (!s) return;
 
+      const patFinal = normalizarPatente(s.sigla);
+      const erroLimite = validarLimiteAltoComando(patFinal);
+      if (erroLimite) {
+        showToast(erroLimite);
+        return;
+      }
+
       const usados = new Set([
         ...membros.map(m => Number(m.id)),
         ...membrosEmFerias.map(f => Number(f.id))
@@ -2969,21 +3180,23 @@
         ? Number(s.id)
         : gerarIdQuatroDigitosUnico(usados);
 
-      const patFinal = normalizarPatente(s.sigla);
+      const ehAltoComando = isComandoAltoEscalao(patFinal);
+      const funcFinal = ehAltoComando ? FUNCAO_ALTO_COMANDO : FUNCAO_PADRAO;
+
       membros.unshift({
         id: novoId,
         sigla: patFinal,
         nome: s.nome,
         discord: s.discord,
-        turno: isComandoAltoEscalao(patFinal) ? "" : s.turno,
-        funcao: s.funcao || funcoes[0] || "Médico",
+        turno: ehAltoComando ? "" : s.turno,
+        funcao: funcFinal,
         avalAtualizacao: false,
         instrucaoTeorica: s.instrucaoTeorica === "Sim",
         instrucaoPratica: s.instrucaoPratica === "Sim"
       });
       solicitacoes = solicitacoes.filter(item => item.id !== id);
 
-      registrarLog(`${s.nome} ingressou no efetivo (${patFinal}${isComandoAltoEscalao(patFinal) ? "" : ` • ${s.turno}`})`, novoId, "jaleco-up");
+      registrarLog(`${s.nome} ingressou no efetivo (${patFinal}${ehAltoComando ? "" : ` • ${s.turno}`}) • Função: ${funcFinal}`, novoId, "jaleco-up");
       localStorage.setItem("hp_membros_unificado_v1", JSON.stringify(membros));
       salvarSolicitacoes();
       renderMembros();
@@ -3093,7 +3306,7 @@
         nome: membro.nome,
         discord: normalizarAt(membro.discord),
         turno: membro.turno,
-        funcao: membro.funcao || funcoes[0] || "Médico",
+        funcao: normalizarFuncao(membro.funcao, membro.sigla),
         instrucaoTeorica: Boolean(membro.instrucaoTeorica),
         instrucaoPratica: Boolean(membro.instrucaoPratica),
         duracao,
@@ -3111,17 +3324,19 @@
       if (!pedido) return;
 
       const idxMembro = membros.findIndex(m => Number(m.id) === Number(pedido.membroId));
-      const baseMembro = idxMembro >= 0 ? { ...membros[idxMembro] } : {
-        id: pedido.membroId,
-        sigla: normalizarPatente(pedido.sigla),
-        nome: pedido.nome,
-        discord: normalizarAt(pedido.discord),
-        turno: pedido.turno || "",
-        funcao: pedido.funcao || funcoes[0] || "Médico",
-        avalAtualizacao: false,
-        instrucaoTeorica: Boolean(pedido.instrucaoTeorica),
-        instrucaoPratica: Boolean(pedido.instrucaoPratica)
-      };
+      const baseMembro = idxMembro >= 0
+        ? { ...membros[idxMembro], funcao: normalizarFuncao(membros[idxMembro].funcao, membros[idxMembro].sigla) }
+        : {
+            id: pedido.membroId,
+            sigla: normalizarPatente(pedido.sigla),
+            nome: pedido.nome,
+            discord: normalizarAt(pedido.discord),
+            turno: pedido.turno || "",
+            funcao: normalizarFuncao(pedido.funcao, pedido.sigla),
+            avalAtualizacao: false,
+            instrucaoTeorica: Boolean(pedido.instrucaoTeorica),
+            instrucaoPratica: Boolean(pedido.instrucaoPratica)
+          };
 
       if (idxMembro >= 0) {
         membros.splice(idxMembro, 1);
@@ -3162,13 +3377,17 @@
       if (idx < 0) return;
 
       const f = membrosEmFerias[idx];
+      const patRestaurada = normalizarPatente(f.sigla);
+      const erroLimite = validarLimiteAltoComando(patRestaurada, f.id);
+      const patFinal = erroLimite ? "PLA" : patRestaurada;
+
       const restaurado = {
         id: f.id,
-        sigla: normalizarPatente(f.sigla),
+        sigla: patFinal,
         nome: f.nome,
         discord: normalizarAt(f.discord),
-        turno: isComandoAltoEscalao(f.sigla) ? "" : (f.turno || turnos[0] || "Noite"),
-        funcao: f.funcao || funcoes[0] || "Médico",
+        turno: isComandoAltoEscalao(patFinal) ? "" : (f.turno || turnos[0] || "Noite"),
+        funcao: normalizarFuncao(f.funcao, patFinal),
         avalAtualizacao: false,
         instrucaoTeorica: Boolean(f.instrucaoTeorica),
         instrucaoPratica: Boolean(f.instrucaoPratica)
@@ -3246,6 +3465,7 @@
       const agora = Date.now();
       listEl.innerHTML = membrosEmFerias.map(f => {
         const at = normalizarAt(f.discord);
+        const funcExibicao = normalizarFuncao(f.funcao, f.sigla);
         return `
           <div class="ferias-card">
             <div class="solicitacao-topo">
@@ -3259,7 +3479,7 @@
             </div>
             <div class="solicitacao-meta">
               ${f.turno ? `<span class="meta-banner meta-turno">${f.turno}</span>` : ""}
-              <span class="meta-banner meta-funcao">${f.funcao}</span>
+              <span class="meta-banner meta-funcao">Função: ${funcExibicao}</span>
               <span id="ferias-timer-${f.id}" class="countdown-badge">${formatarContador00(Number(f.fimEm) - agora)}</span>
             </div>
             <div class="solicitacao-motivo"><strong>Motivo:</strong> ${f.motivo}</div>
@@ -3299,7 +3519,7 @@
         nome: membro.nome,
         discord: normalizarAt(membro.discord),
         turno: membro.turno,
-        funcao: membro.funcao || funcoes[0] || "Médico",
+        funcao: normalizarFuncao(membro.funcao, membro.sigla),
         motivo
       };
 
@@ -3322,7 +3542,7 @@
         nome: (atual && atual.nome) || d.nome || `ID #${d.membroId}`,
         discord: normalizarAt((atual && atual.discord) || d.discord),
         turno: turnoResolvido,
-        funcao: (atual && atual.funcao) || d.funcao || "—"
+        funcao: normalizarFuncao((atual && atual.funcao) || d.funcao, siglaResolvida)
       };
     }
 
@@ -3400,11 +3620,13 @@
       if (!adminLiberado) return;
       const m = membros.find(x => x.id === id);
       if (!m) return;
-      const funcaoAntiga = m.funcao;
-      m.funcao = novaFuncao;
-      registrarLog(`${m.nome} é ${novaFuncao} (antes: ${funcaoAntiga})`, m.id, "padrao");
+      const funcaoAntiga = normalizarFuncao(m.funcao, m.sigla);
+      const funcaoLimpa = normalizarFuncao(novaFuncao, m.sigla);
+      if (funcaoAntiga === funcaoLimpa) return;
+      m.funcao = funcaoLimpa;
+      registrarLog(`${m.nome} recebeu função "${funcaoLimpa}" pela gestão (antes: ${funcaoAntiga})`, m.id, "padrao");
       salvarMembros();
-      showToast(`Função: ${novaFuncao}`);
+      showToast(`Função de ${m.nome}: ${funcaoLimpa}`);
     }
 
     function alterarPatente(id, delta) {
@@ -3417,11 +3639,20 @@
       if (prox >= 0 && prox < PATENTES.length) {
         const patAntiga = m.sigla;
         const patNova = PATENTES[prox].sigla;
+        const erroLimite = validarLimiteAltoComando(patNova, m.id);
+        if (erroLimite) {
+          showToast(erroLimite);
+          return;
+        }
         m.sigla = patNova;
         if (isComandoAltoEscalao(patNova)) {
           m.turno = "";
-        } else if (!m.turno) {
-          m.turno = turnos[0] || "Noite";
+          m.funcao = FUNCAO_ALTO_COMANDO;
+        } else {
+          if (!m.turno) m.turno = turnos[0] || "Noite";
+          if (normalizarFuncao(m.funcao) === FUNCAO_ALTO_COMANDO) {
+            m.funcao = FUNCAO_PADRAO;
+          }
         }
         registrarLog(
           delta > 0
@@ -3466,6 +3697,7 @@
       document.getElementById("fltDiscord").value = "";
       document.getElementById("fltPatente").value = "";
       document.getElementById("fltTurno").value = "";
+      document.getElementById("fltFuncao").value = "";
       document.getElementById("fltTeorica").value = "";
       document.getElementById("fltPratica").value = "";
       paginaAtual = 1;
@@ -3479,24 +3711,36 @@
       document.getElementById("listaMembros")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    function membroCorrespondeFuncaoFiltro(m, fFunc) {
+      if (!fFunc) return true;
+      if (fFunc === "Alto Comando") {
+        return isComandoAltoEscalao(m) || normalizarFuncao(m.funcao, m.sigla) === FUNCAO_ALTO_COMANDO;
+      }
+      if (isComandoAltoEscalao(m)) return false;
+      return normalizarFuncao(m.funcao, m.sigla) === normalizarFuncao(fFunc);
+    }
+
     function getFiltrados() {
       const fNome = (document.getElementById("fltNome").value || "").toLowerCase().trim();
       const fDc = (document.getElementById("fltDiscord").value || "").toLowerCase().trim();
       const fPat = normalizarPatente(document.getElementById("fltPatente").value);
       const temFiltroPat = Boolean(document.getElementById("fltPatente").value);
       const fTurno = document.getElementById("fltTurno").value;
+      const fFunc = document.getElementById("fltFuncao").value;
       const fTeorica = document.getElementById("fltTeorica").value;
       const fPratica = document.getElementById("fltPratica").value;
+      const incluirAltoComando = fFunc === "Alto Comando" || temFiltroPat;
 
       return membros.filter(m => {
-        if (isComandoAltoEscalao(m)) return false;
+        if (isComandoAltoEscalao(m) && !incluirAltoComando) return false;
         const matchNome = !fNome || m.nome.toLowerCase().includes(fNome);
         const matchDc = !fDc || normalizarAt(m.discord).toLowerCase().includes(fDc);
         const matchPat = !temFiltroPat || normalizarPatente(m.sigla) === fPat;
         const matchTurno = !fTurno || m.turno === fTurno;
+        const matchFunc = membroCorrespondeFuncaoFiltro(m, fFunc);
         const matchTeorica = !fTeorica || (fTeorica === "sim" ? Boolean(m.instrucaoTeorica) : !Boolean(m.instrucaoTeorica));
         const matchPratica = !fPratica || (fPratica === "sim" ? Boolean(m.instrucaoPratica) : !Boolean(m.instrucaoPratica));
-        return matchNome && matchDc && matchPat && matchTurno && matchTeorica && matchPratica;
+        return matchNome && matchDc && matchPat && matchTurno && matchFunc && matchTeorica && matchPratica;
       });
     }
 
@@ -3505,12 +3749,14 @@
       const fDc = (document.getElementById("fltDiscord").value || "").trim();
       const fPat = document.getElementById("fltPatente").value;
       const fTurno = document.getElementById("fltTurno").value;
+      const fFunc = document.getElementById("fltFuncao").value;
       const fTeorica = document.getElementById("fltTeorica").value;
       const fPratica = document.getElementById("fltPratica").value;
 
       const partes = [];
       if (fTurno) partes.push(`Turno: ${fTurno}`);
       if (fPat) partes.push(`Patente: ${normalizarPatente(fPat)}`);
+      if (fFunc) partes.push(`Função: ${fFunc}`);
       if (fNome) partes.push(`Nome: ${fNome}`);
       if (fDc) partes.push(`Discord: ${fDc}`);
       if (fTeorica) partes.push(`Teórica: ${fTeorica === "sim" ? "Feita" : "Não feita"}`);
@@ -3594,7 +3840,11 @@
 
         ctx.fillStyle = "#bae6fd";
         ctx.font = "800 12.5px sans-serif";
-        ctx.fillText(`${m.turno} • ${m.funcao}`, 650, y + 24);
+        const funcLabel = normalizarFuncao(m.funcao, m.sigla);
+        const infoExtra = isComandoAltoEscalao(m)
+          ? `${funcLabel}`
+          : `${m.turno} • ${funcLabel}`;
+        ctx.fillText(infoExtra, 650, y + 24);
       });
 
       ctx.fillStyle = "#94a3b8";
@@ -3640,9 +3890,30 @@
       `;
     }
 
+    function renderPerfilFuncaoHTML(m) {
+      const funcAtual = normalizarFuncao(m.funcao, m.sigla);
+      const isLeader = funcAtual === "Lider de Turno" || funcAtual === FUNCAO_ALTO_COMANDO || isComandoAltoEscalao(m);
+
+      return `
+        <div class="perfil-funcao-box">
+          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <span class="perfil-funcao-label">Função no Efetivo:</span>
+            <span class="meta-banner meta-funcao ${isLeader ? "lider" : ""}">${funcAtual}</span>
+          </div>
+          <div class="admin-only" style="display:inline-flex; align-items:center; gap:6px;">
+            <label for="func-membro-${m.id}" style="margin:0; font-size:11px; color:var(--gold-soft);">Definir função:</label>
+            <select id="func-membro-${m.id}" class="role-select-inline" aria-label="Definir função do membro" onchange="alterarFuncao(${m.id}, this.value)">
+              ${opcoesFuncaoHTML(funcAtual, m.sigla)}
+            </select>
+          </div>
+        </div>
+      `;
+    }
+
     function renderEditBoxHTML(m) {
       const isOpen = editoresAbertos.has(m.id) && (m.avalAtualizacao || adminLiberado);
       const patAtual = normalizarPatente(m.sigla);
+      const funcAtual = normalizarFuncao(m.funcao, patAtual);
       const ocultarTurno = isComandoAltoEscalao(patAtual);
       const listaTurnosEdit = turnos.includes(m.turno) || !m.turno ? turnos : [m.turno, ...turnos];
 
@@ -3678,10 +3949,10 @@
             `}
           </div>
 
-          <div style="margin-top:8px;">
-            <label>Função no Turno</label>
+          <div class="admin-only" style="margin-top:8px;">
+            <label>Função (Gestão)</label>
             <select id="edit-func-${m.id}">
-              ${opcoesFuncaoHTML(m.funcao)}
+              ${opcoesFuncaoHTML(funcAtual, patAtual)}
             </select>
           </div>
 
@@ -3712,11 +3983,6 @@
           <button type="button" class="btn gold icon-btn admin-only" onclick="copiarUm(${m.id})" title="Copiar linha completa" aria-label="Copiar linha completa">📋</button>
           <button type="button" class="btn sec icon-btn admin-only" onclick="alterarPatente(${m.id}, 1)" title="Subir patente" aria-label="Subir patente">🔼</button>
           <button type="button" class="btn sec icon-btn admin-only" onclick="alterarPatente(${m.id}, -1)" title="Descer patente" aria-label="Descer patente">🔽</button>
-
-          <select class="role-select-inline admin-only" aria-label="Função no Turno" onchange="alterarFuncao(${m.id}, this.value)">
-            ${opcoesFuncaoHTML(m.funcao)}
-          </select>
-
           <button type="button" class="btn sm admin-only" onclick="removerMembro(${m.id})">Excluir</button>
         </div>
         ${renderEditBoxHTML(m)}
@@ -3725,18 +3991,19 @@
 
     function renderSlotComando(m, isChefe) {
       if (!m) {
-        return `<div class="comando-vazio">${isChefe ? "Sem Médico-Chefe cadastrado" : "MED SUB CHEFE disponível"}</div>`;
+        return `<div class="comando-vazio">${isChefe ? "Vaga MÉDICO-CHEFE disponível (0/1)" : "Vaga MED SUB CHEFE disponível"}</div>`;
       }
       const isExpanded = expandidos.has(m.id);
       const at = normalizarAt(m.discord);
-      const isLeader = m.funcao === funcoes[1] || m.funcao === "Líder de Turno";
+      const funcAtual = normalizarFuncao(m.funcao, m.sigla);
 
       return `
         <div class="comando-slot ${isChefe ? "chefe" : ""} ${isExpanded ? "expanded" : ""}">
           <button type="button" class="comando-trigger" onclick="toggleExpand(${m.id})" aria-expanded="${isExpanded}">
-            <div>
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px;">
               <span class="comando-tag">${isChefe ? "MED CHEFE" : "MED SUB CHEFE"}</span>
               <span class="comando-nome">${m.nome}</span>
+              <span class="funcao-inline-badge lider">${funcAtual}</span>
             </div>
             <span class="expand-caret">${isExpanded ? "▲" : "▼"}</span>
           </button>
@@ -3747,10 +4014,10 @@
               <button type="button" class="discord-copy-btn" onclick="copiarDiscord('${at}')" title="Copiar @ do Discord" aria-label="Copiar @ do Discord">
                 ${DISCORD_ICON_SVG}
               </button>
-              <span class="meta-banner meta-funcao ${isLeader ? "lider" : ""}">${m.funcao}</span>
               ${renderInstrucoesBadgesHTML(m)}
               ${m.avalAtualizacao ? `<span class="aval-pill ok">Aval Liberado</span>` : ""}
             </div>
+            ${renderPerfilFuncaoHTML(m)}
             ${renderActionsHTML(m)}
           </div>
         </div>
@@ -3758,21 +4025,22 @@
     }
 
     function renderComandoExclusivo() {
-      const chefes = membros.filter(m => normalizarPatente(m.sigla) === "MÉDICO-CHEFE");
-      const subs = membros.filter(m => normalizarPatente(m.sigla) === "MED SUB CHEFE");
+      const chefes = membros.filter(m => normalizarPatente(m.sigla) === "MÉDICO-CHEFE").slice(0, MAX_MEDICO_CHEFE);
+      const subs = membros.filter(m => normalizarPatente(m.sigla) === "MED SUB CHEFE").slice(0, MAX_MED_SUB_CHEFE);
       const box = document.getElementById("comandoExclusivoBox");
 
       const linha1 = chefes.length
         ? chefes.map(c => renderSlotComando(c, true)).join("")
         : renderSlotComando(null, true);
 
-      const slotsSub = subs.length
-        ? subs.map(s => renderSlotComando(s, false)).join("")
-        : renderSlotComando(null, false);
+      const slotsSub = [];
+      for (let i = 0; i < MAX_MED_SUB_CHEFE; i++) {
+        slotsSub.push(renderSlotComando(subs[i] || null, false));
+      }
 
       box.innerHTML = `
         <div class="comando-chefe-linha">${linha1}</div>
-        <div class="comando-sub-linha">${slotsSub}</div>
+        <div class="comando-sub-linha">${slotsSub.join("")}</div>
       `;
     }
 
@@ -3786,14 +4054,13 @@
       }
 
       const doTurno = membros.filter(m => !isComandoAltoEscalao(m) && m.turno === fTurno);
-      const lideres = doTurno.filter(m => m.funcao === (funcoes[1] || "Líder de Turno"));
-      const subLideres = doTurno.filter(m => m.funcao === (funcoes[2] || "Sub-Líder"));
-      const auxiliares = doTurno.filter(m => m.funcao === (funcoes[3] || "Auxiliar"));
-      const medicos = doTurno.filter(m =>
-        m.funcao !== (funcoes[1] || "Líder de Turno") &&
-        m.funcao !== (funcoes[2] || "Sub-Líder") &&
-        m.funcao !== (funcoes[3] || "Auxiliar")
-      );
+      const lideresTurno = doTurno.filter(m => normalizarFuncao(m.funcao, m.sigla) === "Lider de Turno");
+      const subLideres = doTurno.filter(m => normalizarFuncao(m.funcao, m.sigla) === "Sub Líder");
+      const auxiliares = doTurno.filter(m => normalizarFuncao(m.funcao, m.sigla) === "Auxiliar");
+      const medicos = doTurno.filter(m => {
+        const fn = normalizarFuncao(m.funcao, m.sigla);
+        return fn !== "Lider de Turno" && fn !== "Sub Líder" && fn !== "Auxiliar";
+      });
 
       const renderPills = (arr, vazio) => arr.length
         ? `<div class="mini-pill-list">${arr.map(m => `<span class="mini-pill"><strong>${normalizarPatente(m.sigla)}</strong> ${m.nome}</span>`).join("")}</div>`
@@ -3806,18 +4073,18 @@
         </div>
 
         <div class="role-group">
-          <div class="role-title">${funcoes[1] || "Líder do Turno"}</div>
-          ${renderPills(lideres, "Nenhum líder definido neste turno")}
+          <div class="role-title">Lider de Turno</div>
+          ${renderPills(lideresTurno, "Nenhum Lider de Turno definido neste turno")}
         </div>
 
         <div class="role-group">
-          <div class="role-title">${funcoes[2] || "Sub-Líder"} & ${funcoes[3] || "Auxiliares"}</div>
-          ${renderPills([...subLideres, ...auxiliares], "Nenhum sub-líder ou auxiliar neste turno")}
+          <div class="role-title">Sub Líder & Auxiliar</div>
+          ${renderPills([...subLideres, ...auxiliares], "Nenhum Sub Líder ou Auxiliar neste turno")}
         </div>
 
         <div class="role-group">
-          <div class="role-title">Demais do Turno (${medicos.length})</div>
-          ${renderPills(medicos, "Nenhum outro membro listado neste turno")}
+          <div class="role-title">Médico (${medicos.length})</div>
+          ${renderPills(medicos, "Nenhum membro com função Médico neste turno")}
         </div>
       `;
     }
@@ -3874,7 +4141,8 @@
       const paginaItens = lista.slice(inicio, inicio + POR_PAGINA);
 
       container.innerHTML = paginaItens.map(m => {
-        const isLeader = m.funcao === (funcoes[1] || "Líder de Turno");
+        const funcAtual = normalizarFuncao(m.funcao, m.sigla);
+        const isLeader = funcAtual === "Lider de Turno" || funcAtual === FUNCAO_ALTO_COMANDO || isComandoAltoEscalao(m);
         const isExpanded = expandidos.has(m.id);
         const at = normalizarAt(m.discord);
         const patExibicao = normalizarPatente(m.sigla);
@@ -3885,6 +4153,7 @@
               <div class="member-line-1">
                 <span class="patente-badge">${patExibicao}</span>
                 <span class="member-name-highlight">${m.nome}</span>
+                <span class="funcao-inline-badge ${isLeader ? "lider" : ""}">${funcAtual}</span>
                 <span class="id-chip admin-only">ID #${m.id}</span>
               </div>
               <span class="expand-caret">${isExpanded ? "▲" : "▼"}</span>
@@ -3896,12 +4165,12 @@
                   ${DISCORD_ICON_SVG}
                 </button>
 
-                <span class="meta-banner meta-turno">${m.turno}</span>
-                <span class="meta-banner meta-funcao ${isLeader ? "lider" : ""}">${m.funcao}</span>
+                ${m.turno ? `<span class="meta-banner meta-turno">${m.turno}</span>` : `<span class="meta-banner meta-turno">Alto Comando</span>`}
                 ${renderInstrucoesBadgesHTML(m)}
                 ${m.avalAtualizacao ? `<span class="aval-pill ok">Aval Liberado</span>` : ""}
               </div>
 
+              ${renderPerfilFuncaoHTML(m)}
               ${renderActionsHTML(m)}
             </div>
           </div>
